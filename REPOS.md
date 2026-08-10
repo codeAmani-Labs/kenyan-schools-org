@@ -1,27 +1,42 @@
 # Repository layout
 
-Kenyan Schools Directory uses a **two-repo** model so internal platform work stays private while the community still has a clean public surface to fork and improve data.
+Kenyan Schools Directory uses a **dual private mirror + public community** model:
+
+- **Private ops** is mirrored on **both** the personal account and the Labs org (one `git push private` updates both).
+- **Public community** stays separate and public-safe only.
 
 > **README standard (fleet):** every GitHub repo keeps a root `README.md` with **ANSI wordmark**, **dynamic images / illustrations**, and **Mermaid** graphs — refresh on every meaningful push. Private ops README lives here; community README on Solutions when publishing public-safe updates.
 
 | Remote | GitHub | Visibility | Purpose |
 |--------|--------|------------|---------|
-| **`private`** (primary for platform ops) | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) | **Private** | Day-to-day development, deploys, agent history, full product shell, Neon Auth, admin tools, secrets *names* / Hazina wiring, internal docs |
-| **`personal`** | [codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org) | **Public** | **Community source of truth** for contributors and developers: school data, public docs, fork-friendly redesigns, PRs that add/fix schools |
-| **`origin`** (legacy) | [codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org) | Public | Older org public mirror — do not treat as the community entrypoint going forward |
+| **`private`** (primary — **dual push**) | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) **and** [codeAmani-Solutions/kenyan-schools-org-private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) | **Private** | Day-to-day development, deploys, full product shell, Neon Auth, admin, Hazina *names*, internal docs. **Fetch** from Labs; **push** updates Labs org + Solutions personal in one command. |
+| **`labs-private`** | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) | **Private** | Single-target org private (if you need one side only) |
+| **`personal-private`** | [codeAmani-Solutions/kenyan-schools-org-private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) | **Private** | Single-target personal private mirror |
+| **`personal`** | [codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org) | **Public** | **Community source of truth**: school data, public docs, forks, redesigns, PRs |
+| **`origin`** (legacy) | [codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org) | Public | Older org public mirror — not the community entrypoint |
 
 ## What goes where
 
-### Private (`kenyan-schools-org-private`)
+### Private ops (Labs + Solutions personal — same tree)
 
 - Full Next.js app under `web/` (auth, admin, Resend, Maps, Imagine, analytics wiring)
 - Deploy / Hazina / agent notes (no secret *values*)
 - Platform ops, experimental features, production incident fixes
 
-**Push target for this machine’s active work:**
+**Always push platform work with the dual-push remote:**
 
 ```bash
 git push private master
+# → codeAmani-Labs/kenyan-schools-org-private
+# → codeAmani-Solutions/kenyan-schools-org-private
+```
+
+Local git config (this machine):
+
+```text
+private  (fetch) https://github.com/codeAmani-Labs/kenyan-schools-org-private.git
+private  (push)  https://github.com/codeAmani-Labs/kenyan-schools-org-private.git
+private  (push)  https://github.com/codeAmani-Solutions/kenyan-schools-org-private.git
 ```
 
 ### Public community (`codeAmani-Solutions/kenyan-schools-org`)
@@ -33,7 +48,7 @@ Intended for:
 - Forks, redesign experiments, PRs that improve the **public record**
 - CLI/MCP tools for offline data access (when kept secret-free)
 
-**Not for:** API keys, `.env.local`, admin secrets, private vendor dumps, or unreviewed PII.
+**Not for:** API keys, `.env.local`, admin secrets, private vendor dumps, unreviewed PII, or full private stack dumps.
 
 Publish curated public updates deliberately (not every private commit):
 

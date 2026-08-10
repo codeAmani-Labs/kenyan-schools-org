@@ -21,8 +21,12 @@
 > **Not the community fork surface.** Contributors and redesigns →  
 > [codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org) · see [REPOS.md](./REPOS.md)
 
+> **Private mirrors:** one `git push private master` updates **both**  
+> [Labs org](https://github.com/codeAmani-Labs/kenyan-schools-org-private) and [Solutions personal](https://github.com/codeAmani-Solutions/kenyan-schools-org-private).
+
 [![Live](https://img.shields.io/badge/live-kenyanschools.org-1f6feb?style=for-the-badge)](https://kenyanschools.org)
-[![Visibility](https://img.shields.io/badge/repo-private-critical?style=for-the-badge)](https://github.com/codeAmani-Labs/kenyan-schools-org-private)
+[![Labs private](https://img.shields.io/badge/Labs-private%20ops-critical?style=for-the-badge)](https://github.com/codeAmani-Labs/kenyan-schools-org-private)
+[![Solutions private](https://img.shields.io/badge/Solutions-private%20mirror-8b5cf6?style=for-the-badge)](https://github.com/codeAmani-Solutions/kenyan-schools-org-private)
 [![Community](https://img.shields.io/badge/community-public%20Solutions-2ea44f?style=for-the-badge)](https://github.com/codeAmani-Solutions/kenyan-schools-org)
 [![Schools](https://img.shields.io/badge/directory-1%2C127%2B%20schools-blue?style=for-the-badge)](https://kenyanschools.org/schools)
 
@@ -73,9 +77,10 @@
 
 | | |
 |---|---|
-| **GitHub** | [`codeAmani-Labs/kenyan-schools-org-private`](https://github.com/codeAmani-Labs/kenyan-schools-org-private) |
+| **GitHub (org)** | [`codeAmani-Labs/kenyan-schools-org-private`](https://github.com/codeAmani-Labs/kenyan-schools-org-private) |
+| **GitHub (personal)** | [`codeAmani-Solutions/kenyan-schools-org-private`](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) — full mirror |
 | **Role** | Full product tree: Next.js app, Neon Auth, admin, Resend, Maps/Imagine wiring, deploy notes |
-| **Push target** | `git push private master` |
+| **Push target** | `git push private master` → **updates both** Labs + Solutions private |
 | **Live** | https://kenyanschools.org |
 | **Vercel** | `codeamani-labs-projects` · project `web` (Root Directory: `web/`) |
 | **Neon** | Project `kenyan-schools-org` · Managed Better Auth · Data API + RLS |
@@ -84,7 +89,7 @@
 **Do not put here (in git):** API keys, `.env.local`, service-role strings, unreviewed PII dumps.
 
 **Community work lives elsewhere:** public data, forks, redesigns, school PRs →  
-[codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org).
+[codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org) (**public**, not the private mirror).
 
 ---
 
@@ -96,8 +101,13 @@
 
 ```mermaid
 flowchart LR
-    subgraph Private["🔒 Private · Labs"]
-        OPS["kenyan-schools-org-private<br/>full app · auth · admin · deploy"]
+    subgraph Local["💻 This machine"]
+        PUSH["git push private master"]
+    end
+
+    subgraph Private["🔒 Private ops · dual mirror"]
+        LABS["codeAmani-Labs<br/>kenyan-schools-org-private"]
+        SOLP["codeAmani-Solutions<br/>kenyan-schools-org-private"]
         HAZ["Hazina vault<br/>names + inject only"]
         VER["Vercel prod<br/>kenyanschools.org"]
     end
@@ -111,25 +121,29 @@ flowchart LR
         SITE["kenyanschools.org<br/>directory · contribute · apply"]
     end
 
-    OPS -->|curated public-safe publish| COM
-    OPS -->|deploy| VER
+    PUSH -->|push URL 1| LABS
+    PUSH -->|push URL 2| SOLP
+    LABS -.->|same history| SOLP
+    LABS -->|deploy| VER
     HAZ -->|env names → Vercel| VER
     VER --> SITE
+    LABS -->|curated public-safe publish| COM
     PRS -->|review / merge policy| COM
-    SITE -->|optional feed| COM
 
     classDef priv fill:#1a0b2e,stroke:#c084fc,color:#f3e8ff;
     classDef pub fill:#052e16,stroke:#4ade80,color:#dcfce7;
     classDef live fill:#0c4a6e,stroke:#38bdf8,color:#e0f2fe;
-    class OPS,HAZ,VER priv;
+    class LABS,SOLP,HAZ,VER priv;
     class COM,PRS pub;
     class SITE live;
 ```
 
 | Remote | URL | Use |
 |--------|-----|-----|
-| **`private`** (primary) | `codeAmani-Labs/kenyan-schools-org-private` | All platform commits |
-| **`personal`** | `codeAmani-Solutions/kenyan-schools-org` | Curated public only |
+| **`private`** (primary, **dual push**) | Labs **+** Solutions private | All platform commits — **both accounts** |
+| **`labs-private`** | `codeAmani-Labs/kenyan-schools-org-private` | Org only |
+| **`personal-private`** | `codeAmani-Solutions/kenyan-schools-org-private` | Personal only |
+| **`personal`** | `codeAmani-Solutions/kenyan-schools-org` | Curated **public** community only |
 | **`origin`** (legacy) | `codeAmani-Labs/kenyan-schools-org` | Older public mirror |
 
 Full policy: **[REPOS.md](./REPOS.md)**.
@@ -469,9 +483,9 @@ kenyan-schools-org-private/
 
 - [ ] Branch clean; secrets only via Hazina
 - [ ] `README.md` still accurate after the change (wordmark · diagrams · badges)
-- [ ] `git push private master`
+- [ ] `git push private master` — must update **both** Labs org and Solutions personal private
 - [ ] Prod redeploy when runtime/UI changes: `vercel --prod`
-- [ ] Public-safe subset only → `personal` / Solutions (deliberate, not every commit)
+- [ ] Public-safe subset only → `personal` (public community — deliberate, not every commit)
 - [ ] No secret values in commit message, README, or agent history
 
 ---
