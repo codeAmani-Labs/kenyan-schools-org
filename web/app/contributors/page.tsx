@@ -31,18 +31,18 @@ export default async function ContributorsPage() {
     )) || [];
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <Nav />
 
       <div className="mx-auto max-w-4xl px-6 pt-12 pb-20">
         <div className="mb-10 text-center">
-          <div className="section-header uppercase text-xs tracking-[3px] text-[#c5a46e] mb-1">
+          <div className="section-header uppercase text-xs tracking-[3px] text-[var(--accent)] mb-1">
             COMMUNITY
           </div>
           <h1 className="text-5xl font-semibold tracking-[-1.5px]">
             Approved Contributors
           </h1>
-          <p className="mt-3 text-lg text-[#a3a3a3] max-w-xl mx-auto">
+          <p className="mt-3 text-lg text-[var(--muted)] max-w-xl mx-auto">
             These individuals have been approved to help maintain the Kenyan
             Schools Directory. Thank you for your commitment to transparency and
             accurate public data.
@@ -51,18 +51,18 @@ export default async function ContributorsPage() {
 
         {contributors.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-[#666]">
+            <p className="text-[var(--subtle)]">
               No approved contributors listed yet. Check back soon!
             </p>
             <Link
               href="/apply"
-              className="mt-4 inline-block text-[#c5a46e] underline"
+              className="mt-4 inline-block text-[var(--accent)] underline"
             >
               Apply to become one →
             </Link>
           </div>
         ) : (
-          <div className="glass-card rounded-3xl overflow-hidden border border-white/10">
+          <div className="glass-card rounded-3xl overflow-hidden border border-[var(--glass-border)]">
             <div className="divide-y divide-white/10">
               {contributors.map((c, index) => (
                 <div
@@ -76,13 +76,13 @@ export default async function ContributorsPage() {
                         href={`https://github.com/${c.githubUsername}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-[#c5a46e] hover:underline"
+                        className="text-sm text-[var(--accent)] hover:underline"
                       >
                         @{c.githubUsername}
                       </a>
                     )}
                   </div>
-                  <div className="text-xs text-[#666]">
+                  <div className="text-xs text-[var(--subtle)]">
                     Approved contributor since{' '}
                     {new Date(c.submittedAt).getFullYear()}
                   </div>
@@ -93,9 +93,9 @@ export default async function ContributorsPage() {
         )}
 
         <div className="mt-10 text-center">
-          <p className="text-sm text-[#666]">
+          <p className="text-sm text-[var(--subtle)]">
             Want to join?{' '}
-            <Link href="/apply" className="text-[#c5a46e] underline">
+            <Link href="/apply" className="text-[var(--accent)] underline">
               Apply to become a contributor
             </Link>
             . Opt-in during the application to appear here.

@@ -21,22 +21,22 @@ export const metadata = {
 
 export default function DirectoryPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <nav className="glass-nav">
         <div className="mx-auto max-w-7xl px-6 flex h-14 items-center gap-4 text-sm">
-          <Link href="/" className="font-semibold">← Kenyan Schools <span className="text-xs text-[#c5a46e]">by CodeAmani Labs</span></Link>
-          <div className="text-[#666]">/</div>
-          <Link href="/schools" className="text-[#c5a46e] hover:underline">Index</Link>
-          <div className="text-[#666]">/</div>
-          <Link href="/counties" className="text-[#c5a46e] hover:underline">Counties</Link>
-          <div className="text-[#666]">/</div>
-          <Link href="/contributors" className="text-[#c5a46e] hover:underline">Contributors</Link>
-          <div className="text-[#666]">/</div>
-          <Link href="/apply" className="text-[#c5a46e] hover:underline">Apply</Link>
-          <div className="text-[#666]">/</div>
-          <Link href="/contribute" className="text-[#c5a46e] hover:underline">Contribute</Link>
-          <div className="text-[#666]">/</div>
-          <div className="text-[#c5a46e]">Full Directory</div>
+          <Link href="/" className="font-semibold">← Kenyan Schools <span className="text-xs text-[var(--accent)]">by CodeAmani Labs</span></Link>
+          <div className="text-[var(--subtle)]">/</div>
+          <Link href="/schools" className="text-[var(--accent)] hover:underline">Index</Link>
+          <div className="text-[var(--subtle)]">/</div>
+          <Link href="/counties" className="text-[var(--accent)] hover:underline">Counties</Link>
+          <div className="text-[var(--subtle)]">/</div>
+          <Link href="/contributors" className="text-[var(--accent)] hover:underline">Contributors</Link>
+          <div className="text-[var(--subtle)]">/</div>
+          <Link href="/apply" className="text-[var(--accent)] hover:underline">Apply</Link>
+          <div className="text-[var(--subtle)]">/</div>
+          <Link href="/contribute" className="text-[var(--accent)] hover:underline">Contribute</Link>
+          <div className="text-[var(--subtle)]">/</div>
+          <div className="text-[var(--accent)]">Full Directory</div>
           <div className="ml-auto"><ThemeSwitcher /></div>
         </div>
       </nav>
@@ -48,9 +48,9 @@ export default function DirectoryPage() {
 
       <div className="mx-auto max-w-7xl px-6 pt-12 pb-4">
         <div className="mb-7">
-          <div className="text-xs tracking-[3px] text-[#c5a46e] mb-1">ALL 47 COUNTIES</div>
+          <div className="text-xs tracking-[3px] text-[var(--accent)] mb-1">ALL 47 COUNTIES</div>
           <h1 className="text-6xl font-semibold tracking-[-2.5px]">School Directory</h1>
-          <p className="text-lg text-[#a3a3a3] max-w-md mt-3">Every listed school. Click any entry for the full authoritative profile and to suggest corrections. Or browse the <Link href="/schools" className="text-[#c5a46e] underline">complete alphabetical index</Link>. Built by CodeAmani Labs.</p>
+          <p className="text-lg text-[var(--muted)] max-w-md mt-3">Every listed school. Click any entry for the full authoritative profile and to suggest corrections. Or browse the <Link href="/schools" className="text-[var(--accent)] underline">complete alphabetical index</Link>. Built by CodeAmani Labs.</p>
         </div>
 
         <DirectoryExplorer schools={schools} compact={false} />

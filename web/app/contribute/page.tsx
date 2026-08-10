@@ -51,25 +51,25 @@ export default function ContributePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
-      <div className="border-b border-white/10">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
+      <div className="border-b border-[var(--glass-border)]">
         <div className="mx-auto max-w-3xl px-6 py-5 flex items-center justify-between">
-          <Link href="/" className="font-semibold">Kenyan Schools <span className="text-xs text-[#c5a46e]">by CodeAmani Labs</span></Link>
+          <Link href="/" className="font-semibold">Kenyan Schools <span className="text-xs text-[var(--accent)]">by CodeAmani Labs</span></Link>
           <div className="flex items-center gap-6 text-sm font-medium ml-auto">
-            <Link href="/schools" className="hover:text-[#c5a46e]">Index</Link>
-            <Link href="/contributors" className="hover:text-[#c5a46e]">Contributors</Link>
-            <Link href="/apply" className="hover:text-[#c5a46e]">Apply</Link>
+            <Link href="/schools" className="hover:text-[var(--accent)]">Index</Link>
+            <Link href="/contributors" className="hover:text-[var(--accent)]">Contributors</Link>
+            <Link href="/apply" className="hover:text-[var(--accent)]">Apply</Link>
           </div>
-          <Link href="/directory" className="text-sm text-[#c5a46e]">← Directory</Link>
+          <Link href="/directory" className="text-sm text-[var(--accent)]">← Directory</Link>
         </div>
       </div>
 
       <div className="mx-auto max-w-3xl px-6 py-14">
         <div className="mb-10">
-          <div className="section-header uppercase text-xs tracking-[3px] text-[#c5a46e]">CONTRIBUTE TO THE LEGACY</div>
+          <div className="section-header uppercase text-xs tracking-[3px] text-[var(--accent)]">CONTRIBUTE TO THE LEGACY</div>
           <h1 className="text-6xl font-semibold tracking-[-2px] mt-3 leading-none">Add or improve<br />an entry</h1>
-          <p className="mt-4 max-w-md text-xl text-[#c5b9a3]">Every contribution requires a source. This is a public archive. Built and maintained by CodeAmani Labs.</p>
-          <p className="mt-2 text-sm"><Link href="/apply" className="text-[#c5a46e] underline">Prefer to apply as a tracked contributor with GitHub?</Link></p>
+          <p className="mt-4 max-w-md text-xl text-[var(--muted)]">Every contribution requires a source. This is a public archive. Built and maintained by CodeAmani Labs.</p>
+          <p className="mt-2 text-sm"><Link href="/apply" className="text-[var(--accent)] underline">Prefer to apply as a tracked contributor with GitHub?</Link></p>
         </div>
 
         <div className="mb-5 flex rounded-2xl border bg-white p-1 w-fit text-sm">
@@ -78,7 +78,7 @@ export default function ContributePage() {
         </div>
 
         {!submitted ? (
-          <form onSubmit={handleSubmit} className="space-y-5 glass-card rounded-3xl p-8 border border-white/10">
+          <form onSubmit={handleSubmit} className="space-y-5 glass-card rounded-3xl p-8 border border-[var(--glass-border)]">
             <div>
               <label className="font-medium text-sm">School name *</label>
               <input required value={schoolName} onChange={e=>setSchoolName(e.target.value)} className="mt-1 w-full border rounded-2xl px-4 py-2.5" placeholder={mode === 'new' ? "e.g. New Sunrise High School, Isiolo" : "Exact name as listed"} />
@@ -141,19 +141,19 @@ export default function ContributePage() {
 
             {error && <p className="text-red-600">{error}</p>}
 
-            <button type="submit" disabled={isSubmitting} className="w-full mt-2 rounded-2xl py-3 font-semibold bg-[#c5a46e] text-[#050505] disabled:opacity-60">
+            <button type="submit" disabled={isSubmitting} className="w-full mt-2 rounded-2xl py-3 font-semibold bg-[var(--accent)] text-[var(--on-accent)] disabled:opacity-60">
               {isSubmitting ? 'Saving to Neon...' : 'Submit to the Archive'}
             </button>
 
-            <p className="text-center text-xs text-[#a99c7f]">Stored in Neon as pending review.</p>
+            <p className="text-center text-xs text-[var(--subtle)]">Stored in Neon as pending review.</p>
           </form>
         ) : (
-          <div className="glass-card rounded-3xl p-8 border border-white/10">
-            <div className="text-[#c5a46e] font-semibold text-3xl">Contribution recorded.</div>
-            <p className="mt-2 text-[#c5b9a3]">Thank you. It has been saved to the database and awaits review.</p>
+          <div className="glass-card rounded-3xl p-8 border border-[var(--glass-border)]">
+            <div className="text-[var(--accent)] font-semibold text-3xl">Contribution recorded.</div>
+            <p className="mt-2 text-[var(--muted)]">Thank you. It has been saved to the database and awaits review.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button onClick={() => { setSubmitted(null); setSchoolName(''); setProposed(''); setSource(''); setFile(null); }} className="text-sm text-[#c5a46e] underline">Submit another</button>
-              <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="rounded-full bg-[#c5a46e] text-[#050505] px-5 py-1.5 text-sm font-medium">View on GitHub (primary org)</a>
+              <button onClick={() => { setSubmitted(null); setSchoolName(''); setProposed(''); setSource(''); setFile(null); }} className="text-sm text-[var(--accent)] underline">Submit another</button>
+              <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="rounded-full bg-[var(--accent)] text-[var(--on-accent)] px-5 py-1.5 text-sm font-medium">View on GitHub (primary org)</a>
             </div>
           </div>
         )}

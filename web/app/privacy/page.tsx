@@ -12,28 +12,28 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <Nav />
 
-      <article className="mx-auto max-w-3xl px-6 pt-14 pb-20 prose prose-invert prose-headings:text-[#f5f5f5] prose-a:text-[#c5a46e]">
-        <p className="text-xs tracking-[2px] text-[#c5a46e] uppercase not-prose mb-2">
+      <article className="mx-auto max-w-3xl px-6 pt-14 pb-20 prose prose-invert prose-headings:text-[var(--fg)] prose-a:text-[var(--accent)]">
+        <p className="text-xs tracking-[2px] text-[var(--accent)] uppercase not-prose mb-2">
           Legal
         </p>
         <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-2 not-prose">
           Privacy
         </h1>
-        <p className="text-[#c5b9a3] not-prose mb-10">
+        <p className="text-[var(--muted)] not-prose mb-10">
           Last updated: 9 August 2026 · Operated by{' '}
           <a
             href="https://codeamanilabs.org/"
-            className="text-[#c5a46e] underline"
+            className="text-[var(--accent)] underline"
           >
             CodeAmani Labs
           </a>
         </p>
 
-        <section className="space-y-4 text-[#c5b9a3] text-base leading-relaxed">
-          <h2 className="text-xl font-semibold text-[#f5f5f5]">Who we are</h2>
+        <section className="space-y-4 text-[var(--muted)] text-base leading-relaxed">
+          <h2 className="text-xl font-semibold text-[var(--fg)]">Who we are</h2>
           <p>
             The Kenyan Schools Directory (
             <a href="https://kenyanschools.org">kenyanschools.org</a>) is a free
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             <a href="mailto:contact@kenyanschools.org">contact@kenyanschools.org</a>.
           </p>
 
-          <h2 className="text-xl font-semibold text-[#f5f5f5] pt-4">
+          <h2 className="text-xl font-semibold text-[var(--fg)] pt-4">
             School data we publish
           </h2>
           <p>
@@ -51,48 +51,48 @@ export default function PrivacyPage() {
             <Link href="/contribute">Contribute</Link> or GitHub issues.
           </p>
 
-          <h2 className="text-xl font-semibold text-[#f5f5f5] pt-4">
+          <h2 className="text-xl font-semibold text-[var(--fg)] pt-4">
             Information you send us
           </h2>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong className="text-[#f5f5f5]">Suggestions &amp; evidence</strong>{' '}
+              <strong className="text-[var(--fg)]">Suggestions &amp; evidence</strong>{' '}
               — field edits, optional name, message, and file uploads (stored for
               moderation).
             </li>
             <li>
-              <strong className="text-[#f5f5f5]">Contributor applications</strong>{' '}
+              <strong className="text-[var(--fg)]">Contributor applications</strong>{' '}
               — name, email, GitHub username, and answers you provide so we can
               review your request.
             </li>
             <li>
-              <strong className="text-[#f5f5f5]">Support / email</strong> — if you
+              <strong className="text-[var(--fg)]">Support / email</strong> — if you
               write to us, we keep the correspondence needed to respond.
             </li>
           </ul>
 
-          <h2 className="text-xl font-semibold text-[#f5f5f5] pt-4">
+          <h2 className="text-xl font-semibold text-[var(--fg)] pt-4">
             Cookies &amp; analytics
           </h2>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong className="text-[#f5f5f5]">Necessary</strong> — consent
-              preference (<code className="text-[#c5a46e]">ds_consent</code>) and
+              <strong className="text-[var(--fg)]">Necessary</strong> — consent
+              preference (<code className="text-[var(--accent)]">ds_consent</code>) and
               any cookies required for the site to function.
             </li>
             <li>
-              <strong className="text-[#f5f5f5]">Optional analytics</strong> — only
+              <strong className="text-[var(--fg)]">Optional analytics</strong> — only
               after you accept. First-party page-view events may be sent to our
               fleet analytics endpoint (no Google Ads / GA4 by default). You can
               choose “Necessary only” on the banner.
             </li>
             <li>
-              <strong className="text-[#f5f5f5]">Theme preference</strong> — may be
+              <strong className="text-[var(--fg)]">Theme preference</strong> — may be
               stored locally in the browser for display preferences.
             </li>
           </ul>
 
-          <h2 className="text-xl font-semibold text-[#f5f5f5] pt-4">
+          <h2 className="text-xl font-semibold text-[var(--fg)] pt-4">
             Hosting &amp; processors
           </h2>
           <p>
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
             infrastructure services.
           </p>
 
-          <h2 className="text-xl font-semibold text-[#f5f5f5] pt-4">
+          <h2 className="text-xl font-semibold text-[var(--fg)] pt-4">
             Retention
           </h2>
           <p>
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
             locate the record.
           </p>
 
-          <h2 className="text-xl font-semibold text-[#f5f5f5] pt-4">
+          <h2 className="text-xl font-semibold text-[var(--fg)] pt-4">
             Children
           </h2>
           <p>
@@ -120,7 +120,7 @@ export default function PrivacyPage() {
             not knowingly collect personal data from children for marketing.
           </p>
 
-          <h2 className="text-xl font-semibold text-[#f5f5f5] pt-4">
+          <h2 className="text-xl font-semibold text-[var(--fg)] pt-4">
             Changes
           </h2>
           <p>
@@ -129,12 +129,12 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <div className="mt-12 not-prose text-sm text-[#666]">
-          <Link href="/about" className="text-[#c5a46e] hover:underline">
+        <div className="mt-12 not-prose text-sm text-[var(--subtle)]">
+          <Link href="/about" className="text-[var(--accent)] hover:underline">
             About the project
           </Link>
           {' · '}
-          <Link href="/support" className="text-[#c5a46e] hover:underline">
+          <Link href="/support" className="text-[var(--accent)] hover:underline">
             Support the archive
           </Link>
         </div>

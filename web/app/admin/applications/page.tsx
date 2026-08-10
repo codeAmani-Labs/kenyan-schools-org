@@ -64,17 +64,17 @@ export default function AdminApplications() {
   };
 
   return (
-    <div className="min-h-screen p-8 max-w-6xl mx-auto bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen p-8 max-w-6xl mx-auto bg-[var(--bg)] text-[var(--fg)]">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/" className="text-sm text-[#c5a46e]">
+        <Link href="/" className="text-sm text-[var(--accent)]">
           ← Home
         </Link>
         <div className="flex items-center gap-3 text-sm">
-          {adminEmail && <span className="text-[#666]">{adminEmail}</span>}
-          <Link href="/admin/suggestions" className="text-[#c5a46e] underline">
+          {adminEmail && <span className="text-[var(--subtle)]">{adminEmail}</span>}
+          <Link href="/admin/suggestions" className="text-[var(--accent)] underline">
             Suggestions
           </Link>
-          <a href="/auth/sign-out" className="text-[#666] hover:text-white">
+          <a href="/auth/sign-out" className="text-[var(--subtle)] hover:text-white">
             Sign out
           </a>
         </div>
@@ -82,12 +82,12 @@ export default function AdminApplications() {
       <h1 className="text-4xl font-semibold mt-4 mb-2 tracking-tight">
         Contributor Applications
       </h1>
-      <p className="text-sm text-[#666] mb-6">
+      <p className="text-sm text-[var(--subtle)] mb-6">
         Protected by Neon Auth (admin allowlist).
       </p>
 
       {message && (
-        <div className="mb-4 p-3 bg-white/5 border border-white/10 text-sm rounded-2xl">
+        <div className="mb-4 p-3 bg-white/5 border border-[var(--glass-border)] text-sm rounded-2xl">
           {message}
         </div>
       )}
@@ -96,35 +96,35 @@ export default function AdminApplications() {
 
       <div className="space-y-4">
         {applications.length === 0 && !loading && (
-          <p className="text-[#666]">No pending applications.</p>
+          <p className="text-[var(--subtle)]">No pending applications.</p>
         )}
 
         {applications.map((app) => (
           <div
             key={app.id}
-            className="glass-card rounded-2xl border border-white/10 p-5 space-y-2"
+            className="glass-card rounded-2xl border border-[var(--glass-border)] p-5 space-y-2"
           >
             <div className="font-medium text-lg">{app.fullName}</div>
-            <div className="text-sm text-[#c5a46e]">{app.email}</div>
+            <div className="text-sm text-[var(--accent)]">{app.email}</div>
             {app.githubUsername && (
-              <div className="text-xs text-[#666]">@{app.githubUsername}</div>
+              <div className="text-xs text-[var(--subtle)]">@{app.githubUsername}</div>
             )}
-            <p className="text-sm text-[#c5b9a3]">{app.motivation}</p>
-            <div className="text-xs text-[#666]">
+            <p className="text-sm text-[var(--muted)]">{app.motivation}</p>
+            <div className="text-xs text-[var(--subtle)]">
               Areas: {app.areasOfInterest?.join(', ') || '—'}
             </div>
             <div className="flex gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => updateStatus(app.id, 'approved')}
-                className="rounded-xl bg-[#c5a46e] px-4 py-2 text-sm font-medium text-[#050505]"
+                className="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--on-accent)]"
               >
                 Approve
               </button>
               <button
                 type="button"
                 onClick={() => updateStatus(app.id, 'rejected')}
-                className="rounded-xl border border-white/20 px-4 py-2 text-sm"
+                className="rounded-xl border border-[var(--glass-border)] px-4 py-2 text-sm"
               >
                 Reject
               </button>

@@ -98,7 +98,7 @@ export default function SuggestEditButton({ school }: Props) {
       {open && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 backdrop-blur p-4" onClick={() => !submitted && !isSubmitting && resetAndClose()}>
           <div 
-            className="modal glass w-full max-w-[560px] rounded-3xl overflow-hidden border border-white/15 shadow-2xl"
+            className="modal glass w-full max-w-[560px] rounded-3xl overflow-hidden border border-[var(--glass-border)] shadow-2xl"
             onClick={e => e.stopPropagation()}
           >
             {!submitted ? (
@@ -155,26 +155,26 @@ export default function SuggestEditButton({ school }: Props) {
                     <button 
                       type="submit" 
                       disabled={isSubmitting} 
-                      className="flex-1 rounded-2xl bg-[#c5a46e] py-3 font-semibold text-[#050505] disabled:opacity-60"
+                      className="flex-1 rounded-2xl bg-[var(--accent)] py-3 font-semibold text-[var(--on-accent)] disabled:opacity-60"
                     >
                       {isSubmitting ? 'Saving to Neon...' : 'Submit Contribution'}
                     </button>
-                    <button type="button" onClick={resetAndClose} className="flex-1 rounded-2xl border border-white/20 py-3" disabled={isSubmitting}>Cancel</button>
+                    <button type="button" onClick={resetAndClose} className="flex-1 rounded-2xl border border-[var(--glass-border)] py-3" disabled={isSubmitting}>Cancel</button>
                   </div>
 
-                  <p className="text-center text-[10px] text-[#a99c7f] pt-2">
-                    Saved to database as <span className="text-[#c5a46e]">pending</span>. Will be reviewed.
+                  <p className="text-center text-[10px] text-[var(--subtle)] pt-2">
+                    Saved to database as <span className="text-[var(--accent)]">pending</span>. Will be reviewed.
                   </p>
                 </form>
               </>
             ) : (
               <div className="p-8 text-center">
-                <div className="text-[#c5a46e] text-4xl mb-2">✓</div>
+                <div className="text-[var(--accent)] text-4xl mb-2">✓</div>
                 <div className="text-2xl font-semibold tracking-tight">Thank you</div>
-                <p className="mt-2 text-sm text-[#c5b9a3]">Your contribution and any attached evidence have been recorded in the database.</p>
+                <p className="mt-2 text-sm text-[var(--muted)]">Your contribution and any attached evidence have been recorded in the database.</p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-                  <button onClick={resetAndClose} className="rounded-full border border-white/20 px-7 py-2 text-sm">Close</button>
-                  <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="rounded-full bg-[#c5a46e] text-[#050505] px-7 py-2 text-sm font-medium">View on GitHub (primary org)</a>
+                  <button onClick={resetAndClose} className="rounded-full border border-[var(--glass-border)] px-7 py-2 text-sm">Close</button>
+                  <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="rounded-full bg-[var(--accent)] text-[var(--on-accent)] px-7 py-2 text-sm font-medium">View on GitHub (primary org)</a>
                 </div>
               </div>
             )}

@@ -44,14 +44,14 @@ export default async function CountyPage({ params }: PageProps) {
   const extra = countySchools.filter(s => s.tier === 'Extra County').length;
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <nav className="glass-nav sticky top-0 z-50">
         <div className="mx-auto max-w-7xl px-6 flex h-14 items-center justify-between text-sm">
           <div className="flex items-center gap-3">
             <Link href="/" className="font-semibold">Kenyan Schools</Link>
-            <span className="text-[#666]">/</span>
-            <Link href="/counties" className="text-[#c5a46e]">Counties</Link>
-            <span className="text-[#666]">/</span>
+            <span className="text-[var(--subtle)]">/</span>
+            <Link href="/counties" className="text-[var(--accent)]">Counties</Link>
+            <span className="text-[var(--subtle)]">/</span>
             <span>{decodedCounty}</span>
           </div>
           <ThemeSwitcher />
@@ -62,12 +62,12 @@ export default async function CountyPage({ params }: PageProps) {
 
       <div className="mx-auto max-w-7xl px-6 pt-10 pb-24">
         <div className="mb-6">
-          <Link href="/counties" className="text-sm text-[#c5a46e]">← All Counties</Link>
+          <Link href="/counties" className="text-sm text-[var(--accent)]">← All Counties</Link>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-1.5px] mt-2">{decodedCounty} County Schools</h1>
-          <p className="mt-2 text-[#a3a3a3]">
+          <p className="mt-2 text-[var(--muted)]">
             {countySchools.length} schools • {national} National • {extra} Extra County
           </p>
-          <p className="mt-1 text-xs text-[#666]">All entries include sources and unique KSO identifiers. Transparent public data by CodeAmani Labs.</p>
+          <p className="mt-1 text-xs text-[var(--subtle)]">All entries include sources and unique KSO identifiers. Transparent public data by CodeAmani Labs.</p>
         </div>
 
         {/* Same liquid cards as directory (spacing + gold CTA orb) */}
@@ -93,8 +93,8 @@ export default async function CountyPage({ params }: PageProps) {
           ))}
         </div>
 
-        <div className="mt-8 text-sm text-[#666]">
-          For advanced filtering and search, use the <Link href="/directory" className="underline text-[#c5a46e]">full Directory Explorer</Link>.
+        <div className="mt-8 text-sm text-[var(--subtle)]">
+          For advanced filtering and search, use the <Link href="/directory" className="underline text-[var(--accent)]">full Directory Explorer</Link>.
         </div>
       </div>
 

@@ -15,11 +15,11 @@ export const metadata = {
 
 export default function CountiesPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <nav className="glass-nav sticky top-0 z-50">
         <div className="mx-auto max-w-7xl px-6 flex h-14 items-center justify-between text-sm">
           <Link href="/" className="font-semibold flex items-center gap-2">
-            Kenyan Schools <span className="text-xs text-[#c5a46e]">by CodeAmani Labs</span>
+            Kenyan Schools <span className="text-xs text-[var(--accent)]">by CodeAmani Labs</span>
           </Link>
           <div className="flex items-center gap-4">
             <Link href="/schools">Index</Link>
@@ -36,9 +36,9 @@ export default function CountiesPage() {
 
       <div className="mx-auto max-w-7xl px-6 pt-12 pb-24">
         <div className="mb-8">
-          <div className="text-xs tracking-[3px] text-[#c5a46e] mb-1">GEOGRAPHIC ORGANIZATION</div>
+          <div className="text-xs tracking-[3px] text-[var(--accent)] mb-1">GEOGRAPHIC ORGANIZATION</div>
           <h1 className="text-5xl font-semibold tracking-tighter">Schools by County</h1>
-          <p className="text-lg text-[#a3a3a3] mt-3 max-w-2xl">
+          <p className="text-lg text-[var(--muted)] mt-3 max-w-2xl">
             Explore Kenya's secondary schools organized by all 47 counties. Each county page provides focused listings with sources, tiers, and unique KSO identifiers for better discoverability.
           </p>
         </div>
@@ -51,19 +51,19 @@ export default function CountiesPage() {
               <Link 
                 key={county} 
                 href={`/counties/${encodeURIComponent(county)}`}
-                className="glass-card p-6 rounded-2xl border border-white/10 hover:border-[#c5a46e]/50 transition group"
+                className="glass-card p-6 rounded-2xl border border-[var(--glass-border)] hover:border-[#c5a46e]/50 transition group"
               >
-                <div className="font-semibold text-xl group-hover:text-[#c5a46e]">{county}</div>
-                <div className="text-sm text-[#a3a3a3] mt-1">{countySchools.length} schools</div>
-                {nationalCount > 0 && <div className="text-xs mt-1 text-[#c5a46e]">{nationalCount} National</div>}
-                <div className="text-xs mt-3 text-[#666] group-hover:underline">View county directory →</div>
+                <div className="font-semibold text-xl group-hover:text-[var(--accent)]">{county}</div>
+                <div className="text-sm text-[var(--muted)] mt-1">{countySchools.length} schools</div>
+                {nationalCount > 0 && <div className="text-xs mt-1 text-[var(--accent)]">{nationalCount} National</div>}
+                <div className="text-xs mt-3 text-[var(--subtle)] group-hover:underline">View county directory →</div>
               </Link>
             );
           })}
         </div>
 
-        <div className="mt-12 text-sm text-[#666]">
-          Looking for the full interactive view? <Link href="/directory" className="text-[#c5a46e] underline">Use the Directory Explorer</Link>.
+        <div className="mt-12 text-sm text-[var(--subtle)]">
+          Looking for the full interactive view? <Link href="/directory" className="text-[var(--accent)] underline">Use the Directory Explorer</Link>.
         </div>
       </div>
 

@@ -101,23 +101,23 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
   return (
     <div className="space-y-4">
       {/* Toolbar — not wrapping school cards */}
-      <div className="rounded-2xl border border-white/10 bg-black/25 backdrop-blur-xl p-5 md:p-6 flex flex-col md:flex-row gap-4 md:items-center">
+      <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--surface)] backdrop-blur-xl p-5 md:p-6 flex flex-col md:flex-row gap-4 md:items-center">
         <div className="flex-1 relative">
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search name, county, nickname or notes..."
-            className="w-full rounded-2xl bg-white/[0.04] pl-12 py-[17px] text-lg placeholder:text-[#666] focus:outline-none border border-white/10 focus:border-[#c5a46e]/50"
+            className="w-full rounded-2xl bg-[var(--card-bg)] pl-12 py-[17px] text-lg text-[var(--fg)] placeholder:text-[var(--subtle)] focus:outline-none border border-[var(--glass-border)] focus:border-[var(--accent)]"
           />
-          <div className="absolute left-5 top-[19px] text-[#c5a46e] text-lg">⌘</div>
+          <div className="absolute left-5 top-[19px] text-[var(--accent)] text-lg">⌘</div>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as 'name' | 'county' | 'tier')}
-            className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm focus:outline-none"
+            className="rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-4 py-2.5 text-sm focus:outline-none"
           >
             <option value="name">Name</option>
             <option value="county">County</option>
@@ -127,7 +127,7 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
           <button
             type="button"
             onClick={() => setView(view === 'grid' ? 'table' : 'grid')}
-            className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm hover:border-[#c5a46e]/40"
+            className="rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-4 py-2.5 text-sm hover:border-[var(--accent)]"
           >
             {view === 'grid' ? 'Table' : 'Grid'}
           </button>
@@ -145,7 +145,7 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
               a.click();
               URL.revokeObjectURL(url);
             }}
-            className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm hover:border-[#c5a46e]/40"
+            className="rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-4 py-2.5 text-sm hover:border-[var(--accent)]"
           >
             Export
           </button>
@@ -154,7 +154,7 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
             <button
               type="button"
               onClick={clearFilters}
-              className="px-3 py-2 text-xs text-[#c5a46e] hover:text-white"
+              className="px-3 py-2 text-xs text-[var(--accent)] hover:opacity-80"
             >
               Clear
             </button>
@@ -163,8 +163,8 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-white/10 bg-black/15 p-5 md:p-6 flex flex-wrap gap-x-2 gap-y-2">
-        <div className="w-full text-[10px] font-mono tracking-[1px] text-[#666] mb-1">FILTER</div>
+      <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--surface)] p-5 md:p-6 flex flex-wrap gap-x-2 gap-y-2">
+        <div className="w-full text-[10px] font-mono tracking-[1px] text-[var(--subtle)] mb-1">FILTER</div>
 
         {ALL_TIERS.map((t) => (
           <button
@@ -192,7 +192,7 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
           <select
             value=""
             onChange={(e) => e.target.value && toggleCounty(e.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm appearance-none focus:outline-none"
+            className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-4 py-2 text-sm appearance-none focus:outline-none"
           >
             <option value="">+ County</option>
             {ALL_COUNTIES.filter((c) => !selectedCounties.includes(c)).map((c) => (
@@ -211,7 +211,7 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
                   key={c}
                   type="button"
                   onClick={() => toggleCounty(c)}
-                  className="text-xs bg-[#c5a46e] text-black pl-3 pr-2 py-px rounded-full flex items-center gap-1"
+                  className="text-xs bg-[var(--accent)] text-black pl-3 pr-2 py-px rounded-full flex items-center gap-1"
                 >
                   {c} <span className="opacity-70">×</span>
                 </button>
@@ -222,8 +222,8 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
       </div>
 
       {/* Count */}
-      <div className="px-1 py-1 text-xs flex items-center text-[#a3a3a3]">
-        <span className="text-[#c5a46e] font-medium">{filtered.length.toLocaleString()}</span>
+      <div className="px-1 py-1 text-xs flex items-center text-[var(--muted)]">
+        <span className="text-[var(--accent)] font-medium">{filtered.length.toLocaleString()}</span>
         &nbsp;schools found
         {hasFilters && ' (filtered)'}
       </div>
@@ -249,31 +249,34 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
           ))}
         </div>
       ) : (
-        <div className="overflow-auto rounded-2xl border border-white/10">
+        <div className="overflow-auto rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)]">
           <table className="w-full min-w-[860px]">
             <thead>
-              <tr className="border-b border-white/10 bg-black/30 text-xs text-left">
-                <th className="py-3 px-6 font-normal text-[#888]">School</th>
-                <th className="py-3 px-5 font-normal text-[#888]">County</th>
-                <th className="py-3 px-5 font-normal text-[#888]">Tier</th>
-                <th className="py-3 px-5 font-normal text-[#888]">Gender</th>
-                <th className="py-3 px-5 font-normal text-[#888]">Rank</th>
+              <tr className="border-b border-[var(--glass-border)] bg-[var(--surface)] text-xs text-left">
+                <th className="py-3 px-6 font-normal text-[var(--subtle)]">School</th>
+                <th className="py-3 px-5 font-normal text-[var(--subtle)]">County</th>
+                <th className="py-3 px-5 font-normal text-[var(--subtle)]">Tier</th>
+                <th className="py-3 px-5 font-normal text-[var(--subtle)]">Gender</th>
+                <th className="py-3 px-5 font-normal text-[var(--subtle)]">Rank</th>
                 <th></th>
               </tr>
             </thead>
-            <tbody className="text-sm">
+            <tbody className="text-sm text-[var(--fg)]">
               {filtered.slice(0, compact ? 25 : 120).map((s) => (
-                <tr key={s.id} className="border-b border-white/5 hover:bg-white/[0.015] group">
+                <tr
+                  key={s.id}
+                  className="border-b border-[var(--glass-border)] hover:bg-[var(--surface)] group"
+                >
                   <td className="py-3 px-6 font-medium">
                     <Link
                       href={`/schools/${s.slug}`}
-                      className="text-[#c5a46e] group-hover:underline"
+                      className="text-[var(--accent)] group-hover:underline"
                     >
                       {s.name}
                     </Link>
-                    <div className="font-mono text-[10px] text-[#c5a46e]">{s.indexNo}</div>
+                    <div className="font-mono text-[10px] text-[var(--accent)]">{s.indexNo}</div>
                   </td>
-                  <td className="py-3 px-5 text-[#aaa]">{s.county}</td>
+                  <td className="py-3 px-5 text-[var(--muted)]">{s.county}</td>
                   <td className="py-3 px-5">
                     <span className={`badge ${getTierClass(s.tier)}`}>{formatTier(s.tier)}</span>
                   </td>
@@ -282,14 +285,16 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
                       <span className={`badge ${getGenderClass(s.gender)}`}>{s.gender}</span>
                     )}
                   </td>
-                  <td className="py-3 px-5 font-mono text-xs text-[#666]">{s.rank ?? '—'}</td>
+                  <td className="py-3 px-5 font-mono text-xs text-[var(--subtle)]">
+                    {s.rank ?? '—'}
+                  </td>
                   <td className="py-3 px-5 text-right">
                     <Link
                       href={`/schools/${s.slug}`}
-                      className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#c5a46e]"
+                      className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]"
                     >
                       View profile
-                      <span className="grid h-8 w-8 place-items-center rounded-full border border-[#c5a46e]/55 text-sm">
+                      <span className="grid h-8 w-8 place-items-center rounded-full border border-[var(--accent)]/55 text-sm">
                         →
                       </span>
                     </Link>
@@ -302,9 +307,9 @@ export default function DirectoryExplorer({ schools, compact = false }: Props) {
       )}
 
       {filtered.length > limit && (
-        <div className="py-4 text-center text-sm text-[#666]">
+        <div className="py-4 text-center text-sm text-[var(--subtle)]">
           Showing first {limit} ·{' '}
-          <Link href="/directory" className="text-[#c5a46e]">
+          <Link href="/directory" className="text-[var(--accent)]">
             View full directory
           </Link>
         </div>

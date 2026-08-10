@@ -172,27 +172,27 @@ export default function SchoolsIndexClient() {
   const groupKeys = Object.keys(grouped);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <div className="mx-auto max-w-7xl px-6 pt-10 pb-16">
         {/* Header (static part moved to server for SEO if needed, but here for completeness) */}
         <div className="mb-8">
-          <div className="section-label uppercase text-xs tracking-[3px] text-[#c5a46e] mb-1">COMPLETE ARCHIVE</div>
+          <div className="section-label uppercase text-xs tracking-[3px] text-[var(--accent)] mb-1">COMPLETE ARCHIVE</div>
           <h1 className="hero-title text-5xl sm:text-6xl font-semibold tracking-[-2.5px] mb-3">
             Kenyan Schools Index
           </h1>
-          <p className="text-lg text-[#a3a3a3] max-w-3xl">
+          <p className="text-lg text-[var(--muted)] max-w-3xl">
             Search and browse 1,127+ secondary schools. Grouped primarily by county. 
-            Each school has a unique <span className="font-mono text-[#c5a46e]">KSO-XXXX</span> index number. 
+            Each school has a unique <span className="font-mono text-[var(--accent)]">KSO-XXXX</span> index number. 
             Built by CodeAmani Labs.
           </p>
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[#666]">
-            <span><span className="font-semibold text-[#f5f5f5]">{allSchools.length}</span> total schools</span>
-            <span><span className="font-semibold text-[#f5f5f5]">{totalItems}</span> matching</span>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[var(--subtle)]">
+            <span><span className="font-semibold text-[var(--fg)]">{allSchools.length}</span> total schools</span>
+            <span><span className="font-semibold text-[var(--fg)]">{totalItems}</span> matching</span>
           </div>
         </div>
 
         {/* Sticky Filters */}
-        <div className="sticky top-14 z-40 glass-card rounded-3xl p-5 mb-6 border border-white/10 bg-[#050505]/95 backdrop-blur">
+        <div className="sticky top-14 z-40 glass-card rounded-3xl p-5 mb-6 border border-[var(--glass-border)] bg-[var(--bg)]/95 backdrop-blur">
           <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center">
             {/* Search */}
             <input
@@ -200,22 +200,22 @@ export default function SchoolsIndexClient() {
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
               placeholder="Search name, county, KSO-XXXX..."
-              className="flex-1 w-full bg-black/40 border border-white/15 rounded-2xl px-4 py-3 text-base placeholder:text-[#666] focus:outline-none focus:border-[#c5a46e]/60"
+              className="flex-1 w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 text-base placeholder:text-[var(--subtle)] focus:outline-none focus:border-[#c5a46e]/60"
             />
 
             {/* Group by */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-[#666] uppercase tracking-widest">Group</span>
-              <div className="flex rounded-2xl border border-white/15 overflow-hidden">
+              <span className="text-xs text-[var(--subtle)] uppercase tracking-widest">Group</span>
+              <div className="flex rounded-2xl border border-[var(--glass-border)] overflow-hidden">
                 <button
                   onClick={() => { setGroupBy('county'); setCurrentPage(1); }}
-                  className={`px-4 py-1.5 text-sm transition ${groupBy === 'county' ? 'bg-[#c5a46e] text-[#050505] font-medium' : 'hover:bg-white/5'}`}
+                  className={`px-4 py-1.5 text-sm transition ${groupBy === 'county' ? 'bg-[var(--accent)] text-[var(--on-accent)] font-medium' : 'hover:bg-[var(--surface)]'}`}
                 >
                   County
                 </button>
                 <button
                   onClick={() => { setGroupBy('letter'); setCurrentPage(1); }}
-                  className={`px-4 py-1.5 text-sm transition ${groupBy === 'letter' ? 'bg-[#c5a46e] text-[#050505] font-medium' : 'hover:bg-white/5'}`}
+                  className={`px-4 py-1.5 text-sm transition ${groupBy === 'letter' ? 'bg-[var(--accent)] text-[var(--on-accent)] font-medium' : 'hover:bg-[var(--surface)]'}`}
                 >
                   Letter
                 </button>
@@ -228,7 +228,7 @@ export default function SchoolsIndexClient() {
                 <button
                   key={tier}
                   onClick={() => toggleTier(tier)}
-                  className={`text-xs px-3 py-1 rounded-full border transition ${selectedTiers.includes(tier) ? 'bg-[#c5a46e] text-[#050505] border-[#c5a46e]' : 'border-white/20 hover:border-[#c5a46e]/40'}`}
+                  className={`text-xs px-3 py-1 rounded-full border transition ${selectedTiers.includes(tier) ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[#c5a46e]' : 'border-[var(--glass-border)] hover:border-[#c5a46e]/40'}`}
                 >
                   {tier}
                 </button>
@@ -241,7 +241,7 @@ export default function SchoolsIndexClient() {
                 <button
                   key={gender}
                   onClick={() => toggleGender(gender)}
-                  className={`text-xs px-3 py-1 rounded-full border transition ${selectedGenders.includes(gender) ? 'bg-[#c5a46e] text-[#050505] border-[#c5a46e]' : 'border-white/20 hover:border-[#c5a46e]/40'}`}
+                  className={`text-xs px-3 py-1 rounded-full border transition ${selectedGenders.includes(gender) ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[#c5a46e]' : 'border-[var(--glass-border)] hover:border-[#c5a46e]/40'}`}
                 >
                   {gender}
                 </button>
@@ -249,13 +249,13 @@ export default function SchoolsIndexClient() {
             </div>
 
             {/* Sort */}
-            <select value={sortBy} onChange={(e) => { setSortBy(e.target.value as any); setCurrentPage(1); }} className="bg-black/40 border border-white/15 rounded-2xl px-3 py-2 text-sm">
+            <select value={sortBy} onChange={(e) => { setSortBy(e.target.value as any); setCurrentPage(1); }} className="bg-black/40 border border-[var(--glass-border)] rounded-2xl px-3 py-2 text-sm">
               <option value="name">Sort: Name</option>
               <option value="indexNo">Sort: Index</option>
             </select>
 
             {/* Page size */}
-            <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }} className="bg-black/40 border border-white/15 rounded-2xl px-3 py-2 text-sm">
+            <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }} className="bg-black/40 border border-[var(--glass-border)] rounded-2xl px-3 py-2 text-sm">
               <option value={25}>25/page</option>
               <option value={50}>50/page</option>
               <option value={100}>100/page</option>
@@ -263,7 +263,7 @@ export default function SchoolsIndexClient() {
             </select>
 
             {hasActiveFilters && (
-              <button onClick={clearFilters} className="text-xs px-4 py-2 rounded-full border border-white/20 hover:bg-red-500/10 text-red-400">Clear</button>
+              <button onClick={clearFilters} className="text-xs px-4 py-2 rounded-full border border-[var(--glass-border)] hover:bg-red-500/10 text-red-400">Clear</button>
             )}
 
             {/* Export current page only */}
@@ -290,7 +290,7 @@ export default function SchoolsIndexClient() {
                     a.click();
                     URL.revokeObjectURL(url);
                   }}
-                  className="text-xs px-3 py-1.5 rounded-2xl border border-white/20 hover:bg-white/5"
+                  className="text-xs px-3 py-1.5 rounded-2xl border border-[var(--glass-border)] hover:bg-[var(--surface)]"
                 >
                   Export page CSV
                 </button>
@@ -313,7 +313,7 @@ export default function SchoolsIndexClient() {
                     a.click();
                     URL.revokeObjectURL(url);
                   }}
-                  className="text-xs px-3 py-1.5 rounded-2xl border border-white/20 hover:bg-white/5"
+                  className="text-xs px-3 py-1.5 rounded-2xl border border-[var(--glass-border)] hover:bg-[var(--surface)]"
                 >
                   Export page JSON
                 </button>
@@ -330,13 +330,13 @@ export default function SchoolsIndexClient() {
                   prompt('Copy this link:', window.location.href);
                 }
               }}
-              className="text-xs px-3 py-1.5 rounded-2xl border border-white/20 hover:bg-white/5"
+              className="text-xs px-3 py-1.5 rounded-2xl border border-[var(--glass-border)] hover:bg-[var(--surface)]"
             >
               Copy link
             </button>
           </div>
 
-          <div className="text-xs text-[#666] mt-3">
+          <div className="text-xs text-[var(--subtle)] mt-3">
             Showing {Math.min(startIndex + 1, totalItems)}–{endIndex} of {totalItems} • Page {currentPage} of {Math.max(1, Math.ceil(totalItems / pageSize))}
           </div>
         </div>
@@ -344,7 +344,7 @@ export default function SchoolsIndexClient() {
         {/* Results - Grouped + Paginated */}
         <div className="space-y-10">
           {Object.keys(paginatedGrouped || {}).length === 0 && (
-            <div className="text-center py-12 text-[#666]">
+            <div className="text-center py-12 text-[var(--subtle)]">
               No matches. <button onClick={clearFilters} className="underline">Clear all</button>
             </div>
           )}
@@ -354,24 +354,24 @@ export default function SchoolsIndexClient() {
             return (
               <section key={key} className="scroll-mt-20">
                 <div className="flex items-baseline gap-3 mb-3">
-                  <h2 className="text-3xl font-semibold tracking-tighter text-[#c5a46e]">{key}</h2>
-                  <span className="text-sm text-[#666] font-mono">{items.length} schools</span>
+                  <h2 className="text-3xl font-semibold tracking-tighter text-[var(--accent)]">{key}</h2>
+                  <span className="text-sm text-[var(--subtle)] font-mono">{items.length} schools</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-sm">
                   {items.map((school: School) => (
                     <Link 
                       key={school.id} 
                       href={`/schools/${school.slug}`} 
-                      className="group flex items-center justify-between gap-3 py-2 border-b border-white/5 hover:border-[#c5a46e]/30 hover:text-[#c5a46e] transition-all"
+                      className="group flex items-center justify-between gap-3 py-2 border-b border-white/5 hover:border-[#c5a46e]/30 hover:text-[var(--accent)] transition-all"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="font-mono text-xs text-[#c5a46e] shrink-0">{school.indexNo}</span>
+                        <span className="font-mono text-xs text-[var(--accent)] shrink-0">{school.indexNo}</span>
                         <span className="truncate group-hover:underline">{school.name}</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0 text-xs">
-                        <span className={`badge ${school.tier === 'National' ? 'badge-national' : 'border-white/10'}`}>{school.tier}</span>
+                        <span className={`badge ${school.tier === 'National' ? 'badge-national' : 'border-[var(--glass-border)]'}`}>{school.tier}</span>
                         {school.gender && (
-                          <span className="badge text-[10px] border-white/10">{school.gender}</span>
+                          <span className="badge text-[10px] border-[var(--glass-border)]">{school.gender}</span>
                         )}
                       </div>
                     </Link>
@@ -384,19 +384,19 @@ export default function SchoolsIndexClient() {
 
         {/* Pagination */}
         {Math.ceil(totalItems / pageSize) > 1 && (
-          <div className="mt-10 flex flex-wrap gap-2 items-center justify-center pt-6 border-t border-white/10">
+          <div className="mt-10 flex flex-wrap gap-2 items-center justify-center pt-6 border-t border-[var(--glass-border)]">
             <button 
               onClick={() => changePage(currentPage - 1)} 
               disabled={currentPage === 1} 
-              className="px-4 py-2 rounded-2xl border border-white/15 disabled:opacity-40 hover:bg-white/5"
+              className="px-4 py-2 rounded-2xl border border-[var(--glass-border)] disabled:opacity-40 hover:bg-[var(--surface)]"
             >
               Prev
             </button>
-            <span className="px-4 text-sm text-[#666]">Page {currentPage} / {Math.ceil(totalItems / pageSize)}</span>
+            <span className="px-4 text-sm text-[var(--subtle)]">Page {currentPage} / {Math.ceil(totalItems / pageSize)}</span>
             <button 
               onClick={() => changePage(currentPage + 1)} 
               disabled={currentPage >= Math.ceil(totalItems / pageSize)} 
-              className="px-4 py-2 rounded-2xl border border-white/15 disabled:opacity-40 hover:bg-white/5"
+              className="px-4 py-2 rounded-2xl border border-[var(--glass-border)] disabled:opacity-40 hover:bg-[var(--surface)]"
             >
               Next
             </button>

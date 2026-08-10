@@ -11,25 +11,25 @@ function SignUpForm() {
   const [state, formAction, isPending] = useActionState(signUpWithEmail, null);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5] flex flex-col items-center justify-center px-6">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] flex flex-col items-center justify-center px-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c5a46e] to-[#9a7440] text-[#050505] font-semibold mb-4">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c5a46e] to-[#9a7440] text-[var(--on-accent)] font-semibold mb-4">
             KS
           </div>
           <h1 className="text-3xl font-semibold tracking-tight">Create account</h1>
-          <p className="mt-2 text-sm text-[#c5b9a3]">
+          <p className="mt-2 text-sm text-[var(--muted)]">
             For contributors and directory stewards
           </p>
         </div>
 
         <form
           action={formAction}
-          className="glass-card rounded-3xl border border-white/10 p-7 space-y-4"
+          className="glass-card rounded-3xl border border-[var(--glass-border)] p-7 space-y-4"
         >
           <input type="hidden" name="next" value={next} />
           <div>
-            <label htmlFor="name" className="block text-xs uppercase tracking-wider text-[#c5a46e] mb-1">
+            <label htmlFor="name" className="block text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
               Full name
             </label>
             <input
@@ -38,11 +38,11 @@ function SignUpForm() {
               type="text"
               required
               autoComplete="name"
-              className="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm"
+              className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-xs uppercase tracking-wider text-[#c5a46e] mb-1">
+            <label htmlFor="email" className="block text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
               Email
             </label>
             <input
@@ -51,11 +51,11 @@ function SignUpForm() {
               type="email"
               required
               autoComplete="email"
-              className="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm"
+              className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="password" className="block text-xs uppercase tracking-wider text-[#c5a46e] mb-1">
+            <label htmlFor="password" className="block text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
               Password
             </label>
             <input
@@ -65,9 +65,9 @@ function SignUpForm() {
               required
               minLength={8}
               autoComplete="new-password"
-              className="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm"
+              className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
             />
-            <p className="mt-1 text-[10px] text-[#666]">At least 8 characters</p>
+            <p className="mt-1 text-[10px] text-[var(--subtle)]">At least 8 characters</p>
           </div>
 
           {state?.error && (
@@ -79,15 +79,15 @@ function SignUpForm() {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-2xl bg-[#c5a46e] py-3 text-sm font-semibold text-[#050505] hover:bg-[#d4b48c] disabled:opacity-60"
+            className="w-full rounded-2xl bg-[var(--accent)] py-3 text-sm font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c] disabled:opacity-60"
           >
             {isPending ? 'Creating…' : 'Create account'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-[#666]">
+        <p className="mt-6 text-center text-sm text-[var(--subtle)]">
           Already have an account?{' '}
-          <Link href={`/auth/sign-in?next=${encodeURIComponent(next)}`} className="text-[#c5a46e] underline">
+          <Link href={`/auth/sign-in?next=${encodeURIComponent(next)}`} className="text-[var(--accent)] underline">
             Sign in
           </Link>
         </p>
@@ -98,7 +98,7 @@ function SignUpForm() {
 
 export default function SignUpPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#050505]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
       <SignUpForm />
     </Suspense>
   );

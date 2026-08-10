@@ -5,14 +5,12 @@
   --font-mono: var(--font-geist-mono);
 
   /* === PREMIUM OBSIDIAN GOLD PALETTE === */
-  /* Deep authoritative dark base */
   --obsidian-950: #050505;
   --obsidian-900: #0a0a0a;
   --obsidian-800: #111111;
   --obsidian-700: #1a1a1a;
   --obsidian-600: #222222;
 
-  /* Obsidian Gold - premium metallic */
   --gold-50: #f8f4e9;
   --gold-100: #f0e6d0;
   --gold-200: #e3d1a8;
@@ -21,186 +19,312 @@
   --gold-600: #9a7440;
   --gold-700: #7a5a32;
 
-  /* Supporting authoritative colors - improved contrast for dark glass */
+  /* Semantic text (synced with active theme below) */
   --ink: #f8f4eb;
   --ink-muted: #c5b9a3;
-  --ink-subtle: #a99c7f;  /* warmer + higher contrast for labels on dark glass */
+  --ink-subtle: #8a8070;
 
-  /* Glass surfaces */
   --glass: rgba(255, 255, 255, 0.07);
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-strong: rgba(255, 255, 255, 0.14);
+
+  /* Surfaces + readability roles */
+  --bg: #050505;
+  --fg: #f8f4eb;
+  --muted: #c5b9a3;
+  --subtle: #8a8070;
+  --accent: #c5a46e;
+  --on-accent: #050505;
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --card-fg: #f0ebe3;
+  --card-muted: #b8ad97;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --surface: rgba(255, 255, 255, 0.04);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --theme-mode: dark;
 }
 
 /* ============================================
-   MULTIPLE DYNAMIC THEMES (user selectable)
-   Apply via <html data-theme="name"> 
+   DYNAMIC THEMES — <html data-theme="…">
 ============================================ */
 
-/* 1. Obsidian Gold (current premium dark) */
+/* 1. Obsidian Gold (default dark) */
 [data-theme="obsidian-gold"],
 :root {
   --bg: #050505;
   --fg: #f8f4eb;
   --muted: #c5b9a3;
-  --subtle: #a99c7f;
+  --subtle: #8a8070;
   --accent: #c5a46e;
+  --on-accent: #050505;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
   --glass: rgba(255, 255, 255, 0.07);
   --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(255, 255, 255, 0.14);
   --card-bg: rgba(255, 255, 255, 0.07);
+  --card-fg: #f0ebe3;
+  --card-muted: #b8ad97;
+  --card-border: rgba(255, 255, 255, 0.14);
+  --surface: rgba(255, 255, 255, 0.04);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --theme-mode: dark;
+  color-scheme: dark;
 }
 
-/* 2. Cream Document (inspired by style demo PDF - light & readable) */
+/* 2. Cream Document — light, high readability */
 [data-theme="cream"] {
-  --bg: #f8f4eb;
-  --fg: #2c2721;
-  --muted: #5c5346;
-  --subtle: #766b5c;
-  --accent: #9a7440;
-  --glass: rgba(44, 39, 33, 0.06);
-  --glass-border: rgba(44, 39, 33, 0.15);
-  --card-bg: #f1e9d9;
+  --bg: #f6f0e4;
+  --fg: #1f1a14;
+  --muted: #4a4238;
+  --subtle: #6b6154;
+  --accent: #8a6230;
+  --on-accent: #fffaf0;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
+  --glass: rgba(31, 26, 20, 0.04);
+  --glass-border: rgba(31, 26, 20, 0.14);
+  --glass-strong: rgba(31, 26, 20, 0.08);
+  --card-bg: #fffdf8;
+  --card-fg: #1f1a14;
+  --card-muted: #4a4238;
+  --card-border: rgba(31, 26, 20, 0.12);
+  --surface: #efe6d4;
+  --shadow: 0 10px 28px rgba(31, 26, 20, 0.08);
+  --theme-mode: light;
+  color-scheme: light;
   color: var(--fg);
   background: var(--bg);
 }
 
-/* 3. Midnight Sapphire (cool dark variant) */
+/* 3. Midnight Sapphire */
 [data-theme="sapphire"] {
   --bg: #0a0f1e;
   --fg: #e8f0ff;
   --muted: #a8c0e8;
-  --subtle: #6b8ac2;
+  --subtle: #7a94c4;
   --accent: #7aa8ff;
+  --on-accent: #061018;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
   --glass: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(120, 160, 255, 0.18);
-  --card-bg: rgba(255, 255, 255, 0.04);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-fg: #e8f0ff;
+  --card-muted: #a8c0e8;
+  --card-border: rgba(120, 160, 255, 0.2);
+  --surface: rgba(255, 255, 255, 0.03);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --theme-mode: dark;
+  color-scheme: dark;
 }
 
-/* 4. Savanna Earth (warm Kenya-inspired) */
+/* 4. Savanna Earth */
 [data-theme="savanna"] {
   --bg: #1a140f;
   --fg: #f4e9d8;
   --muted: #d4b68a;
   --subtle: #b38d5e;
   --accent: #d4a017;
+  --on-accent: #1a140f;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
   --glass: rgba(244, 233, 216, 0.07);
-  --glass-border: rgba(212, 160, 23, 0.2);
-  --card-bg: rgba(244, 233, 216, 0.05);
+  --glass-border: rgba(212, 160, 23, 0.22);
+  --glass-strong: rgba(244, 233, 216, 0.1);
+  --card-bg: rgba(244, 233, 216, 0.06);
+  --card-fg: #f4e9d8;
+  --card-muted: #d4b68a;
+  --card-border: rgba(212, 160, 23, 0.25);
+  --surface: rgba(244, 233, 216, 0.04);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --theme-mode: dark;
+  color-scheme: dark;
 }
 
-/* 5. Pure Obsidian (minimal, high contrast dark) */
+/* 5. Pure Obsidian */
 [data-theme="obsidian"] {
   --bg: #000000;
-  --fg: #f0f0f0;
+  --fg: #f2f2f2;
   --muted: #b0b0b0;
-  --subtle: #888888;
+  --subtle: #8a8a8a;
   --accent: #e0e0e0;
+  --on-accent: #000000;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
   --glass: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --card-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-fg: #f2f2f2;
+  --card-muted: #b0b0b0;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --surface: rgba(255, 255, 255, 0.03);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --theme-mode: dark;
+  color-scheme: dark;
 }
 
-/* 6. Dawn Light (soft, clean light mode) */
+/* 6. Dawn Light */
 [data-theme="dawn"] {
-  --bg: #f9f7f2;
-  --fg: #2f2a24;
-  --muted: #6a6258;
-  --subtle: #8a8175;
-  --accent: #8c6642;
-  --glass: rgba(0, 0, 0, 0.03);
+  --bg: #f7f4ee;
+  --fg: #241f19;
+  --muted: #524a40;
+  --subtle: #72685c;
+  --accent: #7a5834;
+  --on-accent: #fffaf3;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
+  --glass: rgba(0, 0, 0, 0.035);
   --glass-border: rgba(0, 0, 0, 0.12);
-  --card-bg: #f1ede3;
+  --glass-strong: rgba(0, 0, 0, 0.06);
+  --card-bg: #ffffff;
+  --card-fg: #241f19;
+  --card-muted: #524a40;
+  --card-border: rgba(0, 0, 0, 0.1);
+  --surface: #efeae1;
+  --shadow: 0 10px 28px rgba(36, 31, 25, 0.07);
+  --theme-mode: light;
+  color-scheme: light;
+  color: var(--fg);
+  background: var(--bg);
 }
 
-/* 7. Forest Teal (Kenya nature-inspired) */
+/* 7. Forest Teal */
 [data-theme="forest"] {
   --bg: #0f1a17;
   --fg: #e8f0ed;
   --muted: #9ebdb3;
   --subtle: #6b8f82;
   --accent: #5aa38a;
+  --on-accent: #061410;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
   --glass: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(90, 163, 138, 0.2);
-  --card-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(90, 163, 138, 0.22);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-fg: #e8f0ed;
+  --card-muted: #9ebdb3;
+  --card-border: rgba(90, 163, 138, 0.25);
+  --surface: rgba(255, 255, 255, 0.03);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --theme-mode: dark;
+  color-scheme: dark;
 }
 
-/* 8. Amethyst (rich purple premium) */
+/* 8. Amethyst */
 [data-theme="amethyst"] {
   --bg: #120c1a;
   --fg: #f2e9ff;
   --muted: #c5a8e0;
   --subtle: #9a7db8;
   --accent: #b38be8;
+  --on-accent: #140a1c;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
   --glass: rgba(255, 255, 255, 0.06);
   --glass-border: rgba(179, 139, 232, 0.22);
-  --card-bg: rgba(255, 255, 255, 0.045);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-fg: #f2e9ff;
+  --card-muted: #c5a8e0;
+  --card-border: rgba(179, 139, 232, 0.25);
+  --surface: rgba(255, 255, 255, 0.03);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --theme-mode: dark;
+  color-scheme: dark;
 }
 
-/* Premium Base - respects dynamic themes */
+/* Premium Base — always theme tokens */
+html {
+  background: var(--bg);
+  color: var(--fg);
+}
+
 body {
   font-family: var(--font-geist-sans);
   background: var(--bg);
   color: var(--fg);
 }
 
-/* Update glass components to use theme vars */
 .glass,
 .glass-card,
 .glass-strong,
 .glass-nav {
   background: var(--glass);
   border-color: var(--glass-border);
-}
-
-.glass-card {
-  background: var(--card-bg, var(--glass));
-}
-
-/* Make main containers theme-aware */
-.min-h-screen {
-  background: var(--bg);
   color: var(--fg);
 }
 
+.glass-card {
+  background: var(--card-bg);
+  color: var(--card-fg);
+}
+
+.min-h-screen {
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+}
+
 /* ============================================
-   ADDITIONAL ADAPTATIONS: Badges, Tables, Forms, etc.
+   Forms, tables, badges — theme tokens
 ============================================ */
 
-/* Badges - fully theme aware */
 .badge {
   border-color: var(--glass-border);
   font-weight: 500;
 }
 
 .badge-national {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .badge-extra {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--muted);
+  border-color: var(--glass-border);
 }
 
 .badge-county {
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
   color: var(--subtle);
+  border-color: var(--glass-border);
 }
 
 .badge-sne {
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent);
 }
 
-/* Gender */
-.badge-boys { background: color-mix(in srgb, #3b82f6 14%, transparent); color: #bae0fd; }
-.badge-girls { background: color-mix(in srgb, #ec4899 14%, transparent); color: #f8c1dc; }
-.badge-mixed { background: color-mix(in srgb, #10b981 14%, transparent); color: #8de9c4; }
+/* Gender — readable on both light & dark via mix */
+.badge-boys {
+  background: color-mix(in srgb, #3b82f6 16%, var(--card-bg));
+  color: color-mix(in srgb, #1d4ed8 55%, var(--fg));
+}
+.badge-girls {
+  background: color-mix(in srgb, #ec4899 14%, var(--card-bg));
+  color: color-mix(in srgb, #be185d 50%, var(--fg));
+}
+.badge-mixed {
+  background: color-mix(in srgb, #10b981 14%, var(--card-bg));
+  color: color-mix(in srgb, #047857 50%, var(--fg));
+}
 
-/* Tables */
 table, .data-table {
   border-color: var(--glass-border);
+  color: var(--fg);
 }
 
 .data-table th {
@@ -215,32 +339,35 @@ table, .data-table {
 }
 
 .data-table tr:hover td {
-  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
-/* Form controls */
 input, textarea, select {
-  background-color: color-mix(in srgb, var(--bg) 75%, var(--card-bg));
+  background-color: var(--surface);
   border-color: var(--glass-border);
   color: var(--fg);
 }
 
 input::placeholder, textarea::placeholder {
   color: var(--subtle);
+  opacity: 1;
 }
 
-/* Buttons */
-.glass button, .glass-card button {
-  transition: all 0.1s ease;
+option {
+  background: var(--bg);
+  color: var(--fg);
 }
 
-/* Accents and links */
-.text-\[\#c5a46e\], .text-\[\#c5b9a3\] {
+/* Gold brand accent (not muted body text) */
+.text-\[\#c5a46e\],
+a.text-\[\#c5a46e\],
+a[class*="text-[#c5a46e]"] {
   color: var(--accent) !important;
 }
 
-a.text-\[\#c5a46e\] {
-  color: var(--accent) !important;
+/* Muted warm body — keep as muted, never force accent */
+.text-\[\#c5b9a3\] {
+  color: var(--muted) !important;
 }
 
 @theme inline {
@@ -282,9 +409,9 @@ a.text-\[\#c5a46e\] {
   border-color: var(--gold-400);
 }
 
-/* === Liquid display cards (Deep Philosophy grammar, KS gold brand) === */
+/* === Liquid display cards — theme-aware surfaces & readable text === */
 .liquid-card {
-  --liquid-accent: #c5a46e;
+  --liquid-accent: var(--accent);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -293,22 +420,44 @@ a.text-\[\#c5a46e\] {
   padding: clamp(18px, 3.5vw, 28px);
   border-radius: 22px;
   overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.075) 0%,
-    rgba(255, 255, 255, 0.02) 45%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  color: var(--card-fg);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease;
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Soft inset highlight only when dark glass looks good */
+[data-theme="obsidian-gold"] .liquid-card,
+[data-theme="sapphire"] .liquid-card,
+[data-theme="savanna"] .liquid-card,
+[data-theme="obsidian"] .liquid-card,
+[data-theme="forest"] .liquid-card,
+[data-theme="amethyst"] .liquid-card,
+:root:not([data-theme]) .liquid-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="cream"] .liquid-card,
+[data-theme="dawn"] .liquid-card {
+  background: var(--card-bg);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 .liquid-card--featured {
@@ -372,7 +521,7 @@ a.text-\[\#c5a46e\] {
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #5a6078;
+  color: var(--subtle);
 }
 
 .liquid-card__pill {
@@ -409,7 +558,7 @@ a.text-\[\#c5a46e\] {
   font-weight: 600;
   font-style: italic;
   line-height: 1.3;
-  color: #eef0f5;
+  color: var(--card-fg);
   letter-spacing: -0.01em;
 }
 
@@ -422,7 +571,7 @@ a.text-\[\#c5a46e\] {
   flex: 1;
   font-size: 14px;
   line-height: 1.65;
-  color: #a3a8b8;
+  color: var(--card-muted);
 }
 
 .liquid-card__desc--italic {
@@ -462,9 +611,17 @@ a.text-\[\#c5a46e\] {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(197, 164, 110, 0.07), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 100% 60%, rgba(197, 164, 110, 0.04), transparent 50%),
-    radial-gradient(ellipse 45% 35% at 0% 85%, rgba(154, 116, 64, 0.05), transparent 45%);
+    radial-gradient(ellipse 70% 45% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 60%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 50%),
+    radial-gradient(ellipse 45% 35% at 0% 85%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 45%);
+}
+
+[data-theme="cream"] .liquid-ambient,
+[data-theme="dawn"] .liquid-ambient {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 80%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 50%);
+  opacity: 0.85;
 }
 
 .liquid-gallery {
@@ -502,13 +659,13 @@ a.text-\[\#c5a46e\] {
   font-style: italic;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #eef0f5;
+  color: var(--card-fg);
 }
 
 .school-liquid-card .liquid-card__desc {
   font-size: 14px;
   line-height: 1.65;
-  color: #a3a8b8;
+  color: var(--card-muted);
 }
 
 .school-liquid-card .liquid-card__watermark {
@@ -550,7 +707,7 @@ h1.school-name {
   font-style: italic;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: #c5a46e;
+  color: var(--accent);
 }
 
 /* Section headers with thin gold underline (inspired by PDF content pages) */
@@ -569,33 +726,34 @@ h1.school-name {
   background: linear-gradient(to right, #c5a46e, transparent);
 }
 
-/* Premium info / metadata card (like cover page framed box) */
+/* Premium info / metadata card */
 .info-card {
-  background: rgba(0,0,0,0.4);
-  border: 1px solid #c5a46e;
+  background: var(--card-bg);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   padding: 1rem 1.25rem;
+  color: var(--card-fg);
 }
 .info-card .label {
   font-size: 0.65rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #c5a46e;
+  color: var(--accent);
   font-weight: 500;
 }
 .info-card .value {
   font-size: 0.875rem;
-  color: #e8dcc0;
+  color: var(--card-fg);
   margin-top: 1px;
 }
 
-/* Elegant callout boxes (left gold bar + cream tint on dark) */
+/* Callout boxes */
 .callout {
-  border-left: 4px solid #c5a46e;
-  background: rgba(197, 164, 110, 0.06);
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card-bg));
   padding: 1rem 1.25rem;
   border-radius: 0 8px 8px 0;
-  color: #e8dcc0;
+  color: var(--fg);
 }
 
 /* Obsidian Gold cover-inspired hero background (concentric subtle rings) */
@@ -658,56 +816,66 @@ h1.school-name {
   background: linear-gradient(to right, var(--gold-400), transparent);
 }
 
-/* Premium Badges - Authoritative */
+/* Premium Badges — theme tokens (do not hardcode light-on-dark) */
 .badge {
   @apply inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium tracking-wide;
   border: 1px solid var(--glass-border);
+  color: var(--fg);
 }
 
 .badge-national {
-  background: rgba(197, 164, 110, 0.15);
-  color: var(--gold-400);
-  border-color: rgba(197, 164, 110, 0.3);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .badge-extra {
-  background: rgba(255,255,255,0.08);
-  color: #d1d5db;
-  border-color: rgba(255,255,255,0.15);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  color: var(--muted);
+  border-color: var(--glass-border);
 }
 
 .badge-county {
-  background: rgba(255,255,255,0.05);
-  color: #a3a3a3;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  color: var(--subtle);
+  border-color: var(--glass-border);
 }
 
 .badge-sne {
-  background: rgba(147, 51, 234, 0.15);
-  color: #c4b5fd;
+  background: color-mix(in srgb, #9333ea 14%, transparent);
+  color: color-mix(in srgb, #7e22ce 40%, var(--fg));
 }
 
-/* Gender badges - subtle */
-.badge-boys { background: rgba(59, 130, 246, 0.12); color: #93c5fd; }
-.badge-girls { background: rgba(236, 72, 153, 0.12); color: #f9a8d4; }
-.badge-mixed { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
+.badge-boys {
+  background: color-mix(in srgb, #3b82f6 14%, var(--card-bg));
+  color: color-mix(in srgb, #1d4ed8 45%, var(--fg));
+}
+.badge-girls {
+  background: color-mix(in srgb, #ec4899 12%, var(--card-bg));
+  color: color-mix(in srgb, #be185d 40%, var(--fg));
+}
+.badge-mixed {
+  background: color-mix(in srgb, #10b981 12%, var(--card-bg));
+  color: color-mix(in srgb, #047857 40%, var(--fg));
+}
 
-/* Filter chips - liquid glass */
+/* Filter chips */
 .filter-chip {
   @apply px-4 py-1.5 text-sm rounded-full border cursor-pointer transition-all;
   background: var(--glass);
   border-color: var(--glass-border);
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .filter-chip:hover {
-  border-color: var(--gold-400);
-  color: var(--ink);
+  border-color: var(--accent);
+  color: var(--fg);
 }
 
 .filter-chip.active {
-  background: var(--gold-400);
-  color: #0a0a0a;
-  border-color: var(--gold-400);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
   font-weight: 600;
 }
 
@@ -719,20 +887,22 @@ h1.school-name {
 
 .detail-label {
   @apply text-sm font-medium tracking-[1.5px] uppercase pt-0.5;
-  color: #d4c8a8; /* warm muted gold for high visibility on dark glass cards */
+  color: var(--accent);
   letter-spacing: 0.04em;
 }
 
 .detail-value {
   @apply md:col-span-3 text-[15px] leading-relaxed;
-  color: var(--ink);
+  color: var(--fg);
 }
 
-/* Elegant Modal - Liquid Glass */
+/* Modal */
 .modal {
-  background: var(--obsidian-900);
+  background: var(--card-bg);
+  color: var(--card-fg);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(32px);
+  animation: modalPop 0.12s ease-out;
 }
 
 @keyframes glassPop {
@@ -744,78 +914,6 @@ h1.school-name {
   animation: glassPop 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Citations */
-.cite {
-  @apply text-[10px] font-mono px-1.5 py-px rounded bg-white/10 text-[#c5a46e] align-super cursor-pointer hover:bg-white/20;
-}
-
-/* School Cards - Premium */
-.school-card {
-  transition: all 0.2s cubic-bezier(0.23, 1.0, 0.32, 1);
-}
-.school-card:hover {
-  transform: translateY(-3px);
-}
-.school-card .card-inner {
-  transition: border-color 0.2s ease;
-}
-.school-card:hover .card-inner {
-  border-color: var(--gold-400);
-}
-
-/* Motion helpers */
-.stagger-item {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-/* Modern components */
-.school-card {
-  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
-}
-.school-card:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
-  border-color: var(--green-700);
-}
-
-.badge {
-  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
-}
-
-.badge-national { @apply bg-amber-100 text-amber-800 border border-amber-200; }
-.badge-extra { @apply bg-blue-100 text-blue-800 border border-blue-200; }
-.badge-county { @apply bg-emerald-100 text-emerald-800 border border-emerald-200; }
-.badge-sne { @apply bg-purple-100 text-purple-800 border border-purple-200; }
-
-.badge-boys { @apply bg-sky-100 text-sky-800; }
-.badge-girls { @apply bg-pink-100 text-pink-800; }
-.badge-mixed { @apply bg-teal-100 text-teal-800; }
-
-.filter-chip {
-  @apply px-3 py-1 text-sm rounded-full border cursor-pointer transition-colors;
-}
-.filter-chip.active {
-  @apply bg-[var(--green-800)] text-white border-[var(--green-800)];
-}
-
-/* (cleaned duplicate light-theme rules that were harming dark mode contrast) */
-
-/* Nice table for directory fallback (dark) */
-.data-table th {
-  @apply text-left font-medium py-3 px-4 border-b;
-  color: #d4c8a8;
-  border-color: var(--glass-border);
-  background: rgba(255,255,255,0.03);
-}
-.data-table td {
-  @apply py-3 px-4 border-b text-sm;
-  border-color: var(--glass-border);
-}
-
-.modal {
-  animation: modalPop 0.12s ease-out;
-}
 @keyframes modalPop {
   from { transform: scale(0.96) translateY(6px); opacity: 0; }
   to { transform: scale(1) translateY(0); opacity: 1; }
@@ -823,6 +921,228 @@ h1.school-name {
 
 /* Citations */
 .cite {
-  @apply text-[10px] font-mono px-1 py-px rounded bg-white/10 align-super cursor-pointer;
-  color: #c5a46e;
+  @apply text-[10px] font-mono px-1.5 py-px rounded align-super cursor-pointer;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.cite:hover {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* School card motion */
+.school-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.school-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.data-table th {
+  @apply text-left font-medium py-3 px-4 border-b;
+  color: var(--accent);
+  border-color: var(--glass-border);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card-bg));
+}
+.data-table td {
+  @apply py-3 px-4 border-b text-sm;
+  border-color: var(--glass-border);
+  color: var(--fg);
+}
+
+/* ============================================
+   LIGHT THEMES — remaps hard-coded dark utilities
+   Cream Document + Dawn
+============================================ */
+
+[data-theme="cream"] .bg-\[\#050505\],
+[data-theme="dawn"] .bg-\[\#050505\],
+[data-theme="cream"] .bg-\[\#0a0a0a\],
+[data-theme="dawn"] .bg-\[\#0a0a0a\],
+[data-theme="cream"] .bg-\[\#0c0a08\],
+[data-theme="dawn"] .bg-\[\#0c0a08\],
+[data-theme="cream"] .bg-black\/30,
+[data-theme="dawn"] .bg-black\/30,
+[data-theme="cream"] .bg-black\/40,
+[data-theme="dawn"] .bg-black\/40,
+[data-theme="cream"] .bg-black\/50,
+[data-theme="dawn"] .bg-black\/50,
+[data-theme="cream"] .bg-black\/25,
+[data-theme="dawn"] .bg-black\/25,
+[data-theme="cream"] .bg-black\/15,
+[data-theme="dawn"] .bg-black\/15 {
+  background-color: var(--bg) !important;
+}
+
+/* Near-white text → dark ink on paper */
+[data-theme="cream"] .text-\[\#f5f5f5\],
+[data-theme="dawn"] .text-\[\#f5f5f5\],
+[data-theme="cream"] .text-\[\#f8f4eb\],
+[data-theme="dawn"] .text-\[\#f8f4eb\],
+[data-theme="cream"] .text-\[\#f0ebe3\],
+[data-theme="dawn"] .text-\[\#f0ebe3\],
+[data-theme="cream"] .text-\[\#eef0f5\],
+[data-theme="dawn"] .text-\[\#eef0f5\],
+[data-theme="cream"] .text-\[\#e8e6f0\],
+[data-theme="dawn"] .text-\[\#e8e6f0\],
+[data-theme="cream"] .text-\[\#e8dfd0\],
+[data-theme="dawn"] .text-\[\#e8dfd0\],
+[data-theme="cream"] .text-\[\#e8dcc0\],
+[data-theme="dawn"] .text-\[\#e8dcc0\],
+[data-theme="cream"] .text-white,
+[data-theme="dawn"] .text-white,
+[data-theme="cream"] .hover\:text-white:hover,
+[data-theme="dawn"] .hover\:text-white:hover {
+  color: var(--fg) !important;
+}
+
+/* Soft light grays → muted ink */
+[data-theme="cream"] .text-\[\#c5b9a3\],
+[data-theme="dawn"] .text-\[\#c5b9a3\],
+[data-theme="cream"] .text-\[\#a3a3a3\],
+[data-theme="dawn"] .text-\[\#a3a3a3\],
+[data-theme="cream"] .text-\[\#a3a8b8\],
+[data-theme="dawn"] .text-\[\#a3a8b8\],
+[data-theme="cream"] .text-\[\#aaa\],
+[data-theme="dawn"] .text-\[\#aaa\],
+[data-theme="cream"] .text-\[\#a99c7f\],
+[data-theme="dawn"] .text-\[\#a99c7f\],
+[data-theme="cream"] .text-\[\#d4c8a8\],
+[data-theme="dawn"] .text-\[\#d4c8a8\] {
+  color: var(--muted) !important;
+}
+
+[data-theme="cream"] .text-\[\#666\],
+[data-theme="dawn"] .text-\[\#666\],
+[data-theme="cream"] .text-\[\#555\],
+[data-theme="dawn"] .text-\[\#555\],
+[data-theme="cream"] .text-\[\#888\],
+[data-theme="dawn"] .text-\[\#888\],
+[data-theme="cream"] .text-\[\#5a6078\],
+[data-theme="dawn"] .text-\[\#5a6078\] {
+  color: var(--subtle) !important;
+}
+
+[data-theme="cream"] .border-white\/5,
+[data-theme="dawn"] .border-white\/5,
+[data-theme="cream"] .border-white\/10,
+[data-theme="dawn"] .border-white\/10,
+[data-theme="cream"] .border-white\/15,
+[data-theme="dawn"] .border-white\/15,
+[data-theme="cream"] .border-white\/20,
+[data-theme="dawn"] .border-white\/20 {
+  border-color: var(--glass-border) !important;
+}
+
+[data-theme="cream"] .bg-white\/\[0\.03\],
+[data-theme="dawn"] .bg-white\/\[0\.03\],
+[data-theme="cream"] .bg-white\/\[0\.04\],
+[data-theme="dawn"] .bg-white\/\[0\.04\],
+[data-theme="cream"] .bg-white\/\[0\.05\],
+[data-theme="dawn"] .bg-white\/\[0\.05\],
+[data-theme="cream"] .bg-white\/5,
+[data-theme="dawn"] .bg-white\/5,
+[data-theme="cream"] .hover\:bg-white\/5:hover,
+[data-theme="dawn"] .hover\:bg-white\/5:hover,
+[data-theme="cream"] .hover\:bg-white\/\[0\.06\]:hover,
+[data-theme="dawn"] .hover\:bg-white\/\[0\.06\]:hover,
+[data-theme="cream"] .hover\:bg-white\/\[0\.015\]:hover,
+[data-theme="dawn"] .hover\:bg-white\/\[0\.015\]:hover {
+  background-color: var(--surface) !important;
+}
+
+[data-theme="cream"] .placeholder\:text-\[\#666\]::placeholder,
+[data-theme="dawn"] .placeholder\:text-\[\#666\]::placeholder {
+  color: var(--subtle) !important;
+}
+
+[data-theme="cream"] .bg-\[\#c5a46e\],
+[data-theme="dawn"] .bg-\[\#c5a46e\] {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+[data-theme="cream"] .hover\:bg-\[\#d4b48c\]:hover,
+[data-theme="dawn"] .hover\:bg-\[\#d4b48c\]:hover {
+  background-color: color-mix(in srgb, var(--accent) 88%, white) !important;
+  color: var(--on-accent) !important;
+}
+
+/* Gold CTA buttons use dark text on gold — keep that */
+[data-theme="cream"] .bg-\[\#c5a46e\].text-\[\#050505\],
+[data-theme="dawn"] .bg-\[\#c5a46e\].text-\[\#050505\],
+[data-theme="cream"] .text-\[\#050505\],
+[data-theme="dawn"] .text-\[\#050505\] {
+  color: var(--on-accent) !important;
+}
+
+[data-theme="cream"] footer,
+[data-theme="dawn"] footer {
+  color: var(--subtle);
+  border-color: var(--glass-border);
+}
+
+[data-theme="cream"] .glass-nav,
+[data-theme="dawn"] .glass-nav {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom-color: var(--glass-border);
+  color: var(--fg);
+}
+
+[data-theme="cream"] select,
+[data-theme="dawn"] select,
+[data-theme="cream"] input,
+[data-theme="dawn"] input,
+[data-theme="cream"] textarea,
+[data-theme="dawn"] textarea {
+  background-color: var(--card-bg) !important;
+  color: var(--fg) !important;
+  border-color: var(--glass-border) !important;
+}
+
+[data-theme="cream"] h1:not(.elegant-title),
+[data-theme="dawn"] h1:not(.elegant-title),
+[data-theme="cream"] h2,
+[data-theme="dawn"] h2,
+[data-theme="cream"] h3,
+[data-theme="dawn"] h3 {
+  color: var(--fg);
+}
+
+[data-theme="cream"] .hero-title,
+[data-theme="dawn"] .hero-title {
+  color: var(--fg);
+}
+
+/* Directory / page shells that force dark text class on light */
+[data-theme="cream"] .text-\[\#f5f5f5\] .liquid-card__title,
+[data-theme="dawn"] .text-\[\#f5f5f5\] .liquid-card__title {
+  color: var(--card-fg) !important;
+}
+
+/* Gold brand accent class always accent-colored */
+[data-theme="cream"] .text-\[\#c5a46e\],
+[data-theme="dawn"] .text-\[\#c5a46e\] {
+  color: var(--accent) !important;
+}
+
+/* Theme switcher panel text */
+[data-theme="cream"] .glass-card,
+[data-theme="dawn"] .glass-card,
+[data-theme="cream"] .glass,
+[data-theme="dawn"] .glass {
+  color: var(--fg);
+}
+
+/* Gold hero hard dark bg */
+[data-theme="cream"] .gold-hero,
+[data-theme="dawn"] .gold-hero {
+  background: var(--bg);
+  color: var(--fg);
 }

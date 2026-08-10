@@ -16,7 +16,7 @@ export default function ThemeHint({ suggestedTheme, label, description }: ThemeH
   };
 
   return (
-    <div className="text-xs inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-white/10 text-[var(--subtle)]">
+    <div className="text-xs inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-[var(--glass-border)] text-[var(--subtle)]">
       <span>💡</span>
       <span>{label || 'Recommended theme:'} <strong className="text-[var(--accent)]">{suggestedTheme}</strong></span>
       {description && <span className="opacity-70">— {description}</span>}

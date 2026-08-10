@@ -20,12 +20,12 @@ const baseCitations = [
 
 export default function CitationsPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <div className="mx-auto max-w-3xl px-6 py-10">
-        <Link href="/" className="text-sm text-[#c5a46e]">← Back home</Link>
+        <Link href="/" className="text-sm text-[var(--accent)]">← Back home</Link>
         
         <h1 className="hero-title mt-6 text-5xl font-semibold tracking-tighter">Citations &amp; Sources</h1>
-        <p className="mt-2 text-lg text-[#a3a3a3]">The foundation of trust. Every addition requires a verifiable reference.</p>
+        <p className="mt-2 text-lg text-[var(--muted)]">The foundation of trust. Every addition requires a verifiable reference.</p>
 
         <div className="mt-8 border rounded-2xl overflow-hidden glass-card">
           <table className="w-full text-sm data-table">
@@ -37,8 +37,8 @@ export default function CitationsPage() {
             </thead>
             <tbody>
               {baseCitations.map(c => (
-                <tr key={c.id} className="border-b border-white/10 last:border-none hover:bg-white/5">
-                  <td className="font-mono px-5 py-3 text-[#c5a46e] align-top">{c.id}</td>
+                <tr key={c.id} className="border-b border-[var(--glass-border)] last:border-none hover:bg-[var(--surface)]">
+                  <td className="font-mono px-5 py-3 text-[var(--accent)] align-top">{c.id}</td>
                   <td className="px-5 py-3">
                     {c.url ? <a href={c.url} target="_blank" className="hover:underline text-[#e8dcc0]">{c.source}</a> : c.source}
                   </td>

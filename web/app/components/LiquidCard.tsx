@@ -160,7 +160,7 @@ export default function LiquidCard({
               aria-hidden
               style={{
                 borderColor: `${accent}66`,
-                color: lifted ? '#050505' : accent,
+                color: lifted ? 'var(--on-accent)' : accent,
                 background: lifted ? accent : `${accent}18`,
                 boxShadow: lifted ? `0 0 22px ${accent}44` : `0 0 0 1px ${accent}22`,
               }}

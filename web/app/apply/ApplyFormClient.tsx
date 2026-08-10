@@ -86,12 +86,12 @@ export default function ApplyFormClient({
       <div className="glass-card rounded-3xl p-8 text-center">
         <div className="text-6xl mb-4">🎉</div>
         <h1 className="text-3xl font-semibold tracking-tight mb-3">Application Received</h1>
-        <p className="text-[#a3a3a3] mb-6">
+        <p className="text-[var(--muted)] mb-6">
           Thank you for wanting to contribute. Your application has been submitted and will be reviewed.
         </p>
         <div className="flex gap-3 justify-center">
-          <Link href="/" className="rounded-2xl border border-white/20 px-5 py-2 text-sm hover:bg-white/5">Back to Home</Link>
-          <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="rounded-2xl bg-[#c5a46e] text-[#050505] px-5 py-2 text-sm font-medium">View on GitHub (primary org)</a>
+          <Link href="/" className="rounded-2xl border border-[var(--glass-border)] px-5 py-2 text-sm hover:bg-[var(--surface)]">Back to Home</Link>
+          <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="rounded-2xl bg-[var(--accent)] text-[var(--on-accent)] px-5 py-2 text-sm font-medium">View on GitHub (primary org)</a>
         </div>
       </div>
     );
@@ -106,7 +106,7 @@ export default function ApplyFormClient({
           required 
           value={formData.fullName}
           onChange={e => setFormData({...formData, fullName: e.target.value})}
-          className="w-full bg-black/40 border border-white/15 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+          className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
           placeholder="Your full name"
         />
       </div>
@@ -119,11 +119,11 @@ export default function ApplyFormClient({
               type="text" 
               value={formData.githubUsername}
               onChange={e => setFormData({...formData, githubUsername: e.target.value})}
-              className="flex-1 bg-black/40 border border-white/15 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+              className="flex-1 bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
               placeholder="yourusername (strongly encouraged)"
             />
           </div>
-          <p className="text-[10px] text-[#666] mt-1">
+          <p className="text-[10px] text-[var(--subtle)] mt-1">
             Optional. Prefer signing in with Neon Auth so name/email are prefilled.
           </p>
         </div>
@@ -134,7 +134,7 @@ export default function ApplyFormClient({
             required 
             value={formData.email}
             onChange={e => setFormData({...formData, email: e.target.value})}
-            className="w-full bg-black/40 border border-white/15 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+            className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
             placeholder="you@example.com"
           />
         </div>
@@ -147,7 +147,7 @@ export default function ApplyFormClient({
           rows={4}
           value={formData.motivation}
           onChange={e => setFormData({...formData, motivation: e.target.value})}
-          className="w-full bg-black/40 border border-white/15 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+          className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
           placeholder="Tell us about your motivation..."
         />
       </div>
@@ -175,7 +175,7 @@ export default function ApplyFormClient({
           rows={3}
           value={formData.experience}
           onChange={e => setFormData({...formData, experience: e.target.value})}
-          className="w-full bg-black/40 border border-white/15 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+          className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
           placeholder="Previous projects, research experience, GitHub links, etc. (optional)"
         />
       </div>
@@ -206,12 +206,12 @@ export default function ApplyFormClient({
       <button 
         type="submit" 
         disabled={isSubmitting}
-        className="w-full rounded-2xl bg-[#c5a46e] py-3 font-medium text-[#050505] disabled:opacity-60 mt-2"
+        className="w-full rounded-2xl bg-[var(--accent)] py-3 font-medium text-[var(--on-accent)] disabled:opacity-60 mt-2"
       >
         {isSubmitting ? 'Submitting Application...' : 'Submit Contributor Application'}
       </button>
 
-      <p className="text-center text-xs text-[#666]">
+      <p className="text-center text-xs text-[var(--subtle)]">
         Applications are reviewed by the CodeAmani Labs team.
       </p>
     </form>

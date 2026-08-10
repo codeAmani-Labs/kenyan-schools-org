@@ -37,10 +37,10 @@ export default function SchoolMap(props: Props) {
 
   return (
     <section className="space-y-3">
-      <div className="section-header section-label uppercase text-xs tracking-[2px] text-[#c5a46e] mb-1">
+      <div className="section-header section-label uppercase text-xs tracking-[2px] text-[var(--accent)] mb-1">
         MAP &amp; DISCOVERY
       </div>
-      <div className="glass-card rounded-3xl border border-white/10 overflow-hidden">
+      <div className="glass-card rounded-3xl border border-[var(--glass-border)] overflow-hidden">
         {embed ? (
           <div className="relative w-full aspect-[16/10] bg-black/40">
             <iframe
@@ -53,18 +53,18 @@ export default function SchoolMap(props: Props) {
             />
           </div>
         ) : (
-          <div className="px-7 py-10 text-sm text-[#c5b9a3]">
+          <div className="px-7 py-10 text-sm text-[var(--muted)]">
             Map embed needs{' '}
-            <code className="text-[#c5a46e]">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code>{' '}
+            <code className="text-[var(--accent)]">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code>{' '}
             (Maps Embed API). You can still open Google Maps below.
           </div>
         )}
-        <div className="px-7 py-4 flex flex-wrap gap-x-5 gap-y-2 text-sm border-t border-white/10">
+        <div className="px-7 py-4 flex flex-wrap gap-x-5 gap-y-2 text-sm border-t border-[var(--glass-border)]">
           <a
             href={search}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#c5a46e] hover:underline"
+            className="text-[var(--accent)] hover:underline"
           >
             Open in Google Maps →
           </a>
@@ -72,17 +72,17 @@ export default function SchoolMap(props: Props) {
             href={directions}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#c5b9a3] hover:text-[#c5a46e]"
+            className="text-[var(--muted)] hover:text-[var(--accent)]"
           >
             Directions
           </a>
           {hasGps && (
-            <span className="font-mono text-xs text-[#666]">
+            <span className="font-mono text-xs text-[var(--subtle)]">
               {props.lat}, {props.lng}
             </span>
           )}
           {!hasGps && (
-            <span className="text-xs text-[#666]">
+            <span className="text-xs text-[var(--subtle)]">
               Approximate place search · contribute GPS for a pin
             </span>
           )}

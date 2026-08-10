@@ -16,27 +16,27 @@ export const metadata = {
 
 export default function SchoolsIndexPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f5f5f5]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <nav className="glass-nav sticky top-0 z-50">
         <div className="mx-auto max-w-7xl px-6 flex h-14 items-center justify-between text-sm">
           <Link href="/" className="font-semibold flex items-center gap-2">
-            Kenyan Schools <span className="text-xs text-[#c5a46e]">by CodeAmani Labs</span>
+            Kenyan Schools <span className="text-xs text-[var(--accent)]">by CodeAmani Labs</span>
           </Link>
           <div className="flex items-center gap-6 text-sm font-medium">
-            <Link href="/schools" className="hover:text-[#c5a46e]">Index</Link>
-            <Link href="/counties" className="hover:text-[#c5a46e]">By County</Link>
-            <Link href="/directory" className="hover:text-[#c5a46e]">Directory</Link>
-            <Link href="/contribute" className="hover:text-[#c5a46e]">Contribute</Link>
-            <Link href="/apply" className="hover:text-[#c5a46e]">Apply</Link>
-            <Link href="/about" className="hover:text-[#c5a46e]">About</Link>
-            <Link href="/support" className="hover:text-[#c5a46e] font-medium">Support</Link>
+            <Link href="/schools" className="hover:text-[var(--accent)]">Index</Link>
+            <Link href="/counties" className="hover:text-[var(--accent)]">By County</Link>
+            <Link href="/directory" className="hover:text-[var(--accent)]">Directory</Link>
+            <Link href="/contribute" className="hover:text-[var(--accent)]">Contribute</Link>
+            <Link href="/apply" className="hover:text-[var(--accent)]">Apply</Link>
+            <Link href="/about" className="hover:text-[var(--accent)]">About</Link>
+            <Link href="/support" className="hover:text-[var(--accent)] font-medium">Support</Link>
             <ThemeSwitcher />
             <ThemeSwitcher floating />
             <a 
               href="https://github.com/codeAmani-Labs/kenyan-schools-org" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-xs hover:bg-white/5"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--glass-border)] px-3 py-1 text-xs hover:bg-[var(--surface)]"
             >
               GitHub
             </a>
@@ -52,14 +52,14 @@ export default function SchoolsIndexPage() {
         {/* Server-rendered static content for SEO: critical headings and listings in initial HTML */}
         <div className="mb-6">
           <h2 className="text-2xl font-semibold tracking-tight">Complete Index of All Kenyan Secondary Schools</h2>
-          <p className="text-[#a3a3a3] mt-2">1,127+ schools across 47 counties. Each entry includes unique KSO index, tier, sources, and community-verified details. Use filters below for interactive exploration (JavaScript powered for best UX).</p>
+          <p className="text-[var(--muted)] mt-2">1,127+ schools across 47 counties. Each entry includes unique KSO index, tier, sources, and community-verified details. Use filters below for interactive exploration (JavaScript powered for best UX).</p>
         </div>
       </div>
 
       <Suspense fallback={
         <div className="mx-auto max-w-7xl px-6 pt-10 pb-16">
           <div className="text-center py-12">
-            <div className="text-[#c5a46e] text-xl">Loading schools index...</div>
+            <div className="text-[var(--accent)] text-xl">Loading schools index...</div>
           </div>
         </div>
       }>

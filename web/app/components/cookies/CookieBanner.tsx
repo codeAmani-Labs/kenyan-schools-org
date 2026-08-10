@@ -64,18 +64,18 @@ export function CookieBanner({ onConsentChange }: Props) {
       aria-labelledby="cookie-banner-title"
       className="fixed inset-x-0 bottom-0 z-[100] p-4 sm:p-6 pointer-events-none"
     >
-      <div className="mx-auto max-w-3xl pointer-events-auto rounded-2xl border border-white/15 bg-[#0c0c0c]/95 backdrop-blur-md shadow-2xl px-5 py-4 sm:px-6 sm:py-5">
+      <div className="mx-auto max-w-3xl pointer-events-auto rounded-2xl border border-[var(--glass-border)] bg-[#0c0c0c]/95 backdrop-blur-md shadow-2xl px-5 py-4 sm:px-6 sm:py-5">
         <div>
           <h2
             id="cookie-banner-title"
-            className="text-base font-semibold tracking-tight text-[#f5f5f5]"
+            className="text-base font-semibold tracking-tight text-[var(--fg)]"
           >
             Cookies &amp; privacy
           </h2>
-          <p className="mt-1 text-sm text-[#c5b9a3]">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Necessary cookies keep the site working. Optional analytics help us
             improve the directory (no ads). See{' '}
-            <Link href="/privacy" className="text-[#c5a46e] underline">
+            <Link href="/privacy" className="text-[var(--accent)] underline">
               Privacy
             </Link>
             .
@@ -83,15 +83,15 @@ export function CookieBanner({ onConsentChange }: Props) {
         </div>
 
         {customize && (
-          <fieldset className="mt-4 space-y-3 rounded-xl border border-white/10 p-3 text-sm text-[#c5b9a3]">
-            <legend className="px-1 font-medium text-[#f5f5f5]">
+          <fieldset className="mt-4 space-y-3 rounded-xl border border-[var(--glass-border)] p-3 text-sm text-[var(--muted)]">
+            <legend className="px-1 font-medium text-[var(--fg)]">
               Categories
             </legend>
             <label className="flex items-start gap-2">
               <input type="checkbox" checked disabled className="mt-1" />
               <span>
-                <span className="font-medium text-[#f5f5f5]">Necessary</span>
-                <span className="block text-[#a99c7f]">
+                <span className="font-medium text-[var(--fg)]">Necessary</span>
+                <span className="block text-[var(--subtle)]">
                   Consent storage. Always on.
                 </span>
               </span>
@@ -104,8 +104,8 @@ export function CookieBanner({ onConsentChange }: Props) {
                 onChange={(e) => setFunctional(e.target.checked)}
               />
               <span>
-                <span className="font-medium text-[#f5f5f5]">Functional</span>
-                <span className="block text-[#a99c7f]">
+                <span className="font-medium text-[var(--fg)]">Functional</span>
+                <span className="block text-[var(--subtle)]">
                   Theme and display preferences.
                 </span>
               </span>
@@ -118,8 +118,8 @@ export function CookieBanner({ onConsentChange }: Props) {
                 onChange={(e) => setAnalytics(e.target.checked)}
               />
               <span>
-                <span className="font-medium text-[#f5f5f5]">Analytics</span>
-                <span className="block text-[#a99c7f]">
+                <span className="font-medium text-[var(--fg)]">Analytics</span>
+                <span className="block text-[var(--subtle)]">
                   First-party page views to our fleet analytics endpoint.
                 </span>
               </span>
@@ -133,7 +133,7 @@ export function CookieBanner({ onConsentChange }: Props) {
             onClick={() =>
               apply(consentFromChoices({ functional: false, analytics: false }))
             }
-            className="rounded-xl border border-white/20 px-4 py-2 text-sm hover:bg-white/5"
+            className="rounded-xl border border-[var(--glass-border)] px-4 py-2 text-sm hover:bg-[var(--surface)]"
           >
             Necessary only
           </button>
@@ -143,7 +143,7 @@ export function CookieBanner({ onConsentChange }: Props) {
               onClick={() =>
                 apply(consentFromChoices({ functional, analytics }))
               }
-              className="rounded-xl bg-[#c5a46e] px-4 py-2 text-sm font-semibold text-[#050505] hover:bg-[#d4b48c]"
+              className="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c]"
             >
               Save choices
             </button>
@@ -152,7 +152,7 @@ export function CookieBanner({ onConsentChange }: Props) {
               <button
                 type="button"
                 onClick={() => setCustomize(true)}
-                className="rounded-xl border border-white/20 px-4 py-2 text-sm hover:bg-white/5"
+                className="rounded-xl border border-[var(--glass-border)] px-4 py-2 text-sm hover:bg-[var(--surface)]"
               >
                 Customize
               </button>
@@ -163,7 +163,7 @@ export function CookieBanner({ onConsentChange }: Props) {
                     consentFromChoices({ functional: true, analytics: true }),
                   )
                 }
-                className="rounded-xl bg-[#c5a46e] px-4 py-2 text-sm font-semibold text-[#050505] hover:bg-[#d4b48c]"
+                className="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c]"
               >
                 Accept all
               </button>
