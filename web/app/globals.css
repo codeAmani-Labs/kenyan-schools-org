@@ -491,6 +491,30 @@ a.text-\[\#c5a46e\] {
   }
 }
 
+/* School directory cards — same liquid padding/typography, slightly denser */
+.school-liquid-card.liquid-card {
+  min-height: clamp(200px, 48vw, 240px);
+  padding: clamp(18px, 3.5vw, 28px);
+}
+
+.school-liquid-card .liquid-card__title {
+  font-size: clamp(16px, 2.6vw, 20px);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #eef0f5;
+}
+
+.school-liquid-card .liquid-card__desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #a3a8b8;
+}
+
+.school-liquid-card .liquid-card__watermark {
+  font-size: clamp(36px, 7vw, 48px);
+}
+
 .glass-nav {
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(24px);

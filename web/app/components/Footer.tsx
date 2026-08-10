@@ -76,17 +76,20 @@ export default function Footer() {
                 Directory
               </div>
               <div className="flex flex-col gap-1.5 text-xs">
+                <Link href="/directory" className="hover:text-white">
+                  Live directory
+                </Link>
                 <Link href="/schools" className="hover:text-white">
                   Schools index
-                </Link>
-                <Link href="/directory" className="hover:text-white">
-                  Search
                 </Link>
                 <Link href="/counties" className="hover:text-white">
                   By county
                 </Link>
                 <Link href="/contribute" className="hover:text-white">
-                  Contribute
+                  Suggest an edit
+                </Link>
+                <Link href="/apply" className="hover:text-white">
+                  Become a contributor
                 </Link>
               </div>
             </div>
@@ -127,6 +130,12 @@ export default function Footer() {
                   className="hover:text-white"
                 >
                   GitHub
+                </a>
+                <a
+                  href="/api/schools?limit=5"
+                  className="hover:text-white"
+                >
+                  Open data API
                 </a>
                 <a
                   href="https://github.com/codeAmani-Labs/kenyan-schools-org/issues"

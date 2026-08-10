@@ -152,20 +152,17 @@ export default function LiquidCard({
 
         {ready && (
           <div className="liquid-card__footer">
-            <span
-              className="liquid-card__cta"
-              style={{ color: accent }}
-            >
-              {lifted ? (cta.includes('▸') ? cta.replace('Open', 'Enter') : `${cta}`) : cta}
+            <span className="liquid-card__cta" style={{ color: accent }}>
+              {cta}
             </span>
             <span
               className="liquid-card__orb"
               aria-hidden
               style={{
-                borderColor: `${accent}55`,
-                color: accent,
-                background: lifted ? `${accent}18` : 'rgba(255,255,255,0.03)',
-                boxShadow: lifted ? `0 0 20px ${accent}33` : 'none',
+                borderColor: `${accent}66`,
+                color: lifted ? '#050505' : accent,
+                background: lifted ? accent : `${accent}18`,
+                boxShadow: lifted ? `0 0 22px ${accent}44` : `0 0 0 1px ${accent}22`,
               }}
             >
               →

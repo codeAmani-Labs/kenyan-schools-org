@@ -5,6 +5,8 @@ import { School } from '@/lib/types';
 import ThemeSwitcher from '../../components/ThemeSwitcher';
 import ThemeHint from '../../components/ThemeHint';
 import Footer from '../../components/Footer';
+import LiquidCard from '../../components/LiquidCard';
+import { formatTier } from '@/lib/utils';
 
 const schools = schoolsData as School[];
 
@@ -68,31 +70,26 @@ export default async function CountyPage({ params }: PageProps) {
           <p className="mt-1 text-xs text-[#666]">All entries include sources and unique KSO identifiers. Transparent public data by CodeAmani Labs.</p>
         </div>
 
-        {/* Server-rendered list for SEO: critical content in initial HTML */}
-        <div className="space-y-3">
-          {countySchools.map((school) => (
-            <Link 
-              key={school.slug} 
+        {/* Same liquid cards as directory (spacing + gold CTA orb) */}
+        <div className="liquid-gallery">
+          {countySchools.map((school, i) => (
+            <LiquidCard
+              key={school.slug}
+              index={i}
               href={`/schools/${school.slug}`}
-              className="block glass-card p-5 rounded-2xl border border-white/10 hover:border-[#c5a46e]/30"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <div className="font-medium text-lg">{school.name}</div>
-                  <div className="text-sm text-[#a3a3a3] flex gap-3 mt-0.5">
-                    <span className="font-mono text-[#c5a46e]">{school.indexNo}</span>
-                    <span>{school.tier}</span>
-                    {school.gender && <span>{school.gender}</span>}
-                  </div>
-                </div>
-                <div className="text-xs text-[#666] sm:text-right">View profile →</div>
-              </div>
-              {school.sources && school.sources.length > 0 && (
-                <div className="text-[10px] text-[#666] mt-2 truncate">
-                  Sources: {school.sources[0].label || 'Verified public records'}
-                </div>
-              )}
-            </Link>
+              eyebrow={formatTier(school.tier)}
+              meta={school.indexNo}
+              title={school.name}
+              description={
+                school.notes ||
+                (school.sources?.[0]?.label
+                  ? `Sources: ${school.sources[0].label}`
+                  : 'Community-verified listing. Open the profile to view full details and suggest edits.')
+              }
+              cta="View profile"
+              pill={school.gender || undefined}
+              className="school-liquid-card"
+            />
           ))}
         </div>
 

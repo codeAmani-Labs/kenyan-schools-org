@@ -15,119 +15,12 @@ import { ArrowRight } from 'lucide-react';
 const schools = schoolsData as School[];
 
 const GOLD = '#c5a46e';
-const GOLD_SOFT = '#d4b48c';
-const GOLD_DEEP = '#9a7440';
 
 export default function Home() {
   const national = schools.filter((s) => s.tier === 'National').length;
   const counties = new Set(schools.map((s) => s.county)).size;
   const extra = schools.filter((s) => s.tier === 'Extra-County').length;
   const total = schools.length;
-
-  const gallery = [
-    {
-      href: '/directory',
-      eyebrow: 'No. 01',
-      meta: 'Search',
-      watermark: '01',
-      title: 'Live directory explorer',
-      description:
-        'Filter by county, tier, and gender. Export JSON or CSV. Instant client-side archive search.',
-      cta: 'Open explorer ▸',
-      accent: GOLD,
-      pill: 'Primary',
-    },
-    {
-      href: '/schools',
-      eyebrow: 'No. 02',
-      meta: 'Index',
-      watermark: '02',
-      title: 'Full schools index',
-      description:
-        'Every secondary school in the record — National, Extra-County, and County — as a citable index.',
-      cta: 'Browse index ▸',
-      accent: GOLD_SOFT,
-    },
-    {
-      href: '/counties',
-      eyebrow: 'No. 03',
-      meta: 'Geography',
-      watermark: '03',
-      title: 'By county',
-      description:
-        'All 47 counties. Open a county hub for schools, maps, and local structure.',
-      cta: 'Explore counties ▸',
-      accent: GOLD_DEEP,
-    },
-    {
-      href: '/about',
-      eyebrow: 'No. 04',
-      meta: 'Manifesto',
-      watermark: '04',
-      title: 'Why the archive exists',
-      description:
-        'Transparency, access, modern tracking, and reliable public data — the CodeAmani Labs standard.',
-      cta: 'Read manifesto ▸',
-      accent: GOLD,
-    },
-    {
-      href: '/contribute',
-      eyebrow: 'No. 05',
-      meta: 'Community',
-      watermark: '05',
-      title: 'Suggest an edit',
-      description:
-        'Propose a correction or new fact with a source. Every contribution is reviewed.',
-      cta: 'Contribute ▸',
-      accent: GOLD_SOFT,
-    },
-    {
-      href: '/apply',
-      eyebrow: 'No. 06',
-      meta: 'Volunteers',
-      watermark: '06',
-      title: 'Become a contributor',
-      description:
-        'Join the steward list. Help verify, research, and keep the directory living.',
-      cta: 'Apply ▸',
-      accent: GOLD_DEEP,
-      pill: 'Join',
-    },
-    {
-      href: '/support',
-      eyebrow: 'No. 07',
-      meta: 'Sustain',
-      watermark: '07',
-      title: 'Support the archive',
-      description:
-        'Hosting, data work, and review time. Keep the directory free and open.',
-      cta: 'Support ▸',
-      accent: GOLD,
-    },
-    {
-      href: '/contact',
-      eyebrow: 'No. 08',
-      meta: 'Mail',
-      watermark: '08',
-      title: 'Contact the team',
-      description:
-        'contact@ · contributors@ · listings@kenyanschools.org — or use the form.',
-      cta: 'Write us ▸',
-      accent: GOLD_SOFT,
-    },
-    {
-      href: '/api/schools?limit=5',
-      eyebrow: 'No. 09',
-      meta: 'API',
-      watermark: '09',
-      title: 'Open data API',
-      description:
-        'JSON and CSV for agents and builders. Public reads with static fallback when needed.',
-      cta: 'Hit the API ▸',
-      accent: GOLD_DEEP,
-      pill: 'JSON',
-    },
-  ];
 
   return (
     <div className="relative min-h-screen bg-[#050505] text-[#f5f5f5] overflow-x-hidden">
@@ -138,11 +31,11 @@ export default function Home() {
         <div className="absolute top-20 right-6 hidden lg:block z-40">
           <ThemeHint
             suggestedTheme="obsidian-gold"
-            description="Liquid glass + gold"
+            description="Obsidian + gold"
           />
         </div>
 
-        {/* Hero — philosophy portal grammar, KS brand */}
+        {/* Hero */}
         <section className="relative overflow-hidden border-b border-white/[0.06] px-6 pt-16 pb-14 sm:pt-20 sm:pb-20">
           <div
             aria-hidden
@@ -175,22 +68,23 @@ export default function Home() {
 
             <p className="max-w-xl text-lg sm:text-xl leading-relaxed text-[#c5b9a3] tracking-tight">
               The living directory of Kenya&apos;s secondary schools — sources,
-              counties, and community contributions. Glass cards · hover to lift.
+              counties, and community contributions.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
-                href="#gallery"
-                className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-7 text-sm font-medium backdrop-blur-xl hover:bg-white/[0.06] transition"
-              >
-                Enter the gallery
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition" />
-              </Link>
-              <Link
-                href="/directory"
+                href="#explore"
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-[#c5a46e] px-7 text-sm font-semibold text-[#050505] hover:bg-[#d4b48c] transition"
               >
                 Open directory
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/schools"
+                className="group inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-7 text-sm font-medium backdrop-blur-xl hover:bg-white/[0.06] transition"
+              >
+                Full schools index
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition" />
               </Link>
             </div>
 
@@ -208,41 +102,38 @@ export default function Home() {
           </motion.div>
         </section>
 
-        {/* Featured liquid card — The Current Piece grammar */}
+        {/* Featured entry */}
         <section className="relative z-[1] mx-auto max-w-6xl px-6 pt-14 pb-6">
           <div className="mb-4 flex items-end justify-between gap-4">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5a6078] mb-1">
-                The Current Surface
+                Featured
               </div>
               <h2 className="text-2xl sm:text-3xl font-semibold italic tracking-tight text-[#eef0f5]">
-                Featured entry
+                Start exploring
               </h2>
             </div>
-            <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.16em] text-[#c5a46e]/80">
-              Liquid glass · hover to lift
-            </span>
           </div>
           <div className="max-w-2xl">
             <LiquidCard
               featured
               index={0}
               href="/directory"
-              eyebrow="Archive"
+              eyebrow="Directory"
               meta="Live"
               watermark={String(total)}
               title="Kenyan Schools Directory"
               description={`${total.toLocaleString()} schools across ${counties} counties — National, Extra-County, and County. Search, export, cite, and contribute with sources.`}
-              cta="Open ▸"
+              cta="Open directory"
               accent={GOLD}
-              pill="Featured"
+              pill="Primary"
             />
           </div>
         </section>
 
-        {/* Stats as liquid mini-cards */}
+        {/* Stats */}
         <section className="relative z-[1] mx-auto max-w-6xl px-6 py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
             {[
               { n: total.toLocaleString(), label: 'Schools', sub: 'In the record' },
               { n: String(counties), label: 'Counties', sub: 'Full coverage' },
@@ -276,93 +167,49 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Series gallery */}
-        <section id="gallery" className="relative z-[1] mx-auto max-w-6xl px-6 pt-6 pb-16">
-          <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        {/* School directory — cards use LiquidCard style (no outer glass shell) */}
+        <section id="explore" className="relative z-[1] mx-auto max-w-7xl px-6 pb-20 pt-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-y-2">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5a6078] mb-1">
-                The Series Gallery
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#c5a46e] mb-1">
+                Browse
               </div>
-              <h2 className="text-3xl sm:text-4xl font-semibold italic tracking-tight text-[#eef0f5]">
-                Surfaces of the archive
+              <h2 className="hero-title text-4xl sm:text-5xl font-semibold tracking-tight">
+                School directory
               </h2>
+              <p className="text-xs text-[#666] mt-1">
+                Search · filter · export · by CodeAmani Labs
+              </p>
             </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#c5a46e]/80">
-              Glass cards · hover to lift
-            </p>
-          </div>
-
-          <div className="liquid-gallery">
-            {gallery.map((card, i) => (
-              <LiquidCard
-                key={card.href}
-                index={i + 1}
-                href={card.href}
-                eyebrow={card.eyebrow}
-                meta={card.meta}
-                watermark={card.watermark}
-                title={card.title}
-                description={card.description}
-                cta={card.cta}
-                accent={card.accent}
-                pill={card.pill}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Directory explorer in liquid frame */}
-        <section id="explore" className="relative z-[1] mx-auto max-w-7xl px-6 pb-20">
-          <div className="liquid-card !min-h-0 !p-6 sm:!p-8 !rounded-[28px]">
-            <div
-              className="liquid-card__sheen"
-              aria-hidden
-              style={{
-                background: `radial-gradient(700px circle at 10% 0%, ${GOLD}12, transparent 50%)`,
-              }}
-            />
-            <div className="relative z-[1]">
-              <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-y-2">
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#c5a46e] mb-1">
-                    The archive
-                  </div>
-                  <h2 className="hero-title text-4xl sm:text-5xl font-semibold tracking-tight">
-                    School directory
-                  </h2>
-                  <p className="text-xs text-[#666] mt-1">Search · filter · export · by CodeAmani Labs</p>
-                </div>
-                <div className="flex flex-wrap gap-4 text-sm">
-                  <Link
-                    href="/directory"
-                    className="inline-flex items-center gap-1 text-[#c5a46e] group"
-                  >
-                    Full explorer{' '}
-                    <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition" />
-                  </Link>
-                  <Link
-                    href="/schools"
-                    className="inline-flex items-center gap-1 text-[#c5a46e] group"
-                  >
-                    Full index{' '}
-                    <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition" />
-                  </Link>
-                </div>
-              </div>
-              <DirectoryExplorer schools={schools} compact={false} />
+            <div className="flex flex-wrap gap-4 text-sm">
+              <Link
+                href="/directory"
+                className="inline-flex items-center gap-1 text-[#c5a46e] group"
+              >
+                Full explorer{' '}
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition" />
+              </Link>
+              <Link
+                href="/schools"
+                className="inline-flex items-center gap-1 text-[#c5a46e] group"
+              >
+                Full index{' '}
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition" />
+              </Link>
             </div>
           </div>
+          <DirectoryExplorer schools={schools} compact={false} />
         </section>
 
-        {/* Manifesto strip as liquid panel */}
+        {/* Manifesto strip */}
         <section className="relative z-[1] border-y border-white/[0.06] py-16">
           <div className="mx-auto max-w-3xl px-6 text-center">
             <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c5a46e] mb-4">
               Our standard
             </div>
             <p className="text-2xl sm:text-3xl leading-snug tracking-tight italic text-[#e8e6f0]">
-              Like a national archive. Every entry must be traceable to a source.
-              Anyone can contribute. Everything is transparent.
+              Every school entry must be traceable to a source. Anyone can
+              contribute. Everything is transparent.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 justify-center">
               <Link
@@ -381,7 +228,7 @@ export default function Home() {
                 href="/contribute"
                 className="rounded-full border border-white/10 px-6 py-2.5 text-sm hover:bg-white/5"
               >
-                Quick suggest
+                Suggest an edit
               </Link>
             </div>
           </div>
