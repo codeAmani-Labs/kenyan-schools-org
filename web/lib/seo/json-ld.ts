@@ -33,7 +33,7 @@ export function organizationJsonLd() {
     '@id': `${site.url}/#organization`,
     name: site.publisherName,
     url: site.publisherUrl,
-    logo: absoluteUrl('/favicon.ico'),
+    logo: absoluteUrl('/icons/icon-512.png'),
     sameAs: [
       'https://github.com/codeAmani-Labs',
       site.publisherUrl,
