@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import ThemeSwitcher from './ThemeSwitcher';
+import { authClient } from '@/lib/auth/client';
 
 const links = [
   { href: '/schools', label: 'Index' },
@@ -15,6 +16,78 @@ const links = [
   { href: '/contact', label: 'Contact' },
   { href: '/support', label: 'Support', highlight: true },
 ];
+
+function AuthControls({
+  mobile,
+  onNavigate,
+}: {
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+
+  if (isPending) {
+    return (
+      <span
+        className={
+          mobile
+            ? 'px-3 py-3 text-[var(--subtle)]'
+            : 'px-3 py-2 text-[var(--subtle)] text-xs'
+        }
+        aria-hidden
+      >
+        …
+      </span>
+    );
+  }
+
+  if (user) {
+    const label = user.name?.trim() || user.email;
+    return (
+      <>
+        <Link
+          href="/admin/suggestions"
+          onClick={onNavigate}
+          className={
+            mobile
+              ? 'px-3 py-3 rounded-xl text-[var(--accent)] hover:bg-[var(--surface)]'
+              : 'px-3 py-2 rounded-full hover:bg-[var(--surface)] transition-colors text-[var(--muted)] max-w-[12rem] truncate'
+          }
+          title={user.email}
+        >
+          {mobile ? user.email : label}
+        </Link>
+        <form action="/auth/sign-out" method="post" className={mobile ? 'px-3 py-2' : ''}>
+          <button
+            type="submit"
+            className={
+              mobile
+                ? 'w-full text-left px-0 py-1 text-[var(--subtle)] hover:text-[var(--fg)]'
+                : 'px-3 py-2 rounded-full hover:bg-[var(--surface)] transition-colors text-[var(--subtle)]'
+            }
+          >
+            Sign out
+          </button>
+        </form>
+      </>
+    );
+  }
+
+  return (
+    <Link
+      href="/auth/sign-in"
+      onClick={onNavigate}
+      className={
+        mobile
+          ? 'px-3 py-3 rounded-xl text-[var(--muted)] hover:bg-[var(--surface)]'
+          : 'px-3 py-2 rounded-full hover:bg-[var(--surface)] transition-colors text-[var(--muted)]'
+      }
+    >
+      Sign in
+    </Link>
+  );
+}
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -56,12 +129,7 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
-          <Link
-            href="/auth/sign-in"
-            className="px-3 py-2 rounded-full hover:bg-[var(--surface)] transition-colors text-[var(--muted)]"
-          >
-            Sign in
-          </Link>
+          <AuthControls />
           <Link
             href="/apply"
             className="ml-1 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--on-accent)] hover:opacity-90 transition-all"
@@ -73,7 +141,6 @@ export default function Nav() {
           </div>
         </div>
 
-        {/* Mobile / tablet: theme stays in header + menu */}
         <div className="flex lg:hidden items-center gap-2 shrink-0">
           <ThemeSwitcher />
           <button
@@ -105,13 +172,7 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
-            <Link
-              href="/auth/sign-in"
-              onClick={() => setOpen(false)}
-              className="px-3 py-3 rounded-xl text-[var(--muted)] hover:bg-[var(--surface)]"
-            >
-              Sign in
-            </Link>
+            <AuthControls mobile onNavigate={() => setOpen(false)} />
             <Link
               href="/apply"
               onClick={() => setOpen(false)}
