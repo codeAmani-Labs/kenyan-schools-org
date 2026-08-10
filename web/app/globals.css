@@ -28,29 +28,54 @@
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-strong: rgba(255, 255, 255, 0.14);
 
-  /* Surfaces + readability roles */
-  --bg: #050505;
-  --fg: #f8f4eb;
-  --muted: #c5b9a3;
-  --subtle: #8a8070;
-  --accent: #c5a46e;
-  --on-accent: #050505;
-  --card-bg: rgba(255, 255, 255, 0.07);
-  --card-fg: #f0ebe3;
-  --card-muted: #b8ad97;
-  --card-border: rgba(255, 255, 255, 0.12);
-  --surface: rgba(255, 255, 255, 0.04);
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  /* Surfaces — default = Savanna Earth (brand) until JS sets data-theme */
+  --bg: #1a140f;
+  --fg: #f4e9d8;
+  --muted: #d4b68a;
+  --subtle: #b38d5e;
+  --accent: #d4a017;
+  --on-accent: #1a140f;
+  --card-bg: rgba(244, 233, 216, 0.06);
+  --card-fg: #f4e9d8;
+  --card-muted: #d4b68a;
+  --card-border: rgba(212, 160, 23, 0.25);
+  --surface: rgba(244, 233, 216, 0.04);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   --theme-mode: dark;
 }
 
 /* ============================================
    DYNAMIC THEMES — <html data-theme="…">
+   Default (no saved choice, no system pref): Savanna Earth
 ============================================ */
 
-/* 1. Obsidian Gold (default dark) */
-[data-theme="obsidian-gold"],
+/* Brand default — Savanna Earth (also used for :root / no data-theme) */
+[data-theme="savanna"],
 :root {
+  --bg: #1a140f;
+  --fg: #f4e9d8;
+  --muted: #d4b68a;
+  --subtle: #b38d5e;
+  --accent: #d4a017;
+  --on-accent: #1a140f;
+  --ink: var(--fg);
+  --ink-muted: var(--muted);
+  --ink-subtle: var(--subtle);
+  --glass: rgba(244, 233, 216, 0.07);
+  --glass-border: rgba(212, 160, 23, 0.22);
+  --glass-strong: rgba(244, 233, 216, 0.1);
+  --card-bg: rgba(244, 233, 216, 0.06);
+  --card-fg: #f4e9d8;
+  --card-muted: #d4b68a;
+  --card-border: rgba(212, 160, 23, 0.25);
+  --surface: rgba(244, 233, 216, 0.04);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --theme-mode: dark;
+  color-scheme: dark;
+}
+
+/* Obsidian Gold */
+[data-theme="obsidian-gold"] {
   --bg: #050505;
   --fg: #f8f4eb;
   --muted: #c5b9a3;
@@ -123,31 +148,7 @@
   color-scheme: dark;
 }
 
-/* 4. Savanna Earth */
-[data-theme="savanna"] {
-  --bg: #1a140f;
-  --fg: #f4e9d8;
-  --muted: #d4b68a;
-  --subtle: #b38d5e;
-  --accent: #d4a017;
-  --on-accent: #1a140f;
-  --ink: var(--fg);
-  --ink-muted: var(--muted);
-  --ink-subtle: var(--subtle);
-  --glass: rgba(244, 233, 216, 0.07);
-  --glass-border: rgba(212, 160, 23, 0.22);
-  --glass-strong: rgba(244, 233, 216, 0.1);
-  --card-bg: rgba(244, 233, 216, 0.06);
-  --card-fg: #f4e9d8;
-  --card-muted: #d4b68a;
-  --card-border: rgba(212, 160, 23, 0.25);
-  --surface: rgba(244, 233, 216, 0.04);
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --theme-mode: dark;
-  color-scheme: dark;
-}
-
-/* 5. Pure Obsidian */
+/* Pure Obsidian */
 [data-theme="obsidian"] {
   --bg: #000000;
   --fg: #f2f2f2;

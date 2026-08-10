@@ -7,6 +7,7 @@ import Nav from './components/Nav';
 import { getFeatures } from '@/lib/features';
 import { defaultJsonLdGraph } from '@/lib/seo/json-ld';
 import { getSiteConfig } from '@/lib/seo/site';
+import { THEME_BOOT_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 const geistSans = Geist({
@@ -114,10 +115,10 @@ export default function RootLayout({
       <head>
         {features.seo ? <JsonLd data={defaultJsonLdGraph()} /> : null}
         <link rel="llms-txt" href="/llms.txt" />
-        {/* Apply saved theme before paint so header + page match on every route */}
+        {/* Theme before paint: saved → system light/dark → Savanna Earth default */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('kso-theme')||'obsidian-gold';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','obsidian-gold');}})();`,
+            __html: THEME_BOOT_SCRIPT,
           }}
         />
       </head>

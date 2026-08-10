@@ -1,43 +1,79 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import {
+  DEFAULT_THEME,
+  THEME_STORAGE_KEY,
+  applyThemeToDocument,
+  isThemeId,
+  resolveThemeClient,
+  type ThemeId,
+} from '@/lib/theme';
 
-const THEMES = [
+const THEMES: { id: ThemeId; label: string; icon: string; color: string }[] = [
+  { id: 'savanna', label: 'Savanna Earth', icon: '⛅', color: '#d4a017' },
   { id: 'obsidian-gold', label: 'Obsidian Gold', icon: '◐', color: '#c5a46e' },
   { id: 'cream', label: 'Cream Document', icon: '☼', color: '#9a7440' },
-  { id: 'sapphire', label: 'Midnight Sapphire', icon: '◆', color: '#7aa8ff' },
-  { id: 'savanna', label: 'Savanna Earth', icon: '⛅', color: '#d4a017' },
-  { id: 'obsidian', label: 'Pure Obsidian', icon: '●', color: '#e0e0e0' },
   { id: 'dawn', label: 'Dawn Light', icon: '◑', color: '#8c6642' },
+  { id: 'sapphire', label: 'Midnight Sapphire', icon: '◆', color: '#7aa8ff' },
+  { id: 'obsidian', label: 'Pure Obsidian', icon: '●', color: '#e0e0e0' },
   { id: 'forest', label: 'Forest Teal', icon: '🌲', color: '#5aa38a' },
   { id: 'amethyst', label: 'Amethyst', icon: '◇', color: '#b38be8' },
-] as const;
+];
 
 export default function ThemeSwitcher() {
-  const [currentTheme, setCurrentTheme] = useState<string>('obsidian-gold');
+  const [currentTheme, setCurrentTheme] = useState<ThemeId>(DEFAULT_THEME);
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  // Load and apply theme on mount
+  // Resolve: saved choice → system preference → Savanna Earth default
   useEffect(() => {
-    const saved = localStorage.getItem('kso-theme') || 'obsidian-gold';
-    setCurrentTheme(saved);
-    document.documentElement.setAttribute('data-theme', saved);
+    const theme = resolveThemeClient();
+    setCurrentTheme(theme);
+    applyThemeToDocument(theme);
   }, []);
 
-  // Sync across tabs / ThemeHint / other listeners
+  // If user never picked a theme, follow OS light/dark changes live
+  useEffect(() => {
+    const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+    const lightMq = window.matchMedia('(prefers-color-scheme: light)');
+
+    const onSystemChange = () => {
+      let stored: string | null = null;
+      try {
+        stored = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch {
+        stored = null;
+      }
+      // Explicit user choice wins — do not override
+      if (isThemeId(stored)) return;
+
+      const theme = resolveThemeClient();
+      setCurrentTheme(theme);
+      applyThemeToDocument(theme);
+    };
+
+    darkMq.addEventListener('change', onSystemChange);
+    lightMq.addEventListener('change', onSystemChange);
+    return () => {
+      darkMq.removeEventListener('change', onSystemChange);
+      lightMq.removeEventListener('change', onSystemChange);
+    };
+  }, []);
+
+  // Sync across tabs / other listeners
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key === 'kso-theme' && e.newValue) {
+      if (e.key === THEME_STORAGE_KEY && isThemeId(e.newValue)) {
         setCurrentTheme(e.newValue);
-        document.documentElement.setAttribute('data-theme', e.newValue);
+        applyThemeToDocument(e.newValue);
       }
     };
     const onCustomTheme = (e: Event) => {
       const detail = (e as CustomEvent).detail;
-      if (detail?.theme) {
+      if (isThemeId(detail?.theme)) {
         setCurrentTheme(detail.theme);
-        document.documentElement.setAttribute('data-theme', detail.theme);
+        applyThemeToDocument(detail.theme);
       }
     };
     window.addEventListener('storage', onStorage);
@@ -65,10 +101,14 @@ export default function ThemeSwitcher() {
     };
   }, [isOpen]);
 
-  const applyTheme = (theme: string) => {
+  const applyTheme = (theme: ThemeId) => {
     setCurrentTheme(theme);
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('kso-theme', theme);
+    applyThemeToDocument(theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      /* private mode */
+    }
     setIsOpen(false);
     window.dispatchEvent(new CustomEvent('kso-theme-change', { detail: { theme } }));
     document.documentElement.style.transition = 'background 0.25s ease, color 0.25s ease';
@@ -130,7 +170,7 @@ export default function ThemeSwitcher() {
             </button>
           ))}
           <div className="px-4 pt-2 mt-1 border-t border-[var(--glass-border)] text-[10px] text-[var(--subtle)]">
-            Saved in this browser
+            Default: Savanna · follows device if unset
           </div>
         </div>
       )}

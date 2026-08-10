@@ -1,6 +1,11 @@
 'use client';
 
 import React from 'react';
+import {
+  THEME_STORAGE_KEY,
+  applyThemeToDocument,
+  isThemeId,
+} from '@/lib/theme';
 
 interface ThemeHintProps {
   suggestedTheme: string;
@@ -10,9 +15,16 @@ interface ThemeHintProps {
 
 export default function ThemeHint({ suggestedTheme, label, description }: ThemeHintProps) {
   const applySuggested = () => {
-    document.documentElement.setAttribute('data-theme', suggestedTheme);
-    localStorage.setItem('kso-theme', suggestedTheme);
-    window.dispatchEvent(new CustomEvent('kso-theme-change', { detail: { theme: suggestedTheme } }));
+    if (!isThemeId(suggestedTheme)) return;
+    applyThemeToDocument(suggestedTheme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, suggestedTheme);
+    } catch {
+      /* ignore */
+    }
+    window.dispatchEvent(
+      new CustomEvent('kso-theme-change', { detail: { theme: suggestedTheme } }),
+    );
   };
 
   return (
