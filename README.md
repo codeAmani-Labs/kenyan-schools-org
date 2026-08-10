@@ -6,181 +6,272 @@
 ██║  ██╗███████╗██║ ╚████║   ██║   ██║  ██║██║ ╚████║    ███████║╚██████╗██║  ██║╚██████╔╝╚██████╔╝███████╗███████║
 ╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝    ╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚══════╝╚══════╝
 
-██████╗ ██╗██████╗ ███████╗ ██████╗████████╗ ██████╗ ██████╗ ██╗   ██╗
-██╔══██╗██║██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝
-██║  ██║██║██████╔╝█████╗  ██║        ██║   ██║   ██║██████╔╝ ╚████╔╝
-██║  ██║██║██╔══██╗██╔══╝  ██║        ██║   ██║   ██║██╔══██╗  ╚██╔╝
-██████╔╝██║██║  ██║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║   ██║
-╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝
+██████╗ ██████╗ ██╗██╗   ██╗ █████╗ ████████╗███████╗
+██╔══██╗██╔══██╗██║██║   ██║██╔══██╗╚══██╔══╝██╔════╝
+██████╔╝██████╔╝██║██║   ██║███████║   ██║   █████╗
+██╔═══╝ ██╔══██╗██║╚██╗ ██╔╝██╔══██║   ██║   ██╔══╝
+██║     ██║  ██║██║ ╚████╔╝ ██║  ██║   ██║   ███████╗
+╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝  ╚═╝  ╚═╝   ╚═╝   ╚══════╝
 ```
 
 <div align="center">
 
-**A transparent, accessible, and reliable public data resource for every Kenyan secondary school.**
+**Private platform ops** for [kenyanschools.org](https://kenyanschools.org) — day-to-day development, deploy, auth, email, and product shell.
 
-[![Live Site](https://img.shields.io/badge/live-kenyanschools.org-1f6feb?style=for-the-badge)](https://kenyanschools.org)
-[![Schools](https://img.shields.io/badge/schools-1%2C127%2B-2ea44f?style=for-the-badge)](https://kenyanschools.org/schools)
-[![Counties](https://img.shields.io/badge/counties-47%2F47-blue?style=for-the-badge)](https://kenyanschools.org/directory)
+> **Not the community fork surface.** Contributors and redesigns →  
+> [codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org) · see [REPOS.md](./REPOS.md)
+
+[![Live](https://img.shields.io/badge/live-kenyanschools.org-1f6feb?style=for-the-badge)](https://kenyanschools.org)
+[![Visibility](https://img.shields.io/badge/repo-private-critical?style=for-the-badge)](https://github.com/codeAmani-Labs/kenyan-schools-org-private)
+[![Community](https://img.shields.io/badge/community-public%20Solutions-2ea44f?style=for-the-badge)](https://github.com/codeAmani-Solutions/kenyan-schools-org)
+[![Schools](https://img.shields.io/badge/directory-1%2C127%2B%20schools-blue?style=for-the-badge)](https://kenyanschools.org/schools)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma&logoColor=white)
-![Neon](https://img.shields.io/badge/Neon-Postgres-00E599?logo=postgresql&logoColor=white)
-![Cloudflare R2](https://img.shields.io/badge/Cloudflare-R2-F38020?logo=cloudflare&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)
-![License](https://img.shields.io/badge/license-CodeAmani%20(MIT--based)-yellow)
+![Neon](https://img.shields.io/badge/Neon-Postgres%20%2B%20Auth-00E599?logo=postgresql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
+![Resend](https://img.shields.io/badge/Email-Resend-000000?logo=resend&logoColor=white)
+![Hazina](https://img.shields.io/badge/Secrets-Hazina-6e40c9)
 
-Built and maintained by **[CodeAmani Labs](https://codeamanilabs.org/)** &nbsp;·&nbsp; [CodeAmani Labs](https://codeamanilabs.org/)
+**Dynamic previews** (update with the live site):
+
+| Live social card | Status |
+|------------------|--------|
+| [![Open Graph](https://kenyanschools.org/opengraph-image)](https://kenyanschools.org) | App Router OG image from production |
+| [![Site](https://img.shields.io/website?url=https%3A%2F%2Fkenyanschools.org&up_message=up&down_message=down&style=flat-square)](https://kenyanschools.org) | Uptime probe via shields.io |
 
 </div>
 
 ---
 
-## 📖 Table of Contents
+<p align="center">
+  <img src="docs/readme-assets/hero-campus.jpg" alt="Kenyan Schools Directory — editorial campus illustration" width="100%" />
+</p>
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [System Architecture](#-system-architecture)
-- [Data Model](#-data-model)
-- [Contribution Flow](#-contribution-flow)
-- [Data Pipeline](#-data-pipeline)
-- [Getting Started](#-getting-started-local)
-- [Public API, CLI & MCP](#-public-api-cli--mcp)
-- [SEO Strategy](#-seo-strategy)
-- [Deployment (Vercel + Porkbun)](#-deployment-vercel--porkbun)
-- [Environment & Secrets (Hazina)](#-environment--secrets-hazina)
-- [Repository Structure](#-repository-structure)
-- [Versioning](#-versioning)
-- [Contributing](#-contributing)
-- [License](#-license)
+<p align="center"><em>Illustration · Kenyan highland campus + liquid-glass directory cards (Imagine)</em></p>
 
 ---
 
-## 🌍 Overview
+## 📖 Table of contents
 
-The **Kenyan Schools Directory** is a canonical, living reference for Kenya's education data — open to parents, students, researchers, policymakers, developers, and AI agents.
-
-- **1,127+ schools** across all **47 counties** of Kenya
-- **National**, **Extra-County**, and **County** tiers
-- Verified **sources, citations, geolocations**, and community contributions
-- Open **API, CLI, and MCP** tools for data extraction
-- Modern, fast, SEO-first platform for public education data
-
-> **Mission (CodeAmani Labs).** Build open public goods rooted in **transparency** (every entry is sourced and auditable), **access** (free, open data for everyone), **modern tracking** (dynamic updates, version history, geographic + structured data), and **reliable public data** (community-powered with strict verification).
-
-**Official site:** https://kenyanschools.org
-
----
-
-## ♻️ Sustainability & Support
-
-The directory is and will remain **free and open** for everyone. It has real ongoing costs (Vercel hosting, Neon Postgres, Cloudflare R2, domain, review & maintenance time).
-
-We are focusing on diversified, values-aligned revenue:
-
-- **Financial contributions** from well-wishers (one-time and recurring)
-- **Google Ads** (non-intrusive, education-relevant)
-- **Cloud credits & infrastructure sponsorship** (Vercel, Neon, Google Cloud, etc.)
-- **Dev volunteering** and structured contributor program
-- **Directory maintenance** bounties and corporate / CSR partnerships
-
-See the full plan and transparent funding goals:
-- [/support](/support) — donate and learn the different ways to help
-- [REVENUE_AND_SUSTAINABILITY.md](./REVENUE_AND_SUSTAINABILITY.md) — detailed roadmap + outreach templates
-
-We are committed to radical transparency. All funds and credits will be reported publicly.
+- [What this private repo is](#-what-this-private-repo-is)
+- [Dual-repo topology](#-dual-repo-topology)
+- [Platform stack](#-platform-stack)
+- [System architecture](#-system-architecture)
+- [Data model](#-data-model)
+- [Auth · email · maps](#-auth--email--maps)
+- [Contribution / review flow](#-contribution--review-flow)
+- [Deploy pipeline](#-deploy-pipeline)
+- [Secrets (Hazina — names only)](#-secrets-hazina--names-only)
+- [Local development](#-local-development)
+- [Repository layout](#-repository-layout)
+- [Operator checklist](#-operator-checklist)
+- [Related docs](#-related-docs)
 
 ---
 
-## ✨ Features
+## 🔒 What this private repo is
 
 | | |
 |---|---|
-| 🔎 **Instant search + filters** | County, tier, and gender filtering with snappy client-side UX |
-| 🏫 **Rich school profiles** | Names, address, geo, contacts, sports nicknames, and cited sources |
-| ✏️ **One-click "Suggest edit"** | Every profile accepts community improvements with evidence |
-| ➕ **Structured "Add new school"** | Guided proposal flow for missing schools |
-| 📤 **Export results** | Download filtered data as JSON or CSV |
-| 🤖 **Agent-ready** | Public REST API, CLI, and an MCP server |
-| ⚡ **SEO-first** | Static school pages, JSON-LD, sitemap, canonical URLs |
+| **GitHub** | [`codeAmani-Labs/kenyan-schools-org-private`](https://github.com/codeAmani-Labs/kenyan-schools-org-private) |
+| **Role** | Full product tree: Next.js app, Neon Auth, admin, Resend, Maps/Imagine wiring, deploy notes |
+| **Push target** | `git push private master` |
+| **Live** | https://kenyanschools.org |
+| **Vercel** | `codeamani-labs-projects` · project `web` (Root Directory: `web/`) |
+| **Neon** | Project `kenyan-schools-org` · Managed Better Auth · Data API + RLS |
+| **Secrets** | Hazina project `kenyan-schools-org` — **never commit values** |
+
+**Do not put here (in git):** API keys, `.env.local`, service-role strings, unreviewed PII dumps.
+
+**Community work lives elsewhere:** public data, forks, redesigns, school PRs →  
+[codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org).
 
 ---
 
-## 🧱 System Architecture
+## 🔀 Dual-repo topology
+
+<p align="center">
+  <img src="docs/readme-assets/dual-repo-bridge.jpg" alt="Private vault bridged to public community surface" width="100%" />
+</p>
+
+```mermaid
+flowchart LR
+    subgraph Private["🔒 Private · Labs"]
+        OPS["kenyan-schools-org-private<br/>full app · auth · admin · deploy"]
+        HAZ["Hazina vault<br/>names + inject only"]
+        VER["Vercel prod<br/>kenyanschools.org"]
+    end
+
+    subgraph Public["🌍 Public · Solutions"]
+        COM["kenyan-schools-org<br/>data · docs · forks · redesigns"]
+        PRS["Community PRs<br/>sourced school edits"]
+    end
+
+    subgraph Live["✅ Live platform"]
+        SITE["kenyanschools.org<br/>directory · contribute · apply"]
+    end
+
+    OPS -->|curated public-safe publish| COM
+    OPS -->|deploy| VER
+    HAZ -->|env names → Vercel| VER
+    VER --> SITE
+    PRS -->|review / merge policy| COM
+    SITE -->|optional feed| COM
+
+    classDef priv fill:#1a0b2e,stroke:#c084fc,color:#f3e8ff;
+    classDef pub fill:#052e16,stroke:#4ade80,color:#dcfce7;
+    classDef live fill:#0c4a6e,stroke:#38bdf8,color:#e0f2fe;
+    class OPS,HAZ,VER priv;
+    class COM,PRS pub;
+    class SITE live;
+```
+
+| Remote | URL | Use |
+|--------|-----|-----|
+| **`private`** (primary) | `codeAmani-Labs/kenyan-schools-org-private` | All platform commits |
+| **`personal`** | `codeAmani-Solutions/kenyan-schools-org` | Curated public only |
+| **`origin`** (legacy) | `codeAmani-Labs/kenyan-schools-org` | Older public mirror |
+
+Full policy: **[REPOS.md](./REPOS.md)**.
+
+---
+
+## 🧩 Platform stack
+
+<p align="center">
+  <img src="docs/readme-assets/platform-stack.jpg" alt="Isometric platform stack illustration" width="100%" />
+</p>
+
+```mermaid
+flowchart TB
+    subgraph Edge["▲ Edge"]
+        V["Vercel · Next.js 16 App Router"]
+        OG["OG / Twitter images · SEO · PWA shell"]
+    end
+
+    subgraph App["App surface"]
+        DIR["Directory · search · filters"]
+        SCH["School pages · JSON-LD"]
+        CON["Contribute · Suggest · Apply"]
+        ADM["Admin review · Neon Auth"]
+    end
+
+    subgraph Data["Data plane"]
+        NEON[("Neon Postgres<br/>Prisma 7")]
+        AUTH["Neon Managed Better Auth<br/>neon_auth schema"]
+        DAPI["Neon Data API + RLS"]
+        R2[("Cloudflare R2<br/>evidence uploads")]
+        SEED["schools.json / CSV seed"]
+    end
+
+    subgraph Comms["Comms & AI"]
+        RES["Resend · @kenyanschools.org"]
+        MAP["Google Maps / Places"]
+        GEM["Gemini drafts optional"]
+        IMG["xAI Imagine cards optional"]
+    end
+
+    V --> DIR & SCH & CON & ADM & OG
+    DIR & SCH --> NEON
+    CON --> NEON & R2
+    ADM --> AUTH & NEON
+    NEON --> DAPI
+    SEED -.->|seed| NEON
+    RES --> CON & ADM
+    MAP --> SCH
+    GEM & IMG -.-> SCH
+
+    classDef db fill:#0b3d2e,stroke:#00E599,color:#e6fff5;
+    class NEON,R2,SEED,AUTH,DAPI db;
+```
+
+| Layer | Choice | Notes |
+|-------|--------|-------|
+| Web | Next.js 16 · React 19 | App under `web/` |
+| DB | Neon Postgres · Prisma 7 | Project `rough-truth-55533871` |
+| Auth | Neon Managed Better Auth | Admin / contributors — **not Clerk** |
+| Email | Resend | `contact@` · `contributors@` · `listings@` |
+| Storage | Cloudflare R2 | Suggestion evidence |
+| Host | Vercel | Fluid compute · env via Hazina push |
+| Secrets | Hazina | Project bind `kenyan-schools-org` |
+
+---
+
+## 🧱 System architecture
 
 ```mermaid
 flowchart TD
     subgraph Clients["🌐 Audience"]
-        U["👨‍👩‍👧 Parents · Students · Researchers"]
-        AG["🤖 AI Agents / Developers"]
+        U["Parents · Students · Researchers"]
+        AG["AI Agents / Developers"]
+        OPSU["Platform operators"]
     end
 
-    subgraph Vercel["▲ Vercel — Next.js 16 (App Router)"]
-        direction LR
-        PAGES["📄 Static School Pages<br/>SEO + JSON-LD"]
-        DIR["🧭 Directory Explorer<br/>instant search / filter"]
-        API["🔌 API Routes<br/>/api/schools · /api/counties · /api/suggest"]
-        ADMIN["🛡️ Admin Review UI<br/>/admin/suggestions"]
+    subgraph Vercel["▲ Vercel — Next.js 16"]
+        PAGES["Static school pages<br/>SEO + JSON-LD"]
+        DIR["Directory explorer"]
+        API["API routes<br/>schools · counties · suggest · apply"]
+        ADMIN["Admin UI + Neon Auth"]
+        LIQ["Liquid-glass home"]
     end
 
-    subgraph Storage["🗄️ Data & Storage"]
-        NEON[("🐘 Neon Postgres<br/>Prisma ORM")]
-        R2[("☁️ Cloudflare R2<br/>evidence uploads")]
-        JSON["📦 schools.json<br/>fast static seed"]
+    subgraph Storage["🗄️ Data & storage"]
+        NEON[("Neon Postgres")]
+        R2[("Cloudflare R2")]
+        JSON["schools.json seed"]
     end
 
-    U --> PAGES
-    U --> DIR
+    U --> PAGES & DIR & LIQ
     AG --> API
+    OPSU --> ADMIN
     DIR --> API
-    PAGES -. "build-time" .-> JSON
-    API --> NEON
-    API --> R2
+    PAGES -. build-time .-> JSON
+    API --> NEON & R2
     ADMIN --> NEON
 
     classDef store fill:#0b3d2e,stroke:#00E599,color:#e6fff5;
     classDef edge fill:#0a1929,stroke:#1f6feb,color:#dbeafe;
     class NEON,R2,JSON store;
-    class PAGES,DIR,API,ADMIN edge;
+    class PAGES,DIR,API,ADMIN,LIQ edge;
 ```
 
-**Hybrid rendering** — the directory reads fast static JSON for instant filtering, while every contribution writes **live** to Neon (+ R2 for evidence) and surfaces in the Admin review UI.
+Hybrid model: fast static/seed paths for browse + **live Neon writes** for suggestions, apply, and admin apply/reject.
 
 ---
 
-## 🧬 Data Model
+## 🧬 Data model
 
-The schema (`web/prisma/schema.prisma`) is backed by **Neon Postgres** via the **Prisma Neon adapter**. Solid lines are real Prisma relations; dashed lines are logical (audit) links.
+Schema: `web/prisma/schema.prisma` · adapter: Prisma Neon.
 
 ```mermaid
 erDiagram
     School ||--o{ Suggestion : "receives edits"
-    Suggestion ||--o{ SuggestionAttachment : "evidence (R2)"
+    Suggestion ||--o{ SuggestionAttachment : "evidence R2"
     School ||..o{ ApprovedChange : "audited by"
     Suggestion ||..o| ApprovedChange : "applied as"
 
     School {
-        string indexNo "KSO-0042 · unique"
+        string indexNo "KSO-xxxx unique"
         string slug "unique"
         string name
         string county
-        string tier "National|Extra-County|County"
+        string tier
         string gender
-        float  lat
-        float  lng
-        json   sources "citations"
+        float lat
+        float lng
+        json sources
     }
     Suggestion {
-        string field "notes|website|NEW_SCHOOL|..."
+        string field
         string proposedValue
-        string source "citation URL"
-        string status "pending|approved|rejected"
+        string source
+        string status "pending approved rejected"
         string contributorEmail
     }
     SuggestionAttachment {
-        string r2Key "evidence/2026/...pdf"
+        string r2Key
         string filename
-        int    size
+        int size
     }
     ApprovedChange {
         string field
@@ -192,263 +283,224 @@ erDiagram
         string fullName
         string email
         string githubUsername
-        boolean publicListing "opt-in"
-        string status "pending|approved|rejected"
+        boolean publicListing
+        string status
     }
 ```
 
-> `ContributorApplication` powers the [/apply](https://kenyanschools.org/apply) flow and the opt-in public [/contributors](https://kenyanschools.org/contributors) list. It is an independent entity (people behind contributions), not a foreign key on edits.
+`ContributorApplication` powers `/apply` and the opt-in public `/contributors` list (independent of edit FKs).
 
 ---
 
-## 🔄 Contribution Flow
+## 🔐 Auth · email · maps
 
-Every edit is **sourced**, **moderated**, and **audited** before it goes live.
+```mermaid
+sequenceDiagram
+    actor Op as Operator / Contributor
+    participant Site as kenyanschools.org
+    participant Auth as Neon Better Auth
+    participant API as Next.js API
+    participant Mail as Resend
+    participant DB as Neon Postgres
+
+    Op->>Site: Sign-in / protected admin
+    Site->>Auth: Session (neon_auth)
+    Auth-->>Site: Session cookie
+    Op->>API: Admin review / apply
+    API->>Auth: Require session + role
+    API->>DB: Read/write suggestions
+    API->>Mail: Transactional (names only in code)
+    Mail-->>Op: contact@ · contributors@ · listings@
+```
+
+| Concern | Doc |
+|---------|-----|
+| Email map & Resend | [`web/docs/EMAIL.md`](./web/docs/EMAIL.md) |
+| Maps / Gemini / Imagine | [`web/docs/GOOGLE_AND_IMAGINE.md`](./web/docs/GOOGLE_AND_IMAGINE.md) |
+| Neon Data API + RLS | [`web/docs/NEON_DATA_API.md`](./web/docs/NEON_DATA_API.md) |
+| Deploy | [`web/DEPLOY.md`](./web/DEPLOY.md) |
+
+Platform mailbox map (forwarding is DNS/mailbox-side; Resend **sends**):
+
+| Address | Role |
+|---------|------|
+| `contact@kenyanschools.org` | General |
+| `contributors@kenyanschools.org` | Contributor program |
+| `listings@kenyanschools.org` | School listing ops |
+
+---
+
+## 🔄 Contribution / review flow
 
 ```mermaid
 sequenceDiagram
     actor C as Contributor
-    participant Site as 🏫 School Page
-    participant API as 🔌 /api/suggest
-    participant R2 as ☁️ Cloudflare R2
-    participant DB as 🐘 Neon Postgres
-    actor A as 🛡️ Admin
+    participant Site as School page
+    participant API as /api/suggest
+    participant R2 as Cloudflare R2
+    participant DB as Neon
+    actor A as Admin
 
-    C->>Site: Click "Suggest an improvement"
-    C->>API: Submit edit + source (+ evidence file)
-    API->>R2: Upload evidence → r2Key
-    API->>DB: Create Suggestion (status: pending)
-    A->>DB: Review at /admin/suggestions
-    alt ✅ Approved
-        A->>DB: Apply change + log ApprovedChange
-        DB-->>Site: School updated — live
-    else ❌ Rejected
-        A->>DB: Mark rejected + admin notes
+    C->>Site: Suggest improvement
+    C->>API: Edit + source (+ file)
+    API->>R2: evidence → r2Key
+    API->>DB: Suggestion pending
+    A->>DB: Review /admin
+    alt Approved
+        A->>DB: Apply + ApprovedChange
+        DB-->>Site: Live update
+    else Rejected
+        A->>DB: Reject + notes
     end
 ```
 
+Public contributors should prefer the **Solutions** repo or the live UI — not direct access to this private tree.
+
 ---
 
-## 🔧 Data Pipeline
-
-Raw seed data is normalized, typed, and seeded into Neon — then served to every consumer through one API.
+## 🚀 Deploy pipeline
 
 ```mermaid
 flowchart LR
-    CSV["📄 schools.csv<br/>raw seed"] -->|"node data/convert-csv.js"| JSON["📦 schools.json<br/>normalized + typed"]
-    JSON -->|"npm run db:seed"| NEON[("🐘 Neon Postgres")]
-    NEON -->|"/api/schools<br/>/api/counties"| API{{"🔌 JSON / CSV API"}}
-    API --> WEB["🌐 Website"]
-    API --> CLI["⌨️ CLI"]
-    API --> MCP["🤖 MCP Server"]
+    DEV["Local web/<br/>npm run dev"] --> GIT["git push private master"]
+    GIT --> CLI["vercel --prod<br/>from web/ or monorepo link"]
+    CLI --> BUILD["prisma generate + next build"]
+    BUILD --> PROD["kenyanschools.org"]
+    HAZ["hazina inject / push<br/>env NAMES only"] --> CLI
 
-    classDef src fill:#1b1b3a,stroke:#8b5cf6,color:#ede9fe;
-    class CSV,JSON src;
+    classDef ok fill:#052e16,stroke:#4ade80,color:#dcfce7;
+    class PROD,HAZ ok;
 ```
-
-Regenerate the JSON after editing the CSV:
 
 ```bash
+# From repo root (linked Vercel project: web)
 cd web
-node data/convert-csv.js
+vercel --prod
 ```
+
+Production alias: **https://kenyanschools.org**.
 
 ---
 
-## 🚀 Getting Started (Local)
+## 🔑 Secrets (Hazina — names only)
+
+| Name (examples) | Purpose |
+|-----------------|---------|
+| `DATABASE_URL` | Neon connection |
+| `ADMIN_SECRET` / `ADMIN_EMAILS` | Admin gates |
+| `RESEND_API_KEY` | Transactional email |
+| `CLOUDFLARE_R2_*` | Evidence bucket |
+| `NEON_DATA_API_URL` | Data API (if enabled) |
+| Maps / Gemini / `XAI_API_KEY` | Optional AI / geo features |
+
+```bash
+# Names only in chat and git
+hazina inject kenyan-schools-org --check
+hazina push kenyan-schools-org --provider vercel   # when wired
+```
+
+> **Never** commit `.env*`, print vault values, or paste keys into README / issues.
+
+Typed loader: `web/lib/env.ts`. Template: `web/.env.example` (if present).
+
+---
+
+## 💻 Local development
 
 ```bash
 cd web
 npm install
+# hazina inject kenyan-schools-org   # preferred over hand-written .env
 npm run dev
 ```
 
-Visit **http://localhost:3000**.
-
-Seed data lives in `web/data/schools.json` (normalized) and `web/data/schools.csv` (raw), and is seeded to **Neon Postgres** for production.
-
-Useful scripts (`web/package.json`):
-
 | Command | Purpose |
-|---|---|
-| `npm run dev` | Start the Next.js dev server |
+|---------|---------|
+| `npm run dev` | Dev server |
 | `npm run build` | `prisma generate` + production build |
-| `npm run db:push` | Push the Prisma schema to Neon |
-| `npm run db:seed` | Seed the database (`prisma/seed.ts`) |
-| `npm run db:studio` | Open Prisma Studio |
+| `npm run db:push` | Push Prisma schema |
+| `npm run db:seed` | Seed Neon |
+| `npm run db:studio` | Prisma Studio |
 
----
-
-## 🔌 Public API, CLI & MCP
-
-The directory is **agent- and developer-friendly**. All tools read the live (Neon) data through the public API.
-
-### REST API
-
-| Endpoint | Description |
-|---|---|
-| `GET /api/schools` | Search & filter — `q`, `county`, `tier`, `gender`, `limit`, `offset`, `sort`, `format=json\|csv` |
-| `GET /api/counties` | All counties with school counts |
-| `GET /api/schools/[slug]` | A single school by slug |
-| `GET /schools` | Full alphabetical index page (great for crawling + name discovery) |
+Seed: `web/data/schools.csv` → `schools.json` → Neon (`npm run db:seed`).
 
 ```bash
-# Example: 10 National schools in Nairobi
-curl "https://kenyanschools.org/api/schools?county=Nairobi&tier=National&limit=10"
+node data/convert-csv.js   # regenerate JSON after CSV edits
 ```
-
-### CLI
-
-```bash
-cd tools
-npm install
-node cli.js search "commandos" --county Kakamega --limit 5
-node cli.js counties
-node cli.js school mama-ngina-girls-high-school
-node cli.js stats
-```
-
-### MCP Server
-
-```bash
-cd tools
-npm run mcp          # or: node mcp-server.js  (stdio protocol)
-```
-
-Exposed tools: `search_schools`, `get_school`, `list_counties`, `get_directory_stats`.
-
-The MCP server targets the live API (override with the `KENYAN_SCHOOLS_API` env var). Full details in **[`tools/README.md`](tools/README.md)**.
 
 ---
 
-## 🔍 SEO Strategy
-
-School names rank well — even partial names, counties, and "schools in Kenya" queries — because each page is optimized end to end:
-
-- Exact school names in **URL slugs**, `<title>` tags, **H1** headings, and meta descriptions
-- **JSON-LD** structured data (`@type: School` with `name`, `alternateName`, `address`, `geo`, `areaServed: Kenya`, publisher: CodeAmani Labs)
-- `/sitemap.xml` includes **every school** + county-focused links
-- Fast **static generation** for school pages (excellent for indexing)
-- Proper `robots.txt` and **canonical URLs**
-
-This drives strong visibility for exact names, partial names (e.g. "Ngina Girls", "Kakamega High"), "Schools in [County] Kenya", and "Kenyan secondary schools".
-
----
-
-## 🚢 Deployment (Vercel + Porkbun)
-
-1. Push this repo to GitHub.
-2. Import into **Vercel**; set the project **Root Directory** to `web`.
-3. Add environment variables in Vercel (encrypted) — see [Environment & Secrets](#-environment--secrets-hazina).
-4. Deploy.
-5. In **Porkbun** (domain `kenyanschools.org`): add a `CNAME` for `@`/`www` → `cname.vercel-dns.com`, or use Vercel's nameservers.
-6. Add the custom domain in Vercel project settings.
-
-Full instructions: **[`web/DEPLOY.md`](web/DEPLOY.md)**.
-
----
-
-## 🔐 Environment & Secrets (Hazina)
-
-Environment variables are centralized and typed through a **Hazina-style loader** (`web/lib/env.ts`):
-
-- Centralized, **typed access** to all env vars
-- **Fails fast** on missing critical secrets (with safe build-time placeholders for CI)
-- Clear split between public (`NEXT_PUBLIC_*`) and server-only secrets
-- Ready for encrypted storage with env fallback
-
-```ts
-import { env } from '@/lib/env';
-const dbUrl = env.DATABASE_URL;
-```
-
-Key variables: `DATABASE_URL` (Neon), `ADMIN_SECRET`, `CLOUDFLARE_R2_*` (evidence storage), `GITHUB_CLIENT_*` (OAuth for `/apply`), `RESEND_API_KEY`, `AI_GATEWAY_API_KEY`, `PORKBUN_*`.
-
-> **Secrets policy:** all secrets live in gitignored `.env*` files. Use `.env.example` as the template. Set encrypted values in Vercel for preview/production. **Never commit real credentials.**
-
----
-
-## 📁 Repository Structure
+## 📁 Repository layout
 
 ```mermaid
 flowchart TD
-    ROOT["kenyan-schools-org/"]
-    ROOT --> WEB["web/ — Next.js 16 app"]
-    ROOT --> TOOLS["tools/ — CLI + MCP server"]
-    ROOT --> SEED["kenya_high_schools_directory-v1.0.0.* — original seed"]
+    ROOT["kenyan-schools-org-private/"]
+    ROOT --> WEB["web/ — Next.js 16 deploy root"]
+    ROOT --> TOOLS["tools/ — CLI + MCP"]
+    ROOT --> DOCS["docs/readme-assets/ — README art"]
+    ROOT --> REPOS["REPOS.md — dual-repo policy"]
+    ROOT --> SEED["kenya_high_schools_directory-v1.0.0.*"]
 
-    WEB --> APP["app/ — routes, API, components"]
-    WEB --> LIB["lib/ — env (Hazina), db, r2, types"]
-    WEB --> PRISMA["prisma/ — schema + seed"]
-    WEB --> DATA["data/ — schools.csv / schools.json"]
-
-    APP --> ROUTES["pages: /, /directory, /schools/[slug], /apply, /contributors, /admin"]
-    APP --> APIS["api: schools · counties · suggest · apply · admin · auth/github"]
+    WEB --> APP["app/"]
+    WEB --> LIB["lib/"]
+    WEB --> PRISMA["prisma/"]
+    WEB --> DATA["data/"]
+    WEB --> WDOCS["docs/ EMAIL SEO NEON …"]
 ```
 
 ```text
-kenyan-schools-org/
-├── web/                      # Next.js 16 app (deploy root)
-│   ├── app/                  # App Router: pages, API routes, components
-│   ├── lib/                  # env.ts (Hazina), db.ts (Prisma+Neon), r2.ts, types.ts
-│   ├── prisma/               # schema.prisma + seed.ts
-│   └── data/                 # schools.csv (raw) + schools.json (typed)
-├── tools/                    # CLI (cli.js) + MCP server (mcp-server.js)
-├── kenya_high_schools_directory-v1.0.0.{csv,md,xlsx}   # original seed
-└── README.md
+kenyan-schools-org-private/
+├── README.md                 # this file (private ops)
+├── REPOS.md                  # dual-repo policy
+├── docs/readme-assets/       # illustrations for README
+├── web/                      # Next.js 16 app (Vercel root)
+│   ├── app/
+│   ├── lib/
+│   ├── prisma/
+│   ├── data/
+│   └── docs/
+├── tools/                    # CLI + MCP (secret-free)
+└── kenya_high_schools_directory-v1.0.0.*
 ```
 
 ---
 
-## 📦 Versioning
+## ✅ Operator checklist
 
-Current version: **1.0.0** — tracked in `web/package.json`, shown in the site footer and About page, with changes documented via Git history.
+- [ ] Branch clean; secrets only via Hazina
+- [ ] `README.md` still accurate after the change (wordmark · diagrams · badges)
+- [ ] `git push private master`
+- [ ] Prod redeploy when runtime/UI changes: `vercel --prod`
+- [ ] Public-safe subset only → `personal` / Solutions (deliberate, not every commit)
+- [ ] No secret values in commit message, README, or agent history
 
 ---
 
-## 🤝 Contributing
+## 📚 Related docs
 
-1. Prefer the **public community repo** (below) — fork it, open a PR, or redesign your own version.
-2. Or use the live site: https://kenyanschools.org → school page → **Suggest an improvement**, [Contribute](https://kenyanschools.org/contribute), or [Apply](https://kenyanschools.org/apply).
-3. **All contributions must include a verifiable source** (URL preferred).
-
-Want a deeper role? Apply at https://kenyanschools.org/apply · email **contributors@kenyanschools.org**.
-
-### Repositories
-
-See **[REPOS.md](./REPOS.md)** for the full dual-repo policy.
-
-| Role | URL | Visibility |
-|------|-----|------------|
-| **Community / public** (forks, data PRs, redesigns) | https://github.com/codeAmani-Solutions/kenyan-schools-org | **Public** |
-| **Platform private** (dev, deploy, full app ops) | https://github.com/codeAmani-Labs/kenyan-schools-org-private | **Private** |
-| Legacy public (Labs) | https://github.com/codeAmani-Labs/kenyan-schools-org | Public |
-
-```bash
-# Platform operators — private is the working tree push target
-git remote add private https://github.com/codeAmani-Labs/kenyan-schools-org-private.git
-git push private master
-
-# Community remote (public-safe publishes only)
-git remote add personal https://github.com/codeAmani-Solutions/kenyan-schools-org.git
-```
+| Doc | Topic |
+|-----|--------|
+| [REPOS.md](./REPOS.md) | Private vs public policy |
+| [web/DEPLOY.md](./web/DEPLOY.md) | Deploy & domains |
+| [web/FEATURES.md](./web/FEATURES.md) | Product features |
+| [web/docs/EMAIL.md](./web/docs/EMAIL.md) | Resend & mailboxes |
+| [web/docs/SEO.md](./web/docs/SEO.md) | SEO / sitemap / JSON-LD |
+| [REVENUE_AND_SUSTAINABILITY.md](./REVENUE_AND_SUSTAINABILITY.md) | Funding model |
 
 ---
 
 ## 📜 License
 
-See **[LICENSE](LICENSE)** — the **CodeAmani License** (MIT-based) with attribution to CodeAmani Labs. Data is intended as an open public resource with proper source attribution; see individual source citations for terms.
+See **[LICENSE](LICENSE)** — CodeAmani License (MIT-based). Public data is intended as an open resource with source attribution.
 
 ---
 
 <div align="center">
 
-**Built and maintained by [CodeAmani Labs](https://codeamanilabs.org/)**
+**CODEAMANI LABS** · private ops for [kenyanschools.org](https://kenyanschools.org)
 
-[Website](https://kenyanschools.org) · [GitHub Org](https://github.com/codeAmani-Labs) · [CodeAmani Labs](https://codeamanilabs.org/)
+[Live site](https://kenyanschools.org) · [Community public repo](https://github.com/codeAmani-Solutions/kenyan-schools-org) · [codeamanilabs.org](https://codeamanilabs.org/)
 
-*Transparent sources · Open access · Reliable public data — built from the original `kenya_high_schools_directory-v1.0.0.*` seed.*
-
-Questions or ideas? [Open an issue](https://github.com/codeAmani-Labs/kenyan-schools-org/issues).
+*ANSI wordmark · Imagine illustrations · Mermaid schemas — refresh on every meaningful push.*
 
 </div>

@@ -2,6 +2,8 @@
 
 Kenyan Schools Directory uses a **two-repo** model so internal platform work stays private while the community still has a clean public surface to fork and improve data.
 
+> **README standard (fleet):** every GitHub repo keeps a root `README.md` with **ANSI wordmark**, **dynamic images / illustrations**, and **Mermaid** graphs — refresh on every meaningful push. Private ops README lives here; community README on Solutions when publishing public-safe updates.
+
 | Remote | GitHub | Visibility | Purpose |
 |--------|--------|------------|---------|
 | **`private`** (primary for platform ops) | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) | **Private** | Day-to-day development, deploys, agent history, full product shell, Neon Auth, admin tools, secrets *names* / Hazina wiring, internal docs |
