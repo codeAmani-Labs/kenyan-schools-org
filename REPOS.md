@@ -1,29 +1,32 @@
 # Repository layout
 
-Kenyan Schools Directory uses a **dual private mirror + public community** model:
+Correct ownership model:
 
-- **Private ops** is mirrored on **both** the personal account and the Labs org (one `git push private` updates both).
-- **Public community** stays separate and public-safe only.
+| Account | Kind | Role for this product |
+|---------|------|------------------------|
+| **codeAmani-Labs** | **Organization** | Public community repo + org private ops |
+| **codeAmani-Solutions** | **Personal** | Personal private ops **mirror** only (and optional personal public copy — not the community SoT) |
 
-> **README standard (fleet):** every GitHub repo keeps a root `README.md` with **ANSI wordmark**, **dynamic images / illustrations**, and **Mermaid** graphs — refresh on every meaningful push. Private ops README lives here; community README on Solutions when publishing public-safe updates.
+- **Public community (unchanged SoT):** [codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org)  
+- **Private ops:** dual-mirrored on Labs org **and** Solutions personal (`git push private` updates both)
+
+> **README standard (fleet):** every GitHub repo keeps a root `README.md` with **ANSI wordmark**, **dynamic images / illustrations**, and **Mermaid** graphs — refresh on every meaningful push.
 
 | Remote | GitHub | Visibility | Purpose |
 |--------|--------|------------|---------|
-| **`private`** (primary — **dual push**) | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) **and** [codeAmani-Solutions/kenyan-schools-org-private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) | **Private** | Day-to-day development, deploys, full product shell, Neon Auth, admin, Hazina *names*, internal docs. **Fetch** from Labs; **push** updates Labs org + Solutions personal in one command. |
-| **`labs-private`** | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) | **Private** | Single-target org private (if you need one side only) |
-| **`personal-private`** | [codeAmani-Solutions/kenyan-schools-org-private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) | **Private** | Single-target personal private mirror |
-| **`personal`** | [codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org) | **Public** | **Community source of truth**: school data, public docs, forks, redesigns, PRs |
-| **`origin`** (legacy) | [codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org) | Public | Older org public mirror — not the community entrypoint |
+| **`private`** (primary — **dual push**) | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) **and** [codeAmani-Solutions/kenyan-schools-org-private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) | **Private** | Platform ops. **Fetch** from Labs; **push** Labs org + Solutions personal. |
+| **`labs-private`** | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) | **Private** | Org private only |
+| **`personal-private`** | [codeAmani-Solutions/kenyan-schools-org-private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) | **Private** | Personal private only |
+| **`origin`** / **`public`** | [codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org) | **Public** | **Community source of truth** — forks, data PRs, redesigns. **Leave as public community surface; do not replace with private stack.** |
+| **`personal`** (optional) | [codeAmani-Solutions/kenyan-schools-org](https://github.com/codeAmani-Solutions/kenyan-schools-org) | **Public** | Personal public copy under Solutions — **not** the community entrypoint |
 
 ## What goes where
 
-### Private ops (Labs + Solutions personal — same tree)
+### Private ops (Labs org + Solutions personal — same tree)
 
-- Full Next.js app under `web/` (auth, admin, Resend, Maps, Imagine, analytics wiring)
+- Full Next.js app under `web/`
 - Deploy / Hazina / agent notes (no secret *values*)
-- Platform ops, experimental features, production incident fixes
-
-**Always push platform work with the dual-push remote:**
+- Platform ops, experimental features, production fixes
 
 ```bash
 git push private master
@@ -31,7 +34,7 @@ git push private master
 # → codeAmani-Solutions/kenyan-schools-org-private
 ```
 
-Local git config (this machine):
+Local git config:
 
 ```text
 private  (fetch) https://github.com/codeAmani-Labs/kenyan-schools-org-private.git
@@ -39,27 +42,34 @@ private  (push)  https://github.com/codeAmani-Labs/kenyan-schools-org-private.gi
 private  (push)  https://github.com/codeAmani-Solutions/kenyan-schools-org-private.git
 ```
 
-### Public community (`codeAmani-Solutions/kenyan-schools-org`)
+### Public community (`codeAmani-Labs/kenyan-schools-org`)
 
-Intended for:
+**This is the public community repo** (organization CodeAmani Labs). Intended for:
 
-- School directory data (`kenya_high_schools_directory-*.csv`, seeds, citations docs)
+- School directory data, seeds, citations
 - Open contribution guidelines and public README
 - Forks, redesign experiments, PRs that improve the **public record**
-- CLI/MCP tools for offline data access (when kept secret-free)
+- CLI/MCP tools when kept secret-free
 
-**Not for:** API keys, `.env.local`, admin secrets, private vendor dumps, unreviewed PII, or full private stack dumps.
+**Not for:** API keys, `.env.local`, admin secrets, private vendor dumps, unreviewed PII, or dumping the full private ops tree on every commit.
 
-Publish curated public updates deliberately (not every private commit):
+Publish curated public-safe updates deliberately:
 
 ```bash
 # After review — only public-safe files / curated history
-git push personal master   # or open a PR into Solutions from a public-safe branch
+git push origin master   # or: git push public master
 ```
+
+> The original public repo URL stays: **https://github.com/codeAmani-Labs/kenyan-schools-org**  
+> Notice **`codeAmani-Labs`** in the path — org community, not the personal account.
+
+### Personal public copy (`codeAmani-Solutions/kenyan-schools-org`)
+
+Optional mirror under the personal account. Prefer linking contributors to the **Labs** public repo above. Do not treat Solutions public as the platform community SoT.
 
 ## For external contributors
 
-1. Prefer **https://github.com/codeAmani-Solutions/kenyan-schools-org**  
+1. Prefer **https://github.com/codeAmani-Labs/kenyan-schools-org**  
 2. Fork → branch → PR with **sourced** school edits  
 3. Or use the live site: [Contribute](https://kenyanschools.org/contribute) / [Apply](https://kenyanschools.org/apply)  
 4. Contact: `contributors@kenyanschools.org` · `listings@kenyanschools.org`
