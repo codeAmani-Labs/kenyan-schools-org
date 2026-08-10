@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 
 interface Suggestion {
@@ -14,116 +14,135 @@ interface Suggestion {
   contributorName: string | null;
   status: string;
   createdAt: string;
-  attachments?: any[];
+  attachments?: unknown[];
 }
 
 export default function AdminSuggestions() {
-  const [secret, setSecret] = useState('');
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
+  const [adminEmail, setAdminEmail] = useState('');
 
-  const load = async (s?: string) => {
-    const key = s || secret;
-    if (!key) return;
+  const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/admin/suggestions?secret=${encodeURIComponent(key)}`);
+      const res = await fetch('/api/admin/suggestions', { credentials: 'include' });
       const data = await res.json();
+      if (res.status === 401) {
+        window.location.href = `/auth/sign-in?next=${encodeURIComponent('/admin/suggestions')}`;
+        return;
+      }
       if (data.error) {
         setMessage(data.error);
+        setSuggestions([]);
       } else {
         setSuggestions(data.suggestions || []);
+        setAdminEmail(data.admin || '');
         setMessage('');
       }
-    } catch (e) {
+    } catch {
       setMessage('Failed to load');
     }
     setLoading(false);
-  };
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   async function act(id: string, action: 'approve' | 'reject') {
-    const key = secret;
     const res = await fetch('/api/admin/suggestions', {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret: key, id, action }),
+      body: JSON.stringify({ id, action }),
     });
     const data = await res.json();
     setMessage(data.message || data.error || 'Done');
-    load();
+    void load();
   }
 
   return (
     <div className="min-h-screen p-8 max-w-5xl mx-auto bg-[#050505] text-[#f5f5f5]">
-      <Link href="/" className="text-sm text-[#c5a46e]">← Home</Link>
-      <h1 className="text-4xl font-semibold mt-4 mb-2 tracking-tight">Review Suggestions</h1>
-      <p className="text-sm text-[#666] mb-8">Protected by ADMIN_SECRET. Live data in Neon + evidence in R2. <Link href="/admin/applications" className="text-[#c5a46e] underline">View Contributor Applications →</Link></p>
-
-      <div className="flex gap-2 mb-4">
-        <input
-          type="password"
-          placeholder="ADMIN_SECRET"
-          value={secret}
-          onChange={e => setSecret(e.target.value)}
-          className="border px-3 py-2 rounded flex-1"
-        />
-        <button onClick={() => load()} className="px-4 rounded bg-black text-white">Load</button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/" className="text-sm text-[#c5a46e]">
+          ← Home
+        </Link>
+        <div className="flex items-center gap-3 text-sm">
+          {adminEmail && <span className="text-[#666]">{adminEmail}</span>}
+          <Link href="/admin/applications" className="text-[#c5a46e] underline">
+            Applications
+          </Link>
+          <Link href="/admin/tools" className="text-[#c5a46e] underline">
+            Maps · AI tools
+          </Link>
+          <a href="/auth/sign-out" className="text-[#666] hover:text-white">
+            Sign out
+          </a>
+        </div>
       </div>
+      <h1 className="text-4xl font-semibold mt-4 mb-2 tracking-tight">
+        Review Suggestions
+      </h1>
+      <p className="text-sm text-[#666] mb-8">
+        Protected by Neon Auth (admin allowlist). Data in Neon · evidence in R2.
+      </p>
 
-      {message && <div className="mb-4 p-3 bg-yellow-50 border text-sm">{message}</div>}
+      {message && (
+        <div className="mb-4 p-3 bg-white/5 border border-white/10 text-sm rounded-2xl">
+          {message}
+        </div>
+      )}
 
-      {loading && <p>Loading...</p>}
+      {loading && <p>Loading…</p>}
 
       <div className="space-y-4">
-        {suggestions.length === 0 && !loading && <p>No suggestions found (or wrong secret).</p>}
+        {suggestions.length === 0 && !loading && (
+          <p className="text-[#666]">No suggestions found.</p>
+        )}
 
-        {suggestions.map((sug) => (
-          <div key={sug.id} className="border rounded-2xl p-5 bg-white">
-            <div className="flex justify-between">
-              <div>
-                <div className="font-medium">{sug.proposedSchoolName || sug.schoolId || 'Unknown school'}</div>
-                <div className="text-xs text-slate-500">Field: <span className="font-mono">{sug.field}</span> • {new Date(sug.createdAt).toLocaleString()}</div>
-              </div>
-              <div className={`text-xs px-2 py-0.5 rounded ${sug.status === 'pending' ? 'bg-amber-100' : sug.status === 'approved' ? 'bg-green-100' : 'bg-red-100'}`}>
-                {sug.status}
-              </div>
+        {suggestions.map((s) => (
+          <div
+            key={s.id}
+            className="glass-card rounded-2xl border border-white/10 p-5 space-y-2"
+          >
+            <div className="flex flex-wrap justify-between gap-2 text-sm">
+              <span className="font-medium">{s.field}</span>
+              <span className="text-[#666]">{s.status}</span>
             </div>
-
-            <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-              <div>
-                <div className="text-slate-500 text-xs">CURRENT</div>
-                <div className="font-mono whitespace-pre-wrap">{sug.currentValue || '—'}</div>
-              </div>
-              <div>
-                <div className="text-slate-500 text-xs">PROPOSED</div>
-                <div className="font-mono whitespace-pre-wrap">{sug.proposedValue}</div>
-              </div>
+            <div className="text-xs text-[#a99c7f]">
+              {s.contributorName || 'Anonymous'} ·{' '}
+              {new Date(s.createdAt).toLocaleString()}
             </div>
-
-            {sug.source && <div className="mt-2 text-sm">Source: <span className="text-[var(--green-700)]">{sug.source}</span></div>}
-            {sug.contributorName && <div className="text-xs">By: {sug.contributorName}</div>}
-
-            {sug.attachments && sug.attachments.length > 0 && (
-              <div className="mt-2">
-                {sug.attachments.map((a: any, i: number) => (
-                  <a key={i} href={a.r2Url} target="_blank" className="text-xs underline text-blue-600 mr-3">Evidence #{i+1} ↗</a>
-                ))}
-              </div>
+            <div className="text-sm">
+              <span className="text-[#666]">From:</span> {s.currentValue || '—'}
+            </div>
+            <div className="text-sm">
+              <span className="text-[#666]">To:</span> {s.proposedValue}
+            </div>
+            {s.source && (
+              <div className="text-xs text-[#c5a46e]">Source: {s.source}</div>
             )}
-
-            {sug.status === 'pending' && (
-              <div className="mt-4 flex gap-2">
-                <button onClick={() => act(sug.id, 'approve')} className="px-4 py-1 text-sm bg-emerald-600 text-white rounded">Approve + Apply</button>
-                <button onClick={() => act(sug.id, 'reject')} className="px-4 py-1 text-sm border rounded">Reject</button>
+            {s.status === 'pending' && (
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => act(s.id, 'approve')}
+                  className="rounded-xl bg-[#c5a46e] px-4 py-2 text-sm font-medium text-[#050505]"
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  onClick={() => act(s.id, 'reject')}
+                  className="rounded-xl border border-white/20 px-4 py-2 text-sm"
+                >
+                  Reject
+                </button>
               </div>
             )}
           </div>
         ))}
-      </div>
-
-      <div className="mt-8 text-xs text-slate-500">
-        Approving will apply the change to the School record in Neon and mark the suggestion approved.
       </div>
     </div>
   );

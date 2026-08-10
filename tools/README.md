@@ -26,7 +26,7 @@ node mcp-server.js
 
 Use via stdio with compatible tools.
 
-Built by CodeAmani Labs — Founder: codeAmani-Solutions (Barnabas Waweru).
+Built by CodeAmani Labs.
 
 Example configuration:
 
@@ -67,4 +67,4 @@ The same data is available to everyone:
 
 - Data comes from the main Next.js app (Prisma + Neon in prod, static JSON fallback in some places).
 - Changes to the directory are immediately available via the API.
-- Project maintained by CodeAmani Labs — Founder: codeAmani-Solutions (Barnabas Waweru).
+- Project maintained by CodeAmani Labs.

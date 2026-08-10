@@ -46,8 +46,14 @@ For even stronger security (Hazina production pattern), you can later:
 
 The Neon database was created via MCP/Neon tools:
 
-- Project: rapid-credit-26396353 ("kenyan-schools-org")
-- Used for tracking schools data + contributors (ContributorApplication table)
+- Project: **rough-truth-55533871** (`kenyan-schools-org`, org codeAmani Labs)
+- Branch: `main` · Database: `neondb` · Region: `aws-us-east-2`
+- **Auth:** Neon Managed Better Auth (users/sessions in `neon_auth` schema)
+- **Data API:** provisioned with `authProvider: neon_auth`  
+  Base: `https://ep-shy-bread-ax8qzgp7.apirest.c-4.us-east-2.aws.neon.tech/neondb/rest/v1`  
+  Env name: `NEON_DATA_API_URL` (Hazina). JWT from Neon Auth required; use RLS for table access.
+- App path of record remains **Prisma + `DATABASE_URL`** for Next.js; Data API is optional for clients/agents.
+- Used for schools data + contributors (ContributorApplication) + suggestions
 - Run `npx prisma db push` (or migrate) after setting DATABASE_URL
 
 1. Use Neon console or the MCP `create_project` / CLI equivalent if recreating.

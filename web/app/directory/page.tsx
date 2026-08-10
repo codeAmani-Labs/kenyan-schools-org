@@ -12,10 +12,10 @@ const schools = schoolsData as School[];
 
 export const metadata = {
   title: 'School Directory | All 47 Counties - Kenyan Schools',
-  description: 'Browse and filter Kenya\'s complete secondary school directory by CodeAmani Labs (Founder: codeAmani-Solutions (Barnabas Waweru)). 1,127+ schools across all 47 counties by tier (National, Extra-County, County), gender, and location. Includes geolocations and verified sources.',
+  description: 'Browse and filter Kenya\'s complete secondary school directory by CodeAmani Labs. 1,127+ schools across all 47 counties by tier (National, Extra-County, County), gender, and location. Includes geolocations and verified sources.',
   openGraph: {
     title: 'Complete Kenyan Schools Directory — All 47 Counties',
-    description: 'Authoritative directory of 1,127+ Kenyan secondary schools with county geolocations, tiers, and sources. By CodeAmani Labs (Founder: codeAmani-Solutions (Barnabas Waweru)).',
+    description: 'Authoritative directory of 1,127+ Kenyan secondary schools with county geolocations, tiers, and sources. By CodeAmani Labs.',
   },
 };
 
@@ -50,7 +50,7 @@ export default function DirectoryPage() {
         <div className="mb-7">
           <div className="text-xs tracking-[3px] text-[#c5a46e] mb-1">ALL 47 COUNTIES</div>
           <h1 className="text-6xl font-semibold tracking-[-2.5px]">School Directory</h1>
-          <p className="text-lg text-[#a3a3a3] max-w-md mt-3">Every listed school. Click any entry for the full authoritative profile and to suggest corrections. Or browse the <Link href="/schools" className="text-[#c5a46e] underline">complete alphabetical index</Link>. Built by CodeAmani Labs — Founder: codeAmani-Solutions (Barnabas Waweru).</p>
+          <p className="text-lg text-[#a3a3a3] max-w-md mt-3">Every listed school. Click any entry for the full authoritative profile and to suggest corrections. Or browse the <Link href="/schools" className="text-[#c5a46e] underline">complete alphabetical index</Link>. Built by CodeAmani Labs.</p>
         </div>
 
         <DirectoryExplorer schools={schools} compact={false} />

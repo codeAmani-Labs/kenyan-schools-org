@@ -1,56 +1,80 @@
 import { NextRequest, NextResponse } from 'next/server';
-import prisma from '@/lib/db';
+import { tryDb } from '@/lib/db';
+import { filterStaticSchools } from '@/lib/schools-data';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  
+
   const q = searchParams.get('q')?.toLowerCase().trim() || '';
   const county = searchParams.get('county') || '';
   const tier = searchParams.get('tier') || '';
   const gender = searchParams.get('gender') || '';
   const cluster = searchParams.get('cluster') || '';
-  
-  const limit = Math.min(parseInt(searchParams.get('limit') || '50', 10), 200);
-  const offset = parseInt(searchParams.get('offset') || '0', 10);
-  const sort = searchParams.get('sort') || 'name'; // name, county, tier, rank
+
+  const limit = Math.min(parseInt(searchParams.get('limit') || '50', 10) || 50, 200);
+  const offset = parseInt(searchParams.get('offset') || '0', 10) || 0;
+  const sort = searchParams.get('sort') || 'name';
   const order = searchParams.get('order') === 'desc' ? 'desc' : 'asc';
-  
-  const format = (searchParams.get('format') || 'json').toLowerCase(); // json, csv
+  const format = (searchParams.get('format') || 'json').toLowerCase();
 
-  // Build Prisma where clause
-  const where: any = {};
-  
-  if (q) {
-    where.OR = [
-      { name: { contains: q, mode: 'insensitive' } },
-      { county: { contains: q, mode: 'insensitive' } },
-      { shortName: { contains: q, mode: 'insensitive' } },
-      { notes: { contains: q, mode: 'insensitive' } },
-    ];
-  }
-  
-  if (county) where.county = { equals: county, mode: 'insensitive' };
-  if (tier) where.tier = { equals: tier, mode: 'insensitive' };
-  if (gender) where.gender = { equals: gender, mode: 'insensitive' };
-  if (cluster) where.cluster = { equals: cluster, mode: 'insensitive' };
+  let schools: unknown[] = [];
+  let total = 0;
+  let source: 'database' | 'static' = 'static';
 
-  // Sorting
-  const orderBy: any = {};
-  if (['name', 'county', 'tier', 'rank'].includes(sort)) {
-    orderBy[sort] = order;
+  const dbResult = await tryDb(async (prisma) => {
+    const where: Record<string, unknown> = {};
+
+    if (q) {
+      where.OR = [
+        { name: { contains: q, mode: 'insensitive' } },
+        { county: { contains: q, mode: 'insensitive' } },
+        { shortName: { contains: q, mode: 'insensitive' } },
+        { notes: { contains: q, mode: 'insensitive' } },
+      ];
+    }
+
+    if (county) where.county = { equals: county, mode: 'insensitive' };
+    if (tier) where.tier = { equals: tier, mode: 'insensitive' };
+    if (gender) where.gender = { equals: gender, mode: 'insensitive' };
+    if (cluster) where.cluster = { equals: cluster, mode: 'insensitive' };
+
+    const orderBy: Record<string, string> = {};
+    if (['name', 'county', 'tier', 'rank'].includes(sort)) {
+      orderBy[sort] = order;
+    } else {
+      orderBy.name = 'asc';
+    }
+
+    const [rows, count] = await Promise.all([
+      prisma.school.findMany({ where, orderBy, take: limit, skip: offset }),
+      prisma.school.count({ where }),
+    ]);
+    return { rows, count };
+  });
+
+  const noFilters = !q && !county && !tier && !gender && !cluster;
+  // Use DB when connected. If the DB has never been seeded (unfiltered total 0),
+  // fall back to static JSON so the public API still serves the directory.
+  if (dbResult && !(noFilters && dbResult.count === 0)) {
+    schools = dbResult.rows;
+    total = dbResult.count;
+    source = 'database';
   } else {
-    orderBy.name = 'asc';
+    const filtered = filterStaticSchools({
+      q,
+      county,
+      tier,
+      gender,
+      cluster,
+      sort,
+      order,
+      limit,
+      offset,
+    });
+    schools = filtered.schools;
+    total = filtered.total;
+    source = 'static';
   }
-
-  const [schools, total] = await Promise.all([
-    prisma.school.findMany({
-      where,
-      orderBy,
-      take: limit,
-      skip: offset,
-    }),
-    prisma.school.count({ where }),
-  ]);
 
   const data = {
     total,
@@ -59,25 +83,41 @@ export async function GET(request: NextRequest) {
     offset,
     hasMore: offset + schools.length < total,
     generated: new Date().toISOString(),
+    source,
     filters: { q, county, tier, gender, cluster },
     schools,
   };
 
   if (format === 'csv') {
-    // Simple CSV export for the current page
-    const headers = ['id', 'name', 'slug', 'county', 'tier', 'rank', 'gender', 'cluster', 'shortName', 'address', 'website'];
+    const headers = [
+      'id',
+      'name',
+      'slug',
+      'county',
+      'tier',
+      'rank',
+      'gender',
+      'cluster',
+      'shortName',
+      'address',
+      'website',
+    ];
     const csvRows = [
       headers.join(','),
-      ...schools.map((s: any) => 
-        headers.map(h => {
-          const val = s[h] ?? '';
-          // Escape quotes and wrap in quotes if needed
-          const str = String(val).replace(/"/g, '""');
-          return str.includes(',') || str.includes('"') || str.includes('\n') ? `"${str}"` : str;
-        }).join(',')
-      ),
+      ...schools.map((s) => {
+        const row = s as Record<string, unknown>;
+        return headers
+          .map((h) => {
+            const val = row[h] ?? '';
+            const str = String(val).replace(/"/g, '""');
+            return str.includes(',') || str.includes('"') || str.includes('\n')
+              ? `"${str}"`
+              : str;
+          })
+          .join(',');
+      }),
     ];
-    
+
     return new NextResponse(csvRows.join('\n'), {
       headers: {
         'Content-Type': 'text/csv',

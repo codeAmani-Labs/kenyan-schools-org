@@ -49,7 +49,7 @@ export default function CitationsPage() {
         </div>
 
         <div className="mt-8 text-sm">
-          The full original citation index and research notes are maintained in <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="underline">the project repo</a> (maintained by CodeAmani Labs — Founder: codeAmani-Solutions (Barnabas Waweru)).
+          The full original citation index and research notes are maintained in <a href="https://github.com/codeAmani-Labs/kenyan-schools-org" target="_blank" className="underline">the project repo</a> (maintained by CodeAmani Labs).
         </div>
 
         <div className="mt-10 text-xs bg-white p-6 border rounded-2xl">

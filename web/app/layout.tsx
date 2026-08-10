@@ -1,61 +1,77 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Playfair_Display } from "next/font/google";
-import "./globals.css";
-import { Toaster } from "sonner";
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono, Playfair_Display } from 'next/font/google';
+import { Toaster } from 'sonner';
+import { PrivacyProviders } from './components/PrivacyProviders';
+import { JsonLd } from './components/seo/JsonLd';
+import { getFeatures } from '@/lib/features';
+import { defaultJsonLdGraph } from '@/lib/seo/json-ld';
+import { getSiteConfig } from '@/lib/seo/site';
+import './globals.css';
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
 const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "900"],
-  style: ["normal", "italic"],
+  variable: '--font-playfair',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '900'],
+  style: ['normal', 'italic'],
 });
 
+const site = getSiteConfig();
+const features = getFeatures();
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kenyanschools.org'),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Kenyan Schools Directory | All 47 Counties | CodeAmani Labs",
-    template: "%s | Kenyan Schools - CodeAmani Labs",
+    default: `${site.name} | All 47 Counties | CodeAmani Labs`,
+    template: `%s | Kenyan Schools - CodeAmani Labs`,
   },
-  description: "Official public directory of Kenya's secondary schools by CodeAmani Labs (Founder: codeAmani-Solutions (Barnabas Waweru)). Explore 1,127+ institutions across all 47 counties with verified sources, county geolocations, and community contributions. Transparent, accessible education data.",
+  description: site.description,
+  applicationName: site.name,
   keywords: [
-    "Kenyan schools", "Kenya secondary schools", "National schools Kenya",
-    "Kenya high schools directory", "KSSSA schools", "Kenyan education",
-    "County schools Kenya", "Schools in Kenya", "Nairobi schools",
-    "Mombasa schools", "All 47 counties schools", "CodeAmani Labs"
+    'Kenyan schools',
+    'Kenya secondary schools',
+    'National schools Kenya',
+    'Kenya high schools directory',
+    'KSSSA schools',
+    'Kenyan education',
+    'County schools Kenya',
+    'Schools in Kenya',
+    'CodeAmani Labs',
+    site.shortName,
   ],
-  authors: [{ name: "CodeAmani Labs", url: "https://codeamanilabs.org/" }],
-  // Founder: codeAmani-Solutions (Barnabas Waweru) - https://github.com/codeAmani-Solutions
-  // GitHub Org: https://github.com/codeAmani-Labs
-  // Founder: codeAmani-Solutions (Barnabas Waweru) - https://github.com/codeAmani-Solutions
+  authors: [{ name: site.publisherName, url: site.publisherUrl }],
+  creator: site.publisherName,
   openGraph: {
-    title: "Kenyan Schools Directory | All 47 Counties",
-    description: "Built by CodeAmani Labs (Founder: codeAmani-Solutions (Barnabas Waweru)). Transparent public directory of Kenya's secondary schools with sources and county geolocations.",
-    images: [{ url: "/og.png" }],
-    siteName: "Kenyan Schools | CodeAmani Labs",
-    locale: "en_KE",
-    type: "website",
+    type: 'website',
+    locale: site.locale,
+    url: site.url,
+    siteName: `${site.name} | CodeAmani Labs`,
+    title: `${site.name} | All 47 Counties`,
+    description: site.description,
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: site.name,
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Kenyan Schools Directory - CodeAmani Labs",
-    description: "Authoritative directory of Kenyan secondary schools across 47 counties. Reliable public data resource.",
-  },
-  alternates: {
-    canonical: "https://kenyanschools.org",
-    types: {
-      "application/xml": "https://kenyanschools.org/sitemap.xml",
-    },
+    card: 'summary_large_image',
+    title: `${site.name} - CodeAmani Labs`,
+    description: site.description,
+    images: ['/twitter-image'],
+    ...(site.twitterHandle ? { creator: site.twitterHandle } : {}),
   },
   robots: {
     index: true,
@@ -63,16 +79,26 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
     },
   },
-  icons: {
-    icon: "/favicon.ico",
+  alternates: {
+    canonical: '/',
   },
+  icons: {
+    icon: '/favicon.ico',
+  },
+  // Google Search Console / site verification (optional env)
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
-
 
 export default function RootLayout({
   children,
@@ -81,11 +107,19 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang={site.locale.replace('_', '-').slice(0, 5) || 'en-KE'}
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
+      <head>
+        {features.seo ? <JsonLd data={defaultJsonLdGraph()} /> : null}
+        <link rel="llms-txt" href="/llms.txt" />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
+        <PrivacyProviders
+          cookiesEnabled={features.cookies}
+          analyticsEnabled={features.analytics}
+        />
         <Toaster position="top-center" richColors closeButton />
       </body>
     </html>

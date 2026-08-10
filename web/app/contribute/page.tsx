@@ -68,7 +68,7 @@ export default function ContributePage() {
         <div className="mb-10">
           <div className="section-header uppercase text-xs tracking-[3px] text-[#c5a46e]">CONTRIBUTE TO THE LEGACY</div>
           <h1 className="text-6xl font-semibold tracking-[-2px] mt-3 leading-none">Add or improve<br />an entry</h1>
-          <p className="mt-4 max-w-md text-xl text-[#c5b9a3]">Every contribution requires a source. This is a public archive. Built and maintained by CodeAmani Labs — Founder: codeAmani-Solutions (Barnabas Waweru).</p>
+          <p className="mt-4 max-w-md text-xl text-[#c5b9a3]">Every contribution requires a source. This is a public archive. Built and maintained by CodeAmani Labs.</p>
           <p className="mt-2 text-sm"><Link href="/apply" className="text-[#c5a46e] underline">Prefer to apply as a tracked contributor with GitHub?</Link></p>
         </div>
 

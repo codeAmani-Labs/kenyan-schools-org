@@ -1,29 +1,54 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/db';
+import { hasDatabase, hasR2 } from '@/lib/env';
 import { uploadToR2, generateEvidenceKey } from '@/lib/r2';
 
-export const runtime = 'nodejs'; // Needed for file uploads + Prisma
+export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   try {
+    if (!hasDatabase()) {
+      return NextResponse.json(
+        {
+          error:
+            'Suggestions are temporarily unavailable (database not configured). Please open a GitHub issue instead.',
+        },
+        { status: 503 },
+      );
+    }
+
     const formData = await request.formData();
 
-    const schoolId = formData.get('schoolId') as string || null;
-    const schoolSlug = formData.get('schoolSlug') as string;
+    const schoolId = (formData.get('schoolId') as string) || null;
     const schoolName = formData.get('schoolName') as string;
     const field = formData.get('field') as string;
     const currentValue = formData.get('currentValue') as string | null;
     const proposedValue = formData.get('proposedValue') as string;
     const source = formData.get('source') as string;
-    const contributorName = formData.get('contributorName') as string || null;
-    const message = formData.get('message') as string || null;
+    const contributorName =
+      (formData.get('contributorName') as string) || null;
+    const message = (formData.get('message') as string) || null;
 
     const evidenceFile = formData.get('evidence') as File | null;
 
-    let attachmentData = null;
+    let attachmentData: {
+      r2Key: string;
+      r2Url: string;
+      filename: string;
+      contentType: string;
+      size: number;
+    } | null = null;
 
-    // Upload evidence to Cloudflare R2 if provided
     if (evidenceFile && evidenceFile.size > 0) {
+      if (!hasR2()) {
+        return NextResponse.json(
+          {
+            error:
+              'Evidence upload is not configured. Submit without a file, or open a GitHub issue with attachments.',
+          },
+          { status: 503 },
+        );
+      }
       const arrayBuffer = await evidenceFile.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
 
@@ -44,7 +69,6 @@ export async function POST(request: NextRequest) {
       };
     }
 
-    // Create the suggestion in Neon
     const suggestion = await prisma.suggestion.create({
       data: {
         schoolId: schoolId || undefined,
@@ -67,16 +91,15 @@ export async function POST(request: NextRequest) {
       include: { attachments: true },
     });
 
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       id: suggestion.id,
-      message: 'Suggestion stored in Neon DB as pending' 
+      message: 'Suggestion stored as pending for review',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Suggest API error:', error);
-    return NextResponse.json(
-      { error: error.message || 'Failed to save suggestion' },
-      { status: 500 }
-    );
+    const message =
+      error instanceof Error ? error.message : 'Failed to save suggestion';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

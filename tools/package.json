@@ -1,7 +1,7 @@
 {
   "name": "kenyan-schools-tools",
   "version": "1.0.0",
-  "description": "CLI and MCP server for extracting data from the Kenyan Schools Directory (public data API). Built by CodeAmani Labs — Founder: codeAmani-Solutions (Barnabas Waweru)",
+  "description": "CLI and MCP server for extracting data from the Kenyan Schools Directory (public data API). Built by CodeAmani Labs",
   "main": "cli.js",
   "files": ["cli.js", "mcp-server.js", "README.md"],
   "bin": {

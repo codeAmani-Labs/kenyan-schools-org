@@ -1,67 +1,64 @@
 import { PrismaClient } from '@prisma/client';
+import { PrismaNeon } from '@prisma/adapter-neon';
 import fs from 'fs';
 import path from 'path';
 
-const prisma = new PrismaClient();
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('DATABASE_URL is required for seed');
+}
+
+const adapter = new PrismaNeon({ connectionString });
+const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log('🌱 Seeding Kenyan schools from data/schools.json...');
 
   const dataPath = path.join(__dirname, '..', 'data', 'schools.json');
   const raw = fs.readFileSync(dataPath, 'utf-8');
-  const schools: any[] = JSON.parse(raw);
+  const schools: Array<Record<string, unknown>> = JSON.parse(raw);
 
   let created = 0;
   let updated = 0;
 
   for (const s of schools) {
+    const slug = String(s.slug);
     const record = {
-      slug: s.slug,
-      indexNo: s.indexNo || `KSO-${String(s.id || 1).padStart(4, '0')}`,
-      name: s.name,
-      county: s.county,
-      tier: s.tier,
-      rank: s.rank ?? null,
-      gender: s.gender ?? null,
-      cluster: s.cluster ?? null,
-      shortName: s.shortName ?? null,
-      address: s.address ?? null,
-      website: s.website ?? null,
-      phone: s.phone ?? null,
-      email: s.email ?? null,
-      lat: typeof s.lat === 'number' ? s.lat : null,
-      lng: typeof s.lng === 'number' ? s.lng : null,
-      gpsConfidence: s.gpsConfidence ?? null,
-      sportsNicknames: s.sportsNicknames ?? null,
-      notes: s.notes ?? null,
-      established: s.established ?? null,
-      sources: s.sources && s.sources.length ? s.sources : [],
+      slug,
+      indexNo:
+        String(s.indexNo || '') ||
+        `KSO-${String(s.id || 1).padStart(4, '0')}`,
+      name: String(s.name),
+      county: String(s.county),
+      tier: String(s.tier),
+      rank: (s.rank as number | null) ?? null,
+      gender: (s.gender as string | null) ?? null,
+      cluster: (s.cluster as string | null) ?? null,
+      shortName: (s.shortName as string | null) ?? null,
+      address: (s.address as string | null) ?? null,
+      website: (s.website as string | null) ?? null,
+      phone: (s.phone as string | null) ?? null,
+      email: (s.email as string | null) ?? null,
+      lat: (s.lat as number | null) ?? null,
+      lng: (s.lng as number | null) ?? null,
+      gpsConfidence: (s.gpsConfidence as string | null) ?? null,
+      sportsNicknames: (s.sportsNicknames as string | null) ?? null,
+      notes: (s.notes as string | null) ?? null,
+      established: (s.established as string | null) ?? null,
+      sources: s.sources ?? [],
     };
 
-    const existing = await prisma.school.findUnique({
-      where: { slug: s.slug },
-    });
-
+    const existing = await prisma.school.findUnique({ where: { slug } });
     if (existing) {
-      await prisma.school.update({
-        where: { slug: s.slug },
-        data: record,
-      });
-      updated++;
+      await prisma.school.update({ where: { slug }, data: record });
+      updated += 1;
     } else {
-      await prisma.school.create({
-        data: {
-          ...record,
-          // Preserve original added date if present
-          addedAt: s.addedAt ? new Date(s.addedAt) : undefined,
-        },
-      });
-      created++;
+      await prisma.school.create({ data: record });
+      created += 1;
     }
   }
 
-  console.log(`✅ Done. Created: ${created}, Updated: ${updated}`);
-  console.log(`Total schools in DB will be ~${schools.length}`);
+  console.log(`✅ Seed complete. created=${created} updated=${updated} total=${schools.length}`);
 }
 
 main()

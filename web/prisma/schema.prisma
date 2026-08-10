@@ -1,6 +1,6 @@
 // This is your Prisma schema for KenyanSchools.org
 // Using Neon Postgres (serverless-friendly)
-// DB created via Neon MCP: rapid-credit-26396353 (kenyan-schools-org project)
+// Neon project: rough-truth-55533871 (kenyan-schools-org) · Auth: Managed Better Auth
 // Tables include: School, Suggestion, ContributorApplication (for tracking users/contributors via /apply)
 // See .env.example and web/DEPLOY.md for connection.
 

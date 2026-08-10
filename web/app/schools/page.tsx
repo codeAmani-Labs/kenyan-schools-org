@@ -7,7 +7,7 @@ import Footer from '../components/Footer';
 
 export const metadata = {
   title: 'Complete Index of All Kenyan Schools | CodeAmani Labs',
-  description: 'Full index of 1,127+ Kenyan secondary schools across all 47 counties. Search, filter, and browse by county or name — with unique CodeAmani Labs Index Numbers (KSO-XXXX). Official transparent public directory by CodeAmani Labs (Founder: codeAmani-Solutions (Barnabas Waweru)).',
+  description: 'Full index of 1,127+ Kenyan secondary schools across all 47 counties. Search, filter, and browse by county or name — with unique CodeAmani Labs Index Numbers (KSO-XXXX). Official transparent public directory by CodeAmani Labs.',
   openGraph: {
     title: 'Complete Index of Kenyan Schools | All 47 Counties',
     description: 'Searchable, paginated index grouped by county with client-side search and shareable filters.',
@@ -25,11 +25,11 @@ export default function SchoolsIndexPage() {
           <div className="flex items-center gap-6 text-sm font-medium">
             <Link href="/schools" className="hover:text-[#c5a46e]">Index</Link>
             <Link href="/counties" className="hover:text-[#c5a46e]">By County</Link>
-            <Link href="/contributors" className="hover:text-[#c5a46e]">Contributors</Link>
             <Link href="/directory" className="hover:text-[#c5a46e]">Directory</Link>
-            <Link href="/apply" className="hover:text-[#c5a46e]">Apply</Link>
             <Link href="/contribute" className="hover:text-[#c5a46e]">Contribute</Link>
+            <Link href="/apply" className="hover:text-[#c5a46e]">Apply</Link>
             <Link href="/about" className="hover:text-[#c5a46e]">About</Link>
+            <Link href="/support" className="hover:text-[#c5a46e] font-medium">Support</Link>
             <ThemeSwitcher />
             <ThemeSwitcher floating />
             <a 

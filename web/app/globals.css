@@ -282,6 +282,215 @@ a.text-\[\#c5a46e\] {
   border-color: var(--gold-400);
 }
 
+/* === Liquid display cards (Deep Philosophy grammar, KS gold brand) === */
+.liquid-card {
+  --liquid-accent: #c5a46e;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: clamp(220px, 52vw, 260px);
+  padding: clamp(18px, 3.5vw, 28px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.liquid-card--featured {
+  min-height: clamp(260px, 55vw, 300px);
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 28px;
+}
+
+.liquid-card__link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.liquid-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+.liquid-card__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+
+.liquid-card__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.liquid-card__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.liquid-card__eyebrow {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.liquid-card--featured .liquid-card__eyebrow {
+  font-size: 12px;
+}
+
+.liquid-card__meta {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6078;
+}
+
+.liquid-card__pill {
+  margin-left: auto;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.liquid-card__watermark {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: clamp(40px, 8vw, 56px);
+  line-height: 0.9;
+  font-weight: 600;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  margin-bottom: 8px;
+  letter-spacing: -0.04em;
+}
+
+.liquid-card--featured .liquid-card__watermark {
+  font-size: clamp(56px, 10vw, 84px);
+}
+
+.liquid-card__title {
+  margin: 0 0 12px;
+  font-size: clamp(17px, 2.8vw, 21px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.3;
+  color: #eef0f5;
+  letter-spacing: -0.01em;
+}
+
+.liquid-card--featured .liquid-card__title {
+  font-size: clamp(22px, 3.5vw, 28px);
+}
+
+.liquid-card__desc {
+  margin: 0;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #a3a8b8;
+}
+
+.liquid-card__desc--italic {
+  font-style: italic;
+  font-size: 15px;
+}
+
+.liquid-card__footer {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.liquid-card__cta {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.liquid-card__orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.liquid-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(197, 164, 110, 0.07), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 60%, rgba(197, 164, 110, 0.04), transparent 50%),
+    radial-gradient(ellipse 45% 35% at 0% 85%, rgba(154, 116, 64, 0.05), transparent 45%);
+}
+
+.liquid-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .liquid-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .liquid-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .liquid-gallery--featured {
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+  .liquid-gallery--featured > :first-child {
+    grid-row: span 2;
+  }
+}
+
 .glass-nav {
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(24px);

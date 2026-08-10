@@ -30,7 +30,7 @@
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)
 ![License](https://img.shields.io/badge/license-CodeAmani%20(MIT--based)-yellow)
 
-Built and maintained by **[CodeAmani Labs](https://codeamanilabs.org/)** &nbsp;·&nbsp; Founder: [codeAmani-Solutions (Barnabas Waweru)](https://github.com/codeAmani-Solutions)
+Built and maintained by **[CodeAmani Labs](https://codeamanilabs.org/)** &nbsp;·&nbsp; [CodeAmani Labs](https://codeamanilabs.org/)
 
 </div>
 
@@ -69,6 +69,26 @@ The **Kenyan Schools Directory** is a canonical, living reference for Kenya's ed
 > **Mission (CodeAmani Labs).** Build open public goods rooted in **transparency** (every entry is sourced and auditable), **access** (free, open data for everyone), **modern tracking** (dynamic updates, version history, geographic + structured data), and **reliable public data** (community-powered with strict verification).
 
 **Official site:** https://kenyanschools.org
+
+---
+
+## ♻️ Sustainability & Support
+
+The directory is and will remain **free and open** for everyone. It has real ongoing costs (Vercel hosting, Neon Postgres, Cloudflare R2, domain, review & maintenance time).
+
+We are focusing on diversified, values-aligned revenue:
+
+- **Financial contributions** from well-wishers (one-time and recurring)
+- **Google Ads** (non-intrusive, education-relevant)
+- **Cloud credits & infrastructure sponsorship** (Vercel, Neon, Google Cloud, etc.)
+- **Dev volunteering** and structured contributor program
+- **Directory maintenance** bounties and corporate / CSR partnerships
+
+See the full plan and transparent funding goals:
+- [/support](/support) — donate and learn the different ways to help
+- [REVENUE_AND_SUSTAINABILITY.md](./REVENUE_AND_SUSTAINABILITY.md) — detailed roadmap + outreach templates
+
+We are committed to radical transparency. All funds and credits will be reported publicly.
 
 ---
 
@@ -388,25 +408,29 @@ Current version: **1.0.0** — tracked in `web/package.json`, shown in the site 
 
 ## 🤝 Contributing
 
-1. Fork the repo (maintained by **CodeAmani Labs**).
-2. Browse https://kenyanschools.org → open any school page → **"Suggest an improvement"**, use the [Contribute form](https://kenyanschools.org/contribute), or open a PR editing `web/data/schools.json`.
-3. **All contributions must include a verifiable source** (URL preferred) — this keeps the resource trustworthy.
+1. Prefer the **public community repo** (below) — fork it, open a PR, or redesign your own version.
+2. Or use the live site: https://kenyanschools.org → school page → **Suggest an improvement**, [Contribute](https://kenyanschools.org/contribute), or [Apply](https://kenyanschools.org/apply).
+3. **All contributions must include a verifiable source** (URL preferred).
 
-Want a deeper role? Apply at https://kenyanschools.org/apply (tracked via GitHub/email; opt into the public [contributors list](https://kenyanschools.org/contributors)).
+Want a deeper role? Apply at https://kenyanschools.org/apply · email **contributors@kenyanschools.org**.
 
 ### Repositories
 
-| Role | URL |
-|---|---|
-| **Primary** (org) | https://github.com/codeAmani-Labs/kenyan-schools-org |
-| **Mirror** (founder) | https://github.com/codeAmani-Solutions/kenyan-schools-org |
+See **[REPOS.md](./REPOS.md)** for the full dual-repo policy.
+
+| Role | URL | Visibility |
+|------|-----|------------|
+| **Community / public** (forks, data PRs, redesigns) | https://github.com/codeAmani-Solutions/kenyan-schools-org | **Public** |
+| **Platform private** (dev, deploy, full app ops) | https://github.com/codeAmani-Labs/kenyan-schools-org-private | **Private** |
+| Legacy public (Labs) | https://github.com/codeAmani-Labs/kenyan-schools-org | Public |
 
 ```bash
-# Set up both remotes locally
-git remote set-url origin https://github.com/codeAmani-Labs/kenyan-schools-org.git
+# Platform operators — private is the working tree push target
+git remote add private https://github.com/codeAmani-Labs/kenyan-schools-org-private.git
+git push private master
+
+# Community remote (public-safe publishes only)
 git remote add personal https://github.com/codeAmani-Solutions/kenyan-schools-org.git
-git push origin master
-git push personal master
 ```
 
 ---
@@ -421,7 +445,7 @@ See **[LICENSE](LICENSE)** — the **CodeAmani License** (MIT-based) with attrib
 
 **Built and maintained by [CodeAmani Labs](https://codeamanilabs.org/)**
 
-[Website](https://kenyanschools.org) · [GitHub Org](https://github.com/codeAmani-Labs) · Founder: [codeAmani-Solutions (Barnabas Waweru)](https://github.com/codeAmani-Solutions)
+[Website](https://kenyanschools.org) · [GitHub Org](https://github.com/codeAmani-Labs) · [CodeAmani Labs](https://codeamanilabs.org/)
 
 *Transparent sources · Open access · Reliable public data — built from the original `kenya_high_schools_directory-v1.0.0.*` seed.*
 

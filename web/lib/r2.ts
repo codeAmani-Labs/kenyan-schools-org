@@ -1,55 +1,67 @@
-import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { env } from './env';
+import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { env, hasR2 } from './env';
 
-// Cloudflare R2 configuration (S3 compatible) - Hazina secure env loading
-const R2_ACCOUNT_ID = env.CLOUDFLARE_R2_ACCOUNT_ID || env.CLOUDFLARE_ACCOUNT_ID;
-const R2_ACCESS_KEY_ID = env.CLOUDFLARE_R2_ACCESS_KEY_ID || env.CLOUDFLARE_ACCESS_KEY_ID;
-const R2_SECRET_ACCESS_KEY = env.CLOUDFLARE_R2_SECRET_ACCESS_KEY || env.CLOUDFLARE_SECRET_ACCESS_KEY;
-const R2_BUCKET = env.CLOUDFLARE_R2_BUCKET_NAME;
-const R2_PUBLIC_URL = env.CLOUDFLARE_R2_PUBLIC_URL || '';
-const R2_ENDPOINT = env.CLOUDFLARE_S3_API_ENDPOINT || `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+function getR2Config() {
+  if (!hasR2()) {
+    throw new Error(
+      'Cloudflare R2 is not configured. Set CLOUDFLARE_R2_* (or CLOUDFLARE_ACCESS_KEY_ID aliases) via Hazina.',
+    );
+  }
+  const accountId = env.CLOUDFLARE_R2_ACCOUNT_ID || env.CLOUDFLARE_ACCOUNT_ID;
+  const accessKeyId = env.CLOUDFLARE_R2_ACCESS_KEY_ID || env.CLOUDFLARE_ACCESS_KEY_ID;
+  const secretAccessKey =
+    env.CLOUDFLARE_R2_SECRET_ACCESS_KEY || env.CLOUDFLARE_SECRET_ACCESS_KEY;
+  const bucket = env.CLOUDFLARE_R2_BUCKET_NAME;
+  const publicUrl = env.CLOUDFLARE_R2_PUBLIC_URL || '';
+  const endpoint =
+    env.CLOUDFLARE_S3_API_ENDPOINT || `https://${accountId}.r2.cloudflarestorage.com`;
+  return { accountId, accessKeyId, secretAccessKey, bucket, publicUrl, endpoint };
+}
 
-export const r2Client = new S3Client({
-  region: 'auto',
-  endpoint: R2_ENDPOINT,
-  credentials: {
-    accessKeyId: R2_ACCESS_KEY_ID,
-    secretAccessKey: R2_SECRET_ACCESS_KEY,
-  },
-});
+let _client: S3Client | undefined;
+
+function getClient(): S3Client {
+  if (!_client) {
+    const { accessKeyId, secretAccessKey, endpoint } = getR2Config();
+    _client = new S3Client({
+      region: 'auto',
+      endpoint,
+      credentials: {
+        accessKeyId,
+        secretAccessKey,
+      },
+    });
+  }
+  return _client;
+}
 
 export async function uploadToR2({
   key,
   body,
   contentType,
-  filename,
 }: {
   key: string;
   body: Buffer | Uint8Array;
   contentType?: string;
   filename?: string;
 }) {
+  const { bucket, publicUrl, endpoint } = getR2Config();
   const command = new PutObjectCommand({
-    Bucket: R2_BUCKET,
+    Bucket: bucket,
     Key: key,
     Body: body,
     ContentType: contentType,
-    // For public access via custom domain or public bucket:
-    // Metadata can be added here if needed
   });
 
-  await r2Client.send(command);
+  await getClient().send(command);
 
-  // Construct public URL (if your bucket is public or you have a custom domain)
-  const url = R2_PUBLIC_URL
-    ? `${R2_PUBLIC_URL.replace(/\/$/, '')}/${key}`
-    : `${R2_ENDPOINT.replace(/\/$/, '')}/${R2_BUCKET}/${key}`;
+  const url = publicUrl
+    ? `${publicUrl.replace(/\/$/, '')}/${key}`
+    : `${endpoint.replace(/\/$/, '')}/${bucket}/${key}`;
 
   return { key, url };
 }
 
-// Helper to generate a unique key for evidence uploads
 export function generateEvidenceKey(originalName: string) {
   const date = new Date().toISOString().slice(0, 10);
   const safe = originalName.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80);

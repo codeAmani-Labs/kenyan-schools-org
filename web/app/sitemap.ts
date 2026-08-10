@@ -1,85 +1,57 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import schoolsData from '@/data/schools.json';
-import { School } from '@/lib/types';
+import type { School } from '@/lib/types';
+import { absoluteUrl, getSiteConfig } from '@/lib/seo/site';
 
 const schools = schoolsData as School[];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://kenyanschools.org';
+  const site = getSiteConfig();
+  const baseUrl = site.url;
 
-  // Static pages
-  const staticRoutes: MetadataRoute.Sitemap = [
+  const staticPaths = [
+    { path: '/', priority: 1.0, changeFrequency: 'weekly' as const },
+    { path: '/schools', priority: 0.95, changeFrequency: 'weekly' as const },
+    { path: '/directory', priority: 0.9, changeFrequency: 'daily' as const },
+    { path: '/counties', priority: 0.65, changeFrequency: 'weekly' as const },
+    { path: '/contribute', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/apply', priority: 0.65, changeFrequency: 'monthly' as const },
+    { path: '/support', priority: 0.6, changeFrequency: 'monthly' as const },
+    { path: '/about', priority: 0.6, changeFrequency: 'yearly' as const },
+    { path: '/citations', priority: 0.5, changeFrequency: 'monthly' as const },
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
+      path: '/contributors',
+      priority: 0.45,
+      changeFrequency: 'monthly' as const,
     },
-    {
-      url: `${baseUrl}/schools`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.95, // High priority for crawl signals and indexation
-    },
-    {
-      url: `${baseUrl}/directory`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contribute`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/citations`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/counties`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.65,
-    },
+    { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/contact', priority: 0.55, changeFrequency: 'yearly' as const },
   ];
 
-  // Dynamic school pages - focus on county geolocations
-  const schoolRoutes: MetadataRoute.Sitemap = schools.map((school) => {
-    // Boost priority for National schools
-    const isNational = school.tier === 'National';
-    const priority = isNational ? 0.85 : 0.75;
+  const staticRoutes: MetadataRoute.Sitemap = staticPaths.map((r) => ({
+    url: r.path === '/' ? baseUrl : absoluteUrl(r.path),
+    lastModified: new Date(),
+    changeFrequency: r.changeFrequency,
+    priority: r.priority,
+  }));
 
-    // Include county in URL for better geo targeting if we had county routes,
-    // but use school slug + ensure metadata has county.
+  const schoolRoutes: MetadataRoute.Sitemap = schools.map((school) => {
+    const isNational = school.tier === 'National';
     return {
-      url: `${baseUrl}/schools/${school.slug}`,
+      url: absoluteUrl(`/schools/${school.slug}`),
       lastModified: new Date(school.lastUpdated || '2026-06-21'),
       changeFrequency: 'monthly' as const,
-      priority,
+      priority: isNational ? 0.85 : 0.75,
     };
   });
 
-  // Dedicated county pages for better topical and geo SEO organization (per 2026 Google guidance)
-  const uniqueCounties = [...new Set(schools.map(s => s.county))];
-  const countyRoutes: MetadataRoute.Sitemap = uniqueCounties.map((county) => {
-    const encodedCounty = encodeURIComponent(county);
-    return {
-      url: `${baseUrl}/counties/${encodedCounty}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    };
-  });
+  const uniqueCounties = [...new Set(schools.map((s) => s.county))];
+  const countyRoutes: MetadataRoute.Sitemap = uniqueCounties.map((county) => ({
+    url: absoluteUrl(`/counties/${encodeURIComponent(county)}`),
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }));
 
   return [...staticRoutes, ...schoolRoutes, ...countyRoutes];
 }

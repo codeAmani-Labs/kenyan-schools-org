@@ -1,15 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
-import prisma from '@/lib/db';
+import { tryDb } from '@/lib/db';
+import { getStaticSchoolBySlug } from '@/lib/schools-data';
 
 export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
+  _request: NextRequest,
+  { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
 
-  const school = await prisma.school.findUnique({
-    where: { slug },
-  });
+  const fromDb = await tryDb((prisma) =>
+    prisma.school.findUnique({ where: { slug } }),
+  );
+
+  const school = fromDb || getStaticSchoolBySlug(slug) || null;
 
   if (!school) {
     return NextResponse.json({ error: 'School not found' }, { status: 404 });
@@ -18,6 +21,8 @@ export async function GET(
   return NextResponse.json({
     school,
     generated: new Date().toISOString(),
-    source: 'https://kenyanschools.org/api/schools',
+    source: fromDb
+      ? 'https://kenyanschools.org/api/schools'
+      : 'https://kenyanschools.org/api/schools (static fallback)',
   });
 }

@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 
 const AREAS = [
   { value: 'data', label: 'Data Verification & Entry' },
@@ -13,37 +12,28 @@ const AREAS = [
   { value: 'other', label: 'Other' },
 ];
 
-export default function ApplyFormClient() {
-  const searchParams = useSearchParams();
+type Props = {
+  initialName?: string;
+  initialEmail?: string;
+};
+
+export default function ApplyFormClient({
+  initialName = '',
+  initialEmail = '',
+}: Props) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
-    fullName: '',
+    fullName: initialName,
     githubUsername: '',
-    email: '',
+    email: initialEmail,
     motivation: '',
     areasOfInterest: [] as string[],
     experience: '',
     publicListing: true,
   });
-
-  // Prefill from GitHub OAuth
-  useEffect(() => {
-    const github = searchParams.get('github');
-    const name = searchParams.get('name');
-    const email = searchParams.get('email');
-
-    if (github || name || email) {
-      setFormData(prev => ({
-        ...prev,
-        githubUsername: github || prev.githubUsername,
-        fullName: name || prev.fullName,
-        email: email || prev.email,
-      }));
-    }
-  }, [searchParams]);
 
   const handleAreaToggle = (value: string) => {
     setFormData(prev => ({
@@ -132,14 +122,10 @@ export default function ApplyFormClient() {
               className="flex-1 bg-black/40 border border-white/15 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
               placeholder="yourusername (strongly encouraged)"
             />
-            <a 
-              href="/api/auth/github" 
-              className="px-4 py-3 text-sm rounded-2xl border border-white/20 hover:bg-white/5 flex items-center whitespace-nowrap"
-            >
-              Sign in with GitHub
-            </a>
           </div>
-          <p className="text-[10px] text-[#666] mt-1">Sign in to auto-fill name and username.</p>
+          <p className="text-[10px] text-[#666] mt-1">
+            Optional. Prefer signing in with Neon Auth so name/email are prefilled.
+          </p>
         </div>
         <div>
           <label className="text-sm font-medium block mb-1.5">Email Address *</label>
