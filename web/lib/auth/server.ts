@@ -20,7 +20,14 @@ function getAuth(): NeonAuth {
   }
   _auth = createNeonAuth({
     baseUrl,
-    cookies: { secret: cookieSecret },
+    cookies: {
+      secret: cookieSecret,
+      // Lax so session survives normal same-site navigations / redirects after sign-in.
+      // Strict (package default) can drop cookies in some multi-step redirect flows.
+      sameSite: 'lax',
+      // Cache session payload on the edge for 10 minutes (token TTL is separate).
+      sessionDataTtl: 600,
+    },
     logLevel: process.env.NODE_ENV === 'production' ? 'warn' : 'debug',
   });
   return _auth;

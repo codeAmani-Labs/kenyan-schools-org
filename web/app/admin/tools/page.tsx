@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 
 /**
  * Admin console for Maps geocode, Gemini blurbs, Imagine cards.
@@ -12,10 +11,7 @@ export default function AdminToolsPage() {
   const [log, setLog] = useState('');
   const [busy, setBusy] = useState(false);
 
-  async function call(
-    path: string,
-    body: Record<string, unknown>,
-  ) {
+  async function call(path: string, body: Record<string, unknown>) {
     setBusy(true);
     setLog('');
     try {
@@ -29,7 +25,11 @@ export default function AdminToolsPage() {
         window.location.href = `/auth/sign-in?next=${encodeURIComponent('/admin/tools')}`;
         return;
       }
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setLog(JSON.stringify({ status: res.status, ...data }, null, 2));
+        return;
+      }
       setLog(JSON.stringify(data, null, 2));
     } catch (e) {
       setLog(e instanceof Error ? e.message : 'Request failed');
@@ -39,25 +39,11 @@ export default function AdminToolsPage() {
   }
 
   return (
-    <div className="min-h-screen p-8 max-w-3xl mx-auto bg-[var(--bg)] text-[var(--fg)]">
-      <div className="flex flex-wrap gap-3 text-sm mb-6">
-        <Link href="/admin/suggestions" className="text-[var(--accent)]">
-          ← Suggestions
-        </Link>
-        <Link href="/admin/applications" className="text-[var(--subtle)] hover:text-white">
-          Applications
-        </Link>
-        <a href="/auth/sign-out" className="text-[var(--subtle)] hover:text-white">
-          Sign out
-        </a>
-      </div>
-
-      <h1 className="text-3xl font-semibold tracking-tight mb-2">
-        Admin tools
-      </h1>
-      <p className="text-sm text-[var(--subtle)] mb-8">
-        Google Maps geocode · Gemini discovery blurb · xAI Imagine card. One
-        school at a time (cost-safe). Agents: google-cloud · google-studio · xai.
+    <div>
+      <h1 className="text-3xl font-semibold tracking-tight mb-2">Admin tools</h1>
+      <p className="text-sm text-[var(--muted)] mb-8">
+        Google Maps geocode · Gemini discovery blurb · xAI Imagine card. One school at a time
+        (cost-safe).
       </p>
 
       <label className="block text-xs uppercase tracking-wider text-[var(--accent)] mb-1">
@@ -66,48 +52,40 @@ export default function AdminToolsPage() {
       <input
         value={slug}
         onChange={(e) => setSlug(e.target.value)}
-        className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm mb-6"
+        className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] px-4 py-3 text-sm mb-6 text-[var(--fg)]"
         placeholder="school-slug"
       />
 
-      <div className="flex flex-wrap gap-3 mb-8">
+      <div className="flex flex-wrap gap-3 mb-6">
         <button
           type="button"
           disabled={busy}
-          onClick={() => call('/api/admin/geocode', { slug, persist: true })}
-          className="rounded-2xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] disabled:opacity-50"
-        >
-          Geocode → save GPS
-        </button>
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => call('/api/admin/gemini-blurb', { slug })}
+          onClick={() => void call('/api/admin/geocode', { slug })}
           className="rounded-2xl border border-[var(--glass-border)] px-5 py-2.5 text-sm disabled:opacity-50"
         >
-          Gemini blurb draft
+          Geocode
         </button>
         <button
           type="button"
           disabled={busy}
-          onClick={() => call('/api/admin/imagine', { slug, quality: false })}
+          onClick={() => void call('/api/admin/gemini-blurb', { slug })}
           className="rounded-2xl border border-[var(--glass-border)] px-5 py-2.5 text-sm disabled:opacity-50"
         >
-          Imagine card (~$0.02)
+          Gemini blurb
         </button>
         <button
           type="button"
           disabled={busy}
-          onClick={() => call('/api/admin/imagine', { slug, quality: true })}
-          className="rounded-2xl border border-[#c5a46e]/40 px-5 py-2.5 text-sm text-[var(--accent)] disabled:opacity-50"
+          onClick={() => void call('/api/admin/imagine', { slug })}
+          className="rounded-2xl border border-[var(--accent)]/40 px-5 py-2.5 text-sm text-[var(--accent)] disabled:opacity-50"
         >
-          Imagine quality (~$0.05)
+          Imagine card
         </button>
       </div>
 
       {busy && <p className="text-sm text-[var(--subtle)]">Working…</p>}
       {log && (
-        <pre className="text-xs bg-black/50 border border-[var(--glass-border)] rounded-2xl p-4 overflow-x-auto whitespace-pre-wrap text-[var(--muted)]">
+        <pre className="text-xs bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl p-4 overflow-x-auto whitespace-pre-wrap text-[var(--muted)]">
           {log}
         </pre>
       )}
