@@ -94,21 +94,6 @@ export default async function SchoolPage({ params }: PageProps) {
           { name: school.name, path: `/schools/${school.slug}` },
         ])}
       />
-      <nav className="glass-nav sticky top-0 z-50">
-        <div className="mx-auto max-w-5xl px-6 h-14 flex items-center justify-between text-sm">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="font-medium tracking-tight flex items-center gap-2">Kenyan Schools <span className="text-xs text-[var(--accent)]">by CodeAmani Labs</span></Link>
-            <Link href="/directory" className="text-[var(--muted)] hover:text-white">Directory</Link>
-            <Link href="/support" className="text-[var(--accent)] font-medium hover:text-white">Support</Link>
-          </div>
-          <div className="flex items-center gap-3">
-            <a href="#suggest" className="text-[var(--accent)] hover:text-white text-sm">Suggest edit</a>
-            <Link href="/apply" className="glass rounded-full px-4 py-1 text-xs border border-[var(--glass-border)]">Apply</Link>
-            <Link href="/contribute" className="glass rounded-full px-4 py-1 text-xs border border-[var(--glass-border)]">Contribute</Link>
-          </div>
-        </div>
-      </nav>
-
       <div className="mx-auto max-w-5xl px-6 pt-12 pb-24">
         {/* Header */}
         <div>

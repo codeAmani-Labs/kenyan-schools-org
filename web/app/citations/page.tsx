@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import ThemeSwitcher from '../components/ThemeSwitcher';
-import ThemeHint from '../components/ThemeHint';
 import Footer from '../components/Footer';
 
 export const metadata = {
@@ -56,13 +54,7 @@ export default function CitationsPage() {
           When you suggest an edit, always include a source. We follow the rule: <em>no source, no change</em>. This keeps the resource trustworthy for students, parents, researchers and journalists.
         </div>
       </div>
-
-      <ThemeSwitcher floating />
-      <div className="hidden lg:block fixed top-20 right-6 z-40">
-        <ThemeHint suggestedTheme="cream" description="Perfect for citation reading" />
-      </div>
-
-      <Footer />
+<Footer />
     </div>
   );
 }

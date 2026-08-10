@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Playfair_Display } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { PrivacyProviders } from './components/PrivacyProviders';
 import { JsonLd } from './components/seo/JsonLd';
+import Nav from './components/Nav';
 import { getFeatures } from '@/lib/features';
 import { defaultJsonLdGraph } from '@/lib/seo/json-ld';
 import { getSiteConfig } from '@/lib/seo/site';
@@ -113,9 +114,17 @@ export default function RootLayout({
       <head>
         {features.seo ? <JsonLd data={defaultJsonLdGraph()} /> : null}
         <link rel="llms-txt" href="/llms.txt" />
+        {/* Apply saved theme before paint so header + page match on every route */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('kso-theme')||'obsidian-gold';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','obsidian-gold');}})();`,
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col">
-        {children}
+        {/* Sticky site header + theme switcher on every page */}
+        <Nav />
+        <div className="flex-1 flex flex-col min-h-0">{children}</div>
         <PrivacyProviders
           cookiesEnabled={features.cookies}
           analyticsEnabled={features.analytics}

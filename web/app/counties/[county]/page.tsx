@@ -2,8 +2,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import schoolsData from '@/data/schools.json';
 import { School } from '@/lib/types';
-import ThemeSwitcher from '../../components/ThemeSwitcher';
-import ThemeHint from '../../components/ThemeHint';
 import Footer from '../../components/Footer';
 import LiquidCard from '../../components/LiquidCard';
 import { formatTier } from '@/lib/utils';
@@ -45,21 +43,6 @@ export default async function CountyPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <nav className="glass-nav sticky top-0 z-50">
-        <div className="mx-auto max-w-7xl px-6 flex h-14 items-center justify-between text-sm">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="font-semibold">Kenyan Schools</Link>
-            <span className="text-[var(--subtle)]">/</span>
-            <Link href="/counties" className="text-[var(--accent)]">Counties</Link>
-            <span className="text-[var(--subtle)]">/</span>
-            <span>{decodedCounty}</span>
-          </div>
-          <ThemeSwitcher />
-        </div>
-      </nav>
-
-      <ThemeSwitcher floating />
-
       <div className="mx-auto max-w-7xl px-6 pt-10 pb-24">
         <div className="mb-6">
           <Link href="/counties" className="text-sm text-[var(--accent)]">← All Counties</Link>

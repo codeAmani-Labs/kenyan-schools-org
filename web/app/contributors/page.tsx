@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { tryDb } from '@/lib/db';
 import Footer from '../components/Footer';
-import Nav from '../components/Nav';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,9 +31,7 @@ export default async function ContributorsPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <Nav />
-
-      <div className="mx-auto max-w-4xl px-6 pt-12 pb-20">
+<div className="mx-auto max-w-4xl px-6 pt-12 pb-20">
         <div className="mb-10 text-center">
           <div className="section-header uppercase text-xs tracking-[3px] text-[var(--accent)] mb-1">
             COMMUNITY

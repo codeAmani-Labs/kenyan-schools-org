@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import ThemeSwitcher from './ThemeSwitcher';
 
 const links = [
   { href: '/schools', label: 'Index' },
@@ -19,33 +20,37 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="glass-nav sticky top-0 z-50">
-      <div className="mx-auto max-w-7xl px-6 flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
-          <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[color-mix(in_srgb,var(--accent)_70%,black)] flex items-center justify-center">
+    <nav className="glass-nav sticky top-0 z-[110] w-full">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 flex h-16 items-center justify-between gap-3">
+        <Link
+          href="/"
+          className="flex items-center gap-3 group min-w-0"
+          onClick={() => setOpen(false)}
+        >
+          <div className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[color-mix(in_srgb,var(--accent)_70%,black)] flex items-center justify-center">
             <span className="text-[var(--on-accent)] font-semibold text-xl tracking-[-1px]">
               KS
             </span>
           </div>
-          <div>
-            <div className="font-semibold text-xl tracking-[-0.5px] elegant-title text-[var(--accent)]">
+          <div className="min-w-0">
+            <div className="font-semibold text-lg sm:text-xl tracking-[-0.5px] elegant-title text-[var(--accent)] truncate">
               Kenyan Schools
             </div>
-            <div className="text-[9px] text-[var(--accent)] -mt-1 font-mono tracking-[1px]">
+            <div className="text-[9px] text-[var(--accent)] -mt-1 font-mono tracking-[1px] hidden sm:block">
               by CodeAmani Labs
             </div>
           </div>
         </Link>
 
-        <div className="hidden md:flex items-center gap-2 text-sm text-[var(--fg)]">
+        <div className="hidden lg:flex items-center gap-1 text-sm text-[var(--fg)] flex-1 justify-end">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               className={
                 l.highlight
-                  ? 'ml-2 px-4 py-2 rounded-full border border-[var(--glass-border)] hover:bg-[var(--surface)] text-[var(--accent)] font-medium transition-colors'
-                  : 'px-4 py-2 rounded-full hover:bg-[var(--surface)] transition-colors'
+                  ? 'ml-1 px-3 py-2 rounded-full border border-[var(--glass-border)] hover:bg-[var(--surface)] text-[var(--accent)] font-medium transition-colors'
+                  : 'px-3 py-2 rounded-full hover:bg-[var(--surface)] transition-colors'
               }
             >
               {l.label}
@@ -53,31 +58,38 @@ export default function Nav() {
           ))}
           <Link
             href="/auth/sign-in"
-            className="px-4 py-2 rounded-full hover:bg-[var(--surface)] transition-colors hidden md:block text-[var(--muted)]"
+            className="px-3 py-2 rounded-full hover:bg-[var(--surface)] transition-colors text-[var(--muted)]"
           >
             Sign in
           </Link>
           <Link
             href="/apply"
-            className="ml-2 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-medium text-[var(--on-accent)] hover:opacity-90 transition-all"
+            className="ml-1 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--on-accent)] hover:opacity-90 transition-all"
           >
-            Apply to Contribute
+            Apply
           </Link>
+          <div className="ml-2 pl-2 border-l border-[var(--glass-border)]">
+            <ThemeSwitcher />
+          </div>
         </div>
 
-        <button
-          type="button"
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--fg)] hover:bg-[var(--surface)]"
-          aria-expanded={open}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile / tablet: theme stays in header + menu */}
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <ThemeSwitcher />
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--fg)] hover:bg-[var(--surface)]"
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-[var(--glass-border)] bg-[var(--bg)]/95 backdrop-blur-md text-[var(--fg)]">
+        <div className="lg:hidden border-t border-[var(--glass-border)] bg-[var(--bg)]/95 backdrop-blur-md text-[var(--fg)]">
           <div className="mx-auto max-w-7xl px-6 py-4 flex flex-col gap-1 text-sm">
             {links.map((l) => (
               <Link
@@ -93,6 +105,13 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
+            <Link
+              href="/auth/sign-in"
+              onClick={() => setOpen(false)}
+              className="px-3 py-3 rounded-xl text-[var(--muted)] hover:bg-[var(--surface)]"
+            >
+              Sign in
+            </Link>
             <Link
               href="/apply"
               onClick={() => setOpen(false)}

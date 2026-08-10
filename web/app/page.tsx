@@ -5,10 +5,7 @@ import { motion } from 'framer-motion';
 import { School } from '@/lib/types';
 import schoolsData from '@/data/schools.json';
 import DirectoryExplorer from './components/DirectoryExplorer';
-import ThemeSwitcher from './components/ThemeSwitcher';
-import ThemeHint from './components/ThemeHint';
 import Footer from './components/Footer';
-import Nav from './components/Nav';
 import LiquidCard from './components/LiquidCard';
 import { ArrowRight } from 'lucide-react';
 
@@ -26,16 +23,7 @@ export default function Home() {
     <div className="relative min-h-screen overflow-x-hidden bg-[var(--bg)] text-[var(--fg)]">
       <div className="liquid-ambient" aria-hidden />
       <div className="relative z-[1]">
-        <Nav />
-        <ThemeSwitcher floating />
-        <div className="absolute top-20 right-6 hidden lg:block z-40">
-          <ThemeHint
-            suggestedTheme="cream"
-            description="Cream document — high readability"
-          />
-        </div>
-
-        {/* Hero */}
+{/* Hero */}
         <section className="relative overflow-hidden border-b border-[var(--glass-border)] px-6 pt-16 pb-14 sm:pt-20 sm:pb-20">
           <div
             aria-hidden

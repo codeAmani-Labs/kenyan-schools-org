@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import ContactForm from './ContactForm';
 import {
@@ -19,9 +18,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <Nav />
-
-      <div className="mx-auto max-w-3xl px-6 pt-12 pb-20">
+<div className="mx-auto max-w-3xl px-6 pt-12 pb-20">
         <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--accent)] font-medium mb-3">
           Get in touch
         </p>

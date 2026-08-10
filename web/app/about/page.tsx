@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import ThemeHint from '../components/ThemeHint';
-import ThemeSwitcher from '../components/ThemeSwitcher';
 import Footer from '../components/Footer';
-import Nav from '../components/Nav';
 import schoolsData from '@/data/schools.json';
 import type { School } from '@/lib/types';
 
@@ -105,13 +102,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <Nav />
-      <ThemeSwitcher floating />
-      <div className="hidden lg:block fixed top-24 right-6 z-40">
-        <ThemeHint suggestedTheme="amethyst" description="Calm for long reading" />
-      </div>
-
-      {/* Hero */}
+{/* Hero */}
       <header className="border-b border-[var(--glass-border)] bg-gradient-to-b from-[#0c0a08] to-[#050505]">
         <div className="mx-auto max-w-3xl px-6 pt-12 pb-14">
           <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--accent)] font-medium mb-4">

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Footer from '../components/Footer';
-import Nav from '../components/Nav';
 
 export const metadata: Metadata = {
   title: 'Privacy',
@@ -13,9 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <Nav />
-
-      <article className="mx-auto max-w-3xl px-6 pt-14 pb-20 prose prose-invert prose-headings:text-[var(--fg)] prose-a:text-[var(--accent)]">
+<article className="mx-auto max-w-3xl px-6 pt-14 pb-20 prose prose-invert prose-headings:text-[var(--fg)] prose-a:text-[var(--accent)]">
         <p className="text-xs tracking-[2px] text-[var(--accent)] uppercase not-prose mb-2">
           Legal
         </p>

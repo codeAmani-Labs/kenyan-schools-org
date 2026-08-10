@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Footer from '../components/Footer';
-import Nav from '../components/Nav';
 import { Heart, Server, Users, Building2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -14,9 +13,7 @@ export const metadata: Metadata = {
 export default function SupportPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <Nav />
-
-      <div className="mx-auto max-w-4xl px-6 pt-14 pb-20">
+<div className="mx-auto max-w-4xl px-6 pt-14 pb-20">
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1 text-xs tracking-[1.5px] mb-4 text-[var(--accent)]">
             SUSTAIN THE NATIONAL ARCHIVE

@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import schoolsData from '@/data/schools.json';
 import { School } from '@/lib/types';
-import ThemeSwitcher from '../components/ThemeSwitcher';
-import ThemeHint from '../components/ThemeHint';
 import Footer from '../components/Footer';
 
 const schools = schoolsData as School[];
@@ -16,24 +14,6 @@ export const metadata = {
 export default function CountiesPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <nav className="glass-nav sticky top-0 z-50">
-        <div className="mx-auto max-w-7xl px-6 flex h-14 items-center justify-between text-sm">
-          <Link href="/" className="font-semibold flex items-center gap-2">
-            Kenyan Schools <span className="text-xs text-[var(--accent)]">by CodeAmani Labs</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/schools">Index</Link>
-            <Link href="/directory">Directory</Link>
-            <ThemeSwitcher />
-          </div>
-        </div>
-      </nav>
-
-      <ThemeSwitcher floating />
-      <div className="hidden lg:block fixed top-20 right-6 z-40">
-        <ThemeHint suggestedTheme="cream" description="Browse by county" />
-      </div>
-
       <div className="mx-auto max-w-7xl px-6 pt-12 pb-24">
         <div className="mb-8">
           <div className="text-xs tracking-[3px] text-[var(--accent)] mb-1">GEOGRAPHIC ORGANIZATION</div>
