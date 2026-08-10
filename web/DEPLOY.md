@@ -122,7 +122,9 @@ Porkbun → Nameservers → change to the four Vercel nameservers provided in yo
 
 - Enable HTTPS (automatic on Vercel)
 - Set up a redirect from `www` → apex or vice-versa if desired (can be done with Vercel rewrites)
-- GitHub references point to primary organization repo: https://github.com/codeAmani-Labs/kenyan-schools-org (with a maintained copy at https://github.com/codeAmani-Solutions/kenyan-schools-org). Local remotes: `origin` (Labs) + `personal` (Solutions).
+- **Public community SoT:** https://github.com/codeAmani-Labs/kenyan-schools-org (CodeAmani Labs org — unchanged public surface).  
+- **Private ops (dual push):** `codeAmani-Labs/kenyan-schools-org-private` + `codeAmani-Solutions/kenyan-schools-org-private` via `git push private`.  
+- Optional personal public copy: `codeAmani-Solutions/kenyan-schools-org` (not community SoT). See root [REPOS.md](../REPOS.md).
 
 ## 4. Future: dynamic edits
 
