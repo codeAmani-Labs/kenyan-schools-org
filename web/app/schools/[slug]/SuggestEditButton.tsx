@@ -88,9 +88,10 @@ export default function SuggestEditButton({ school }: Props) {
 
   return (
     <>
-      <button 
+      <button
+        type="button"
         onClick={() => setOpen(true)}
-        className="w-full rounded-2xl bg-[var(--green-800)] py-3 text-white text-sm font-medium hover:bg-black active:scale-[0.985] transition"
+        className="w-full rounded-2xl bg-[var(--accent)] py-3 text-[var(--on-accent)] text-sm font-medium hover:opacity-90 active:scale-[0.985] transition"
       >
         Suggest an improvement or correction
       </button>
@@ -103,50 +104,50 @@ export default function SuggestEditButton({ school }: Props) {
           >
             {!submitted ? (
               <>
-                <div className="px-6 pt-5 pb-4 border-b">
+                <div className="px-6 pt-5 pb-4 border-b border-[var(--glass-border)]">
                   <div className="font-semibold text-xl tracking-tight">Suggest edit for</div>
-                  <div className="text-[var(--green-700)] font-medium">{school.name}</div>
+                  <div className="text-[var(--accent)] font-medium">{school.name}</div>
                 </div>
 
                 <form onSubmit={handleSubmit} className="p-6 space-y-4 text-sm">
                   <div>
-                    <label className="text-xs font-medium text-slate-600">FIELD TO CHANGE</label>
-                    <select value={field} onChange={e => setField(e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2">
+                    <label className="text-xs font-medium text-[var(--subtle)]">FIELD TO CHANGE</label>
+                    <select value={field} onChange={e => setField(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-3 py-2">
                       {fields.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
                     </select>
-                    <div className="text-[10px] text-slate-500 mt-1">Current: <span className="font-mono">{currentValue}</span></div>
+                    <div className="text-[10px] text-[var(--subtle)] mt-1">Current: <span className="font-mono">{currentValue}</span></div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-medium text-slate-600">PROPOSED NEW VALUE *</label>
-                    <textarea required value={proposed} onChange={e => setProposed(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border px-3 py-2" placeholder="Accurate updated value..." />
+                    <label className="text-xs font-medium text-[var(--subtle)]">PROPOSED NEW VALUE *</label>
+                    <textarea required value={proposed} onChange={e => setProposed(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-3 py-2" placeholder="Accurate updated value..." />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-medium text-slate-600">SOURCE / CITATION *</label>
-                      <input required value={source} onChange={e => setSource(e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2" placeholder="https://... or KSSSA 2025 report" />
+                      <label className="text-xs font-medium text-[var(--subtle)]">SOURCE / CITATION *</label>
+                      <input required value={source} onChange={e => setSource(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-3 py-2" placeholder="https://... or KSSSA 2025 report" />
                     </div>
                     <div>
-                      <label className="text-xs font-medium text-slate-600">YOUR NAME (optional)</label>
-                      <input value={contributorName} onChange={e => setContributorName(e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2" placeholder="Jane Wanjiku" />
+                      <label className="text-xs font-medium text-[var(--subtle)]">YOUR NAME (optional)</label>
+                      <input value={contributorName} onChange={e => setContributorName(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-3 py-2" placeholder="Jane Wanjiku" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-medium text-slate-600">ADDITIONAL NOTES</label>
-                    <textarea value={message} onChange={e => setMessage(e.target.value)} rows={2} className="mt-1 w-full rounded-xl border px-3 py-2" placeholder="Context or why this matters" />
+                    <label className="text-xs font-medium text-[var(--subtle)]">ADDITIONAL NOTES</label>
+                    <textarea value={message} onChange={e => setMessage(e.target.value)} rows={2} className="mt-1 w-full rounded-xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-3 py-2" placeholder="Context or why this matters" />
                   </div>
 
                   <div>
-                    <label className="text-xs font-medium text-slate-600">ATTACH EVIDENCE (image/pdf - stored in Cloudflare R2)</label>
+                    <label className="text-xs font-medium text-[var(--subtle)]">ATTACH EVIDENCE (optional)</label>
                     <input 
                       type="file" 
                       accept="image/*,.pdf" 
                       onChange={(e) => setFile(e.target.files?.[0] || null)} 
-                      className="mt-1 block w-full text-sm" 
+                      className="mt-1 block w-full text-sm text-[var(--muted)]" 
                     />
-                    {file && <div className="text-[10px] text-emerald-600 mt-1">{file.name}</div>}
+                    {file && <div className="text-[10px] text-[var(--accent)] mt-1">{file.name}</div>}
                   </div>
 
                   {error && <div className="text-red-600 text-sm">{error}</div>}

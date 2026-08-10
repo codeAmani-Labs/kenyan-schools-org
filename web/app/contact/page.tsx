@@ -91,12 +91,12 @@ export default function ContactPage() {
             .
           </p>
           <p>
-            <Link href="/privacy" className="hover:text-white underline">
+            <Link href="/privacy" className="hover:text-[var(--fg)] underline">
               Privacy
             </Link>
             {' · '}
-            <Link href="/about" className="hover:text-white underline">
-              Manifesto
+            <Link href="/about" className="hover:text-[var(--fg)] underline">
+              About
             </Link>
           </p>
         </div>

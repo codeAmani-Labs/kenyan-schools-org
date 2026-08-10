@@ -143,7 +143,7 @@ export function CookieBanner({ onConsentChange }: Props) {
               onClick={() =>
                 apply(consentFromChoices({ functional, analytics }))
               }
-              className="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c]"
+              className="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
             >
               Save choices
             </button>
@@ -163,7 +163,7 @@ export function CookieBanner({ onConsentChange }: Props) {
                     consentFromChoices({ functional: true, analytics: true }),
                   )
                 }
-                className="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c]"
+                className="rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
               >
                 Accept all
               </button>

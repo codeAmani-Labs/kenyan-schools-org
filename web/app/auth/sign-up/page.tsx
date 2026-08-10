@@ -14,7 +14,7 @@ function SignUpForm() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] flex flex-col items-center justify-center px-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c5a46e] to-[#9a7440] text-[var(--on-accent)] font-semibold mb-4">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[color-mix(in_srgb,var(--accent)_70%,black)] text-[var(--on-accent)] font-semibold mb-4">
             KS
           </div>
           <h1 className="text-3xl font-semibold tracking-tight">Create account</h1>
@@ -38,7 +38,7 @@ function SignUpForm() {
               type="text"
               required
               autoComplete="name"
-              className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
+              className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-4 py-3 text-sm"
             />
           </div>
           <div>
@@ -51,7 +51,7 @@ function SignUpForm() {
               type="email"
               required
               autoComplete="email"
-              className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
+              className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-4 py-3 text-sm"
             />
           </div>
           <div>
@@ -65,7 +65,7 @@ function SignUpForm() {
               required
               minLength={8}
               autoComplete="new-password"
-              className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
+              className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--card-bg)] text-[var(--fg)] px-4 py-3 text-sm"
             />
             <p className="mt-1 text-[10px] text-[var(--subtle)]">At least 8 characters</p>
           </div>
@@ -79,7 +79,7 @@ function SignUpForm() {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-2xl bg-[var(--accent)] py-3 text-sm font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c] disabled:opacity-60"
+            className="w-full rounded-2xl bg-[var(--accent)] py-3 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-60"
           >
             {isPending ? 'Creating…' : 'Create account'}
           </button>

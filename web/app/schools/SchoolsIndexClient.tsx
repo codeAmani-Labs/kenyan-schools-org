@@ -200,7 +200,7 @@ export default function SchoolsIndexClient() {
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
               placeholder="Search name, county, KSO-XXXX..."
-              className="flex-1 w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 text-base placeholder:text-[var(--subtle)] focus:outline-none focus:border-[#c5a46e]/60"
+              className="flex-1 w-full bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-4 py-3 text-base placeholder:text-[var(--subtle)] focus:outline-none focus:border-[var(--accent)]"
             />
 
             {/* Group by */}
@@ -249,13 +249,13 @@ export default function SchoolsIndexClient() {
             </div>
 
             {/* Sort */}
-            <select value={sortBy} onChange={(e) => { setSortBy(e.target.value as any); setCurrentPage(1); }} className="bg-black/40 border border-[var(--glass-border)] rounded-2xl px-3 py-2 text-sm">
+            <select value={sortBy} onChange={(e) => { setSortBy(e.target.value as any); setCurrentPage(1); }} className="bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-3 py-2 text-sm">
               <option value="name">Sort: Name</option>
               <option value="indexNo">Sort: Index</option>
             </select>
 
             {/* Page size */}
-            <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }} className="bg-black/40 border border-[var(--glass-border)] rounded-2xl px-3 py-2 text-sm">
+            <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }} className="bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-3 py-2 text-sm">
               <option value={25}>25/page</option>
               <option value={50}>50/page</option>
               <option value={100}>100/page</option>

@@ -42,7 +42,7 @@ export default function SchoolMap(props: Props) {
       </div>
       <div className="glass-card rounded-3xl border border-[var(--glass-border)] overflow-hidden">
         {embed ? (
-          <div className="relative w-full aspect-[16/10] bg-black/40">
+          <div className="relative w-full aspect-[16/10] bg-[var(--surface)]">
             <iframe
               title={`Map of ${props.name}`}
               src={embed}

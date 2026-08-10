@@ -6,13 +6,12 @@ import { Menu, X } from 'lucide-react';
 import ThemeSwitcher from './ThemeSwitcher';
 import { authClient } from '@/lib/auth/client';
 
+/** Primary nav links — About lives in footer; Apply is the gold CTA only (not duplicated). */
 const links = [
-  { href: '/schools', label: 'Index' },
-  { href: '/counties', label: 'By County' },
   { href: '/directory', label: 'Directory' },
+  { href: '/schools', label: 'Index' },
+  { href: '/counties', label: 'Counties' },
   { href: '/contribute', label: 'Contribute' },
-  { href: '/apply', label: 'Apply' },
-  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/support', label: 'Support', highlight: true },
 ];
@@ -178,7 +177,7 @@ export default function Nav() {
               onClick={() => setOpen(false)}
               className="mt-2 text-center rounded-full bg-[var(--accent)] px-5 py-3 font-medium text-[var(--on-accent)]"
             >
-              Apply to Contribute
+              Apply
             </Link>
           </div>
         </div>

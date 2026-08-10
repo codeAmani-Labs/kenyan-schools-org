@@ -106,7 +106,7 @@ export default function ApplyFormClient({
           required 
           value={formData.fullName}
           onChange={e => setFormData({...formData, fullName: e.target.value})}
-          className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+          className="w-full bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
           placeholder="Your full name"
         />
       </div>
@@ -119,7 +119,7 @@ export default function ApplyFormClient({
               type="text" 
               value={formData.githubUsername}
               onChange={e => setFormData({...formData, githubUsername: e.target.value})}
-              className="flex-1 bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+              className="flex-1 bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
               placeholder="yourusername (strongly encouraged)"
             />
           </div>
@@ -134,7 +134,7 @@ export default function ApplyFormClient({
             required 
             value={formData.email}
             onChange={e => setFormData({...formData, email: e.target.value})}
-            className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+            className="w-full bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
             placeholder="you@example.com"
           />
         </div>
@@ -147,7 +147,7 @@ export default function ApplyFormClient({
           rows={4}
           value={formData.motivation}
           onChange={e => setFormData({...formData, motivation: e.target.value})}
-          className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+          className="w-full bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
           placeholder="Tell us about your motivation..."
         />
       </div>
@@ -175,7 +175,7 @@ export default function ApplyFormClient({
           rows={3}
           value={formData.experience}
           onChange={e => setFormData({...formData, experience: e.target.value})}
-          className="w-full bg-black/40 border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
+          className="w-full bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl px-4 py-3 focus:outline-none focus:border-[#c5a46e]/50" 
           placeholder="Previous projects, research experience, GitHub links, etc. (optional)"
         />
       </div>

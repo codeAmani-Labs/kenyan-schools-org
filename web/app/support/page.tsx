@@ -31,7 +31,7 @@ export default function SupportPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a
               href="#donate"
-              className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-8 py-3 font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c] active:bg-[#b38b4f] transition"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-8 py-3 font-semibold text-[var(--on-accent)] hover:opacity-90 active:bg-[#b38b4f] transition"
             >
               Give Financially <Heart className="w-4 h-4" />
             </a>
@@ -94,7 +94,7 @@ export default function SupportPage() {
               </p>
               <a
                 href="mailto:contact@kenyanschools.org?subject=Kenyan%20Schools%20Directory%20Donation"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c]"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--on-accent)] hover:opacity-90"
               >
                 Contact to donate <ArrowRight className="w-4 h-4" />
               </a>

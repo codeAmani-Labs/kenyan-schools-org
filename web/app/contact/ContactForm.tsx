@@ -71,7 +71,7 @@ export default function ContactForm() {
           id="topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value as typeof topic)}
-          className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
+          className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--surface)] px-4 py-3 text-sm"
         >
           {TOPICS.map((t) => (
             <option key={t.value} value={t.value}>
@@ -94,7 +94,7 @@ export default function ContactForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
+            className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--surface)] px-4 py-3 text-sm"
           />
         </div>
         <div>
@@ -107,7 +107,7 @@ export default function ContactForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
+            className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--surface)] px-4 py-3 text-sm"
           />
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function ContactForm() {
           rows={6}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full rounded-2xl border border-[var(--glass-border)] bg-black/40 px-4 py-3 text-sm"
+          className="w-full rounded-2xl border border-[var(--glass-border)] bg-[var(--surface)] px-4 py-3 text-sm"
           placeholder="How can we help?"
         />
       </div>
@@ -132,7 +132,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full sm:w-auto rounded-2xl bg-[var(--accent)] px-8 py-3 text-sm font-semibold text-[var(--on-accent)] hover:bg-[#d4b48c] disabled:opacity-60"
+        className="w-full sm:w-auto rounded-2xl bg-[var(--accent)] px-8 py-3 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Send message'}
       </button>
