@@ -6,29 +6,27 @@
 ██║  ██╗███████╗██║ ╚████║   ██║   ██║  ██║██║ ╚████║    ███████║╚██████╗██║  ██║╚██████╔╝╚██████╔╝███████╗███████║
 ╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝    ╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚══════╝╚══════╝
 
-██████╗ ██████╗ ██╗██╗   ██╗ █████╗ ████████╗███████╗
-██╔══██╗██╔══██╗██║██║   ██║██╔══██╗╚══██╔══╝██╔════╝
-██████╔╝██████╔╝██║██║   ██║███████║   ██║   █████╗
-██╔═══╝ ██╔══██╗██║╚██╗ ██╔╝██╔══██║   ██║   ██╔══╝
-██║     ██║  ██║██║ ╚████╔╝ ██║  ██║   ██║   ███████╗
-╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝  ╚═╝  ╚═╝   ╚═╝   ╚══════╝
+██████╗ ██╗██████╗ ███████╗ ██████╗████████╗ ██████╗ ██████╗ ██╗   ██╗
+██╔══██╗██║██╔══██╗██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝
+██║  ██║██║██████╔╝█████╗  ██║        ██║   ██║   ██║██████╔╝ ╚████╔╝
+██║  ██║██║██╔══██╗██╔══╝  ██║        ██║   ██║   ██║██╔══██╗  ╚██╔╝
+██████╔╝██║██║  ██║███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║   ██║
+╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝
 ```
 
 <div align="center">
 
-**Private platform ops** for [kenyanschools.org](https://kenyanschools.org) — day-to-day development, deploy, auth, email, and product shell.
+**Public community source of truth** for [kenyanschools.org](https://kenyanschools.org) — fork, redesign, and improve Kenya’s school directory data.
 
-> **Community (public org repo — unchanged):**  
-> [codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org) · see [REPOS.md](./REPOS.md)
-
-> **Private mirrors:** one `git push private master` updates **both**  
-> [Labs org private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) and [Solutions personal private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private).
+> **This repo (Labs org public):** [codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org)  
+> **Platform private ops** (dual mirror): [Labs private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) · [Solutions personal private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private)  
+> Full policy: [REPOS.md](./REPOS.md)
 
 [![Live](https://img.shields.io/badge/live-kenyanschools.org-1f6feb?style=for-the-badge)](https://kenyanschools.org)
-[![Labs private](https://img.shields.io/badge/Labs-private%20ops-critical?style=for-the-badge)](https://github.com/codeAmani-Labs/kenyan-schools-org-private)
-[![Solutions private](https://img.shields.io/badge/Solutions-private%20mirror-8b5cf6?style=for-the-badge)](https://github.com/codeAmani-Solutions/kenyan-schools-org-private)
 [![Community](https://img.shields.io/badge/community-public%20Labs%20org-2ea44f?style=for-the-badge)](https://github.com/codeAmani-Labs/kenyan-schools-org)
 [![Schools](https://img.shields.io/badge/directory-1%2C127%2B%20schools-blue?style=for-the-badge)](https://kenyanschools.org/schools)
+[![Counties](https://img.shields.io/badge/counties-47%2F47-blue?style=for-the-badge)](https://kenyanschools.org/directory)
+[![License](https://img.shields.io/badge/license-CodeAmani%20(MIT--based)-yellow?style=for-the-badge)](./LICENSE)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![Neon](https://img.shields.io/badge/Neon-Postgres%20%2B%20Auth-00E599?logo=postgresql&logoColor=white)
@@ -57,7 +55,8 @@
 
 ## 📖 Table of contents
 
-- [What this private repo is](#-what-this-private-repo-is)
+- [Public community SoT](#-public-community-sot)
+- [Contributing](#-contributing)
 - [Dual-repo topology](#-dual-repo-topology)
 - [Platform stack](#-platform-stack)
 - [System architecture](#-system-architecture)
@@ -65,7 +64,7 @@
 - [Auth · email · maps](#-auth--email--maps)
 - [Contribution / review flow](#-contribution--review-flow)
 - [Deploy pipeline](#-deploy-pipeline)
-- [Secrets (Hazina — names only)](#-secrets-hazina--names-only)
+- [Secrets (names only)](#-secrets-hazina--names-only)
 - [Local development](#-local-development)
 - [Repository layout](#-repository-layout)
 - [Operator checklist](#-operator-checklist)
@@ -73,24 +72,34 @@
 
 ---
 
-## 🔒 What this private repo is
+## 🌍 Public community SoT
 
 | | |
 |---|---|
-| **GitHub (org)** | [`codeAmani-Labs/kenyan-schools-org-private`](https://github.com/codeAmani-Labs/kenyan-schools-org-private) |
-| **GitHub (personal)** | [`codeAmani-Solutions/kenyan-schools-org-private`](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) — full mirror |
-| **Role** | Full product tree: Next.js app, Neon Auth, admin, Resend, Maps/Imagine wiring, deploy notes |
-| **Push target** | `git push private master` → **updates both** Labs + Solutions private |
-| **Live** | https://kenyanschools.org |
-| **Vercel** | `codeamani-labs-projects` · project `web` (Root Directory: `web/`) |
-| **Neon** | Project `kenyan-schools-org` · Managed Better Auth · Data API + RLS |
-| **Secrets** | Hazina project `kenyan-schools-org` — **never commit values** |
+| **This GitHub repo** | [`codeAmani-Labs/kenyan-schools-org`](https://github.com/codeAmani-Labs/kenyan-schools-org) — **public** · organization **CodeAmani Labs** |
+| **Live site** | https://kenyanschools.org |
+| **Who it’s for** | Contributors, forkers, redesigners, researchers, AI agents |
+| **What to add** | Sourced school data fixes, docs, UI redesign experiments, secret-free tools |
+| **What not to commit** | API keys, `.env.local`, admin secrets, unreviewed PII |
 
-**Do not put here (in git):** API keys, `.env.local`, service-role strings, unreviewed PII dumps.
+**Private platform ops** (day-to-day deploy / auth / incident work) lives in dual private mirrors — not required for community contributions:
 
-**Community work lives on the Labs org public repo:** forks, redesigns, school data PRs →  
-[codeAmani-Labs/kenyan-schools-org](https://github.com/codeAmani-Labs/kenyan-schools-org)  
-(Personal account **codeAmani-Solutions** holds the **private** mirror only for ops — not the community SoT.)
+| Private mirror | URL |
+|----------------|-----|
+| Labs org | [codeAmani-Labs/kenyan-schools-org-private](https://github.com/codeAmani-Labs/kenyan-schools-org-private) |
+| Solutions personal | [codeAmani-Solutions/kenyan-schools-org-private](https://github.com/codeAmani-Solutions/kenyan-schools-org-private) |
+
+---
+
+## 🤝 Contributing
+
+1. **Fork** this repo (`codeAmani-Labs/kenyan-schools-org`) or open a PR with **sourced** school edits.
+2. Or use the live site: [Contribute](https://kenyanschools.org/contribute) · [Apply](https://kenyanschools.org/apply) · school page → **Suggest an improvement**.
+3. Every data change needs a **verifiable source** (URL preferred).
+4. Contact: `contributors@kenyanschools.org` · `listings@kenyanschools.org`
+
+Redesign your own version freely under the [LICENSE](./LICENSE) — attribution to CodeAmani Labs appreciated.
+
 ---
 
 ## 🔀 Dual-repo topology
@@ -480,13 +489,12 @@ kenyan-schools-org-private/
 
 ## ✅ Operator checklist
 
-- [ ] Branch clean; secrets only via Hazina
-- [ ] `README.md` still accurate after the change (wordmark · diagrams · badges)
-- [ ] `git push private master` — must update **both** Labs org private and Solutions personal private
+- [ ] Branch clean; no secret **values** (Hazina / gitignored `.env*`)
+- [ ] `README.md` accurate (wordmark · diagrams · badges)
+- [ ] Platform: `git push private master` → both private mirrors
+- [ ] **Public SoT:** `git push origin master` (or `public`) → `codeAmani-Labs/kenyan-schools-org`
 - [ ] Prod redeploy when runtime/UI changes: `vercel --prod`
-- [ ] Public-safe subset only → `origin` / `public` → **codeAmani-Labs/kenyan-schools-org** (deliberate; do not dump full private stack)
 - [ ] No secret values in commit message, README, or agent history
-
 ---
 
 ## 📚 Related docs
@@ -510,10 +518,10 @@ See **[LICENSE](LICENSE)** — CodeAmani License (MIT-based). Public data is int
 
 <div align="center">
 
-**CODEAMANI LABS** · private ops for [kenyanschools.org](https://kenyanschools.org)
+**CODEAMANI LABS** · public good for [kenyanschools.org](https://kenyanschools.org)
 
-[Live site](https://kenyanschools.org) · [Community public repo](https://github.com/codeAmani-Labs/kenyan-schools-org) · [codeamanilabs.org](https://codeamanilabs.org/)
+[Live site](https://kenyanschools.org) · [This public repo](https://github.com/codeAmani-Labs/kenyan-schools-org) · [codeamanilabs.org](https://codeamanilabs.org/)
 
-*ANSI wordmark · Imagine illustrations · Mermaid schemas — refresh on every meaningful push.*
+*Fork · contribute sourced data · redesign · share. ANSI wordmark · Imagine art · Mermaid schemas.*
 
 </div>

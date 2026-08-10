@@ -53,16 +53,18 @@ private  (push)  https://github.com/codeAmani-Solutions/kenyan-schools-org-priva
 
 **Not for:** API keys, `.env.local`, admin secrets, private vendor dumps, unreviewed PII, or dumping the full private ops tree on every commit.
 
-Publish curated public-safe updates deliberately:
+Publish to the public community SoT (no secret values; same product tree is fine):
 
 ```bash
-# After review — only public-safe files / curated history
+# Platform first (both private mirrors)
+git push private master
+
+# Public community SoT (CodeAmani Labs org)
 git push origin master   # or: git push public master
 ```
 
-> The original public repo URL stays: **https://github.com/codeAmani-Labs/kenyan-schools-org**  
+> Public SoT URL: **https://github.com/codeAmani-Labs/kenyan-schools-org**  
 > Notice **`codeAmani-Labs`** in the path — org community, not the personal account.
-
 ### Personal public copy (`codeAmani-Solutions/kenyan-schools-org`)
 
 Optional mirror under the personal account. Prefer linking contributors to the **Labs** public repo above. Do not treat Solutions public as the platform community SoT.
