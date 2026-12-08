@@ -1,10 +1,17 @@
 import { auth } from '@/lib/auth/server';
 import { hasNeonAuthCookie } from '@/lib/auth/session';
 
-/** Neon Managed Better Auth proxy handler. */
-const handler = auth.handler();
+/** Neon Managed Better Auth proxy handler. Created on the first request, never at module load. */
+type AuthHandler = ReturnType<typeof auth.handler>;
 
-type GetArgs = Parameters<typeof handler.GET>;
+let cachedHandler: AuthHandler | undefined;
+
+function getHandler(): AuthHandler {
+  if (!cachedHandler) cachedHandler = auth.handler();
+  return cachedHandler;
+}
+
+type GetArgs = Parameters<AuthHandler['GET']>;
 
 /**
  * Nav asks /api/auth/get-session on every page load. A visitor or crawler with
@@ -21,7 +28,9 @@ export async function GET(request: GetArgs[0], context: GetArgs[1]) {
   if (url.pathname.endsWith('/get-session') && !hasNeonAuthCookie(cookieNames)) {
     return Response.json(null, { headers: { 'Cache-Control': 'private, no-store' } });
   }
-  return handler.GET(request, context);
+  return getHandler().GET(request, context);
 }
 
-export const POST = handler.POST;
+export async function POST(...args: Parameters<AuthHandler['POST']>) {
+  return getHandler().POST(...args);
+}
