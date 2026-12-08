@@ -8,6 +8,18 @@ import { formatTier } from '@/lib/utils';
 
 const schools = schoolsData as School[];
 
+// County pages read only from the bundled schools.json, never from the database.
+// Prerender every county at build time and refresh once a day so visitors and crawlers
+// are served from the CDN cache and never wake the Neon compute.
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [...new Set(schools.map((s) => s.county))]
+    .filter((county) => county && !county.includes('/'))
+    .map((county) => ({ county }));
+}
+
 interface PageProps {
   params: Promise<{ county: string }>;
 }

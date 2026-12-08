@@ -2,6 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { tryDb } from '@/lib/db';
 import { filterStaticSchools } from '@/lib/schools-data';
 
+/**
+ * Public read only listing. Let the CDN answer repeat requests for an hour and serve a
+ * stale copy for a day while it refreshes, so crawlers do not wake the Neon compute.
+ */
+const PUBLIC_CACHE = 'public, s-maxage=3600, stale-while-revalidate=86400';
+
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
 
@@ -122,9 +128,10 @@ export async function GET(request: NextRequest) {
       headers: {
         'Content-Type': 'text/csv',
         'Content-Disposition': `attachment; filename="kenyan-schools-${Date.now()}.csv"`,
+        'Cache-Control': PUBLIC_CACHE,
       },
     });
   }
 
-  return NextResponse.json(data);
+  return NextResponse.json(data, { headers: { 'Cache-Control': PUBLIC_CACHE } });
 }
