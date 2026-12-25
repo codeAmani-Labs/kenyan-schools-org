@@ -2,7 +2,10 @@ import Link from 'next/link';
 import { tryDb } from '@/lib/db';
 import Footer from '../components/Footer';
 
-export const dynamic = 'force-dynamic';
+// The approved contributor list changes only when an admin approves someone.
+// Refresh it at most once an hour instead of querying the database on every view,
+// so public traffic and crawlers do not wake the Neon compute.
+export const revalidate = 3600;
 
 export const metadata = {
   title: 'Approved Contributors',

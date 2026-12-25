@@ -15,6 +15,18 @@ import { absoluteUrl, getSiteConfig } from '@/lib/seo/site';
 
 const schools = schoolsData as School[];
 
+// Public school pages read only from the bundled schools.json, never from the database.
+// Prerender every slug at build time and refresh once a day so visitors and crawlers
+// are served from the CDN cache and never wake the Neon compute.
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return schools
+    .filter((s) => s.slug && !s.slug.includes('/'))
+    .map((s) => ({ slug: s.slug }));
+}
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
